@@ -203,7 +203,7 @@ $$\text{suggested\_qty\_base} = \text{suggested\_packs} \times \text{conversion\
    - **Taliene (Sócia):** `[CONFIRMAR]` se terá perfil de visualização/auditoria no Dashboard ou se também poderá entrar na lista de aprovadores em evolução futura (no schema atual da Fase 2, apenas `'geison'` e `'lucas'` são aceitos conforme regra definida).
 
 ### 5.3 Defesa em Profundidade + Auditoria Imutável
-- **Camada de Aplicação / JSON Schema:** `auto_execution_blocked: true` e regras condicionais `if/then` em [estoque.schema.json](file:///home/antigravity/worktrees/docs-estoque/docs/schema/estoque.schema.json).
+- **Camada de Aplicação / JSON Schema:** `auto_execution_blocked: true` e regras condicionais `if/then` em [estoque.schema.json](./schema/estoque.schema.json).
 - **Camada de Banco (PostgreSQL):**
   - Constraint `chk_no_auto_execution_without_human_approval` em `purchase_suggestions` exige `approved_by IN ('geison', 'lucas') AND approved_at IS NOT NULL`.
   - Tabela `purchase_orders` possui FK composta `FOREIGN KEY (suggestion_id, execution_authorized) REFERENCES purchase_suggestions(id, execution_authorized)` com `execution_authorized = TRUE`, somada ao trigger `fn_verify_po_human_approval()`.
