@@ -1,1 +1,11 @@
 .orq/
+node_modules/
+.next/
+out/
+dist/
+coverage/
+.env
+.env.local
+.env.*.local
+.vercel
+*.tsbuildinfo
