@@ -1,0 +1,21 @@
+{
+  "name": "@minas-tche/whatsapp-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agente de WhatsApp Fase 1 para Minas Tchê (Uberlândia/MG) - Arquitetura Meta Cloud API + Coexistência (ROV Tech Provider) e YunesAdapter desacoplado",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}
