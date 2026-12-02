@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #faf6f0;
+  --canvas-warm: #f3ece1;
+  --surface: #ffffff;
+  --surface-muted: #f7f2ea;
+  --border-warm: #e6ddd0;
+  --border-strong: #d5c8b6;
+
+  --sidebar-bg: #171311;
+  --sidebar-surface: #211b18;
+  --sidebar-border: #2f2621;
+
+  --text-primary: #1a1512;
+  --text-secondary: #5c524b;
+  --text-muted: #84786e;
+
+  --san-marzano: #c81e1e;
+  --san-marzano-dark: #a31616;
+  --forno-amber: #d97706;
+  --forno-amber-dark: #b45309;
+  --manjericao: #15803d;
+  --manjericao-dark: #166534;
+}
+
+@theme inline {
+  --color-background: var(--canvas);
+  --color-foreground: var(--text-primary);
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains);
+}
+
+html,
+body {
+  background-color: var(--canvas);
+  color: var(--text-primary);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-mono-num {
+  font-family: var(--font-jetbrains), monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm editorial card elevation */
+.editorial-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-warm);
+  box-shadow:
+    0 1px 2px rgba(26, 21, 18, 0.04),
+    0 10px 24px -14px rgba(45, 31, 20, 0.1);
+}
+
+.editorial-card-subtle {
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border-warm);
+}
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d5c8b6;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b8a790;
+}
