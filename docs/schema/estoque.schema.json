@@ -1,0 +1,797 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://minas-tche.rov.ai/schemas/fase2/estoque.schema.json",
+  "title": "Minas Tchê — Contrato JSON Fase 2 (Estoque, Fichas Técnicas e Sugestões de Compra)",
+  "description": "JSON Schema (Draft 2020-12) para payloads trocados entre Yunes Adapter, Motor de Estoque, Agente WhatsApp Interno e Dashboard Operacional do Minas Tchê (Uberlândia - MG). Valores dependentes do cliente estão marcados com [PREENCHER] e dúvidas de fluxo na Yunes com [CONFIRMAR].",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/FichaTecnica"
+    },
+    {
+      "$ref": "#/$defs/EventoConsumoPedido"
+    },
+    {
+      "$ref": "#/$defs/SugestaoCompra"
+    },
+    {
+      "$ref": "#/$defs/EstoquePayloadBundle"
+    }
+  ],
+  "$defs": {
+    "ChannelType": {
+      "type": "string",
+      "enum": ["COUNTER_PICKUP", "DINE_IN_RODIZIO"],
+      "description": "Canal operacional do Minas Tchê: retirada no balcão (sem delivery) ou salão de rodízio de pizza grande."
+    },
+    "BaseUnit": {
+      "type": "string",
+      "enum": ["g", "ml", "un"],
+      "description": "Unidade canônica de controle no estoque."
+    },
+    "ApproverActor": {
+      "type": "string",
+      "enum": ["geison", "lucas"],
+      "description": "Únicos aprovadores autorizados na Fase 2 (Dono Geison e Gestor Lucas)."
+    },
+    "ApprovalChannel": {
+      "type": "string",
+      "enum": ["dashboard", "whatsapp_interno"]
+    },
+    "RecipeComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ingredient_id",
+        "ingredient_code",
+        "ingredient_name",
+        "portion_type",
+        "fraction_supported",
+        "applies_to_channel",
+        "unidade_base",
+        "quantidade_base",
+        "fator_perda_tecnica_pct",
+        "quantidade_bruta_estimada",
+        "is_confirmed"
+      ],
+      "properties": {
+        "ingredient_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ingredient_code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ingredient_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "portion_type": {
+          "type": "string",
+          "enum": [
+            "WHOLE_PIZZA_BASE",
+            "HALF_OR_WHOLE_TOPPING",
+            "STUFFED_EDGE",
+            "ADDON",
+            "BEVERAGE_UNIT",
+            "PACKAGING",
+            "RODIZIO_BATCH"
+          ]
+        },
+        "fraction_supported": {
+          "type": "boolean",
+          "description": "TRUE para coberturas/queijos proporcionais à fração (1.0 ou 0.5). FALSE para massa base e caixa física (1x por pizza)."
+        },
+        "applies_to_channel": {
+          "type": "string",
+          "enum": ["ALL", "COUNTER_PICKUP_ONLY", "DINE_IN_RODIZIO_ONLY"],
+          "description": "Define se o insumo é baixado em todos os canais ou apenas retirada no balcão (ex.: caixa de viagem)."
+        },
+        "unidade_base": {
+          "$ref": "#/$defs/BaseUnit"
+        },
+        "quantidade_base": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Quantidade líquida na unidade base [PREENCHER na cozinha com Lucas]."
+        },
+        "fator_perda_tecnica_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 50,
+          "description": "Percentual de quebra técnica / perda operacional [PREENCHER]."
+        },
+        "quantidade_bruta_estimada": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "quantidade_base * (1 + fator_perda_tecnica_pct / 100)."
+        },
+        "is_confirmed": {
+          "type": "boolean",
+          "description": "FALSE enquanto o peso/quantidade for ilustrativo ([PREENCHER])."
+        },
+        "observacao": {
+          "type": "string"
+        }
+      }
+    },
+    "RodizioMixSlice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["menu_item_code", "nome_sabor", "percentual_mix"],
+      "properties": {
+        "menu_item_code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nome_sabor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "percentual_mix": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "description": "[PREENCHER] Participação percentual estimada do sabor no lote de rodízio (Plano B [CONFIRMAR])."
+        },
+        "observacao": {
+          "type": "string"
+        }
+      }
+    },
+    "FichaTecnica": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "payload_type",
+        "menu_item_id",
+        "yunes_item_id",
+        "codigo",
+        "nome",
+        "tipo_item",
+        "suporta_fracao",
+        "canais_habilitados",
+        "versao_receita",
+        "dados_confirmados",
+        "componentes"
+      ],
+      "properties": {
+        "payload_type": {
+          "const": "FichaTecnica"
+        },
+        "menu_item_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "yunes_item_id": {
+          "type": ["string", "null"],
+          "description": "ID correspondente no PDV Yunes [PREENCHER / CONFIRMAR]."
+        },
+        "codigo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tipo_item": {
+          "type": "string",
+          "enum": [
+            "PIZZA_GRANDE",
+            "BORDA_RECHEADA",
+            "ADICIONAL",
+            "BEBIDA",
+            "RODIZIO_ENTRADA",
+            "RODIZIO_MIX_PADRAO"
+          ]
+        },
+        "suporta_fracao": {
+          "type": "boolean"
+        },
+        "canais_habilitados": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/ChannelType"
+          }
+        },
+        "versao_receita": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dados_confirmados": {
+          "type": "boolean",
+          "description": "FALSE enquanto houver parâmetros [PREENCHER] ou [CONFIRMAR]."
+        },
+        "componentes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/RecipeComponent"
+          }
+        },
+        "mix_sabores_rodizio": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/RodizioMixSlice"
+          },
+          "description": "Usado quando tipo_item = RODIZIO_MIX_PADRAO (Plano B [CONFIRMAR])."
+        },
+        "campos_pendentes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "observacoes": {
+          "type": "string"
+        }
+      }
+    },
+    "OrderFlavorPart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["menu_item_id", "codigo", "nome", "fracao"],
+      "properties": {
+        "menu_item_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "codigo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fracao": {
+          "type": "number",
+          "enum": [1, 0.5],
+          "description": "1 para pizza inteira/bebida/lote ou 0.5 para cada metade da pizza meio-a-meio."
+        }
+      }
+    },
+    "OrderModifierRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["menu_item_id", "codigo", "nome", "quantidade"],
+      "properties": {
+        "menu_item_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "codigo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quantidade": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "OrderConsumptionLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "line_id",
+        "categoria_consumo",
+        "quantidade_unidades_fisicas",
+        "sabores",
+        "embalagem_aplicavel"
+      ],
+      "properties": {
+        "line_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "categoria_consumo": {
+          "type": "string",
+          "enum": [
+            "PIZZA_INTEIRA",
+            "PIZZA_MEIO_A_MEIO",
+            "BEBIDA",
+            "RODIZIO_LOTE"
+          ]
+        },
+        "quantidade_unidades_fisicas": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "sabores": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/OrderFlavorPart"
+          }
+        },
+        "borda_recheada": {
+          "oneOf": [
+            { "$ref": "#/$defs/OrderModifierRef" },
+            { "type": "null" }
+          ]
+        },
+        "adicionais": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/OrderModifierRef"
+          }
+        },
+        "embalagem_aplicavel": {
+          "type": "boolean",
+          "description": "TRUE para retirada no balcão; FALSE para salão de rodízio."
+        },
+        "observacao": {
+          "type": "string"
+        }
+      }
+    },
+    "EventoConsumoPedido": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "payload_type",
+        "event_id",
+        "source_system",
+        "yunes_order_id",
+        "service_channel",
+        "payment_method",
+        "rodizio_tracking_mode",
+        "occurred_at",
+        "itens_pedido"
+      ],
+      "properties": {
+        "payload_type": {
+          "const": "EventoConsumoPedido"
+        },
+        "event_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Chave de idempotência para evitar dupla baixa de estoque."
+        },
+        "source_system": {
+          "type": "string",
+          "enum": ["YUNES_ADAPTER", "RODIZIO_SHIFT_CLOSE", "MANUAL_TEST"]
+        },
+        "yunes_order_id": {
+          "type": ["string", "null"],
+          "description": "ID do pedido no PDV Yunes (pode ser null no fechamento manual de rodízio Plano B [CONFIRMAR])."
+        },
+        "service_channel": {
+          "$ref": "#/$defs/ChannelType"
+        },
+        "payment_method": {
+          "type": "string",
+          "enum": [
+            "STONE_CARD_COUNTER",
+            "PIX_COUNTER",
+            "CASH_COUNTER",
+            "RODIZIO_SALAO",
+            "NAO_APLICAVEL"
+          ],
+          "description": "Pagamento presencial na retirada (maquininha Stone) ou consumo de rodízio no salão."
+        },
+        "rodizio_tracking_mode": {
+          "type": "string",
+          "enum": [
+            "SCENARIO_A_YUNES_ITEMIZED",
+            "SCENARIO_B_SHIFT_CLOSE",
+            "NOT_APPLICABLE"
+          ],
+          "description": "[CONFIRMAR] Cenário A (rodízio lançado pizza a pizza na Yunes) ou Cenário B (fechamento de turno pelo Lucas)."
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "itens_pedido": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/OrderConsumptionLine"
+          }
+        },
+        "campos_pendentes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "observacoes": {
+          "type": "string"
+        }
+      }
+    },
+    "SugestaoCompra": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "payload_type",
+        "suggestion_id",
+        "suggestion_code",
+        "status",
+        "auto_execution_blocked",
+        "execution_authorized",
+        "ingredient",
+        "supplier_sugerido",
+        "metricas_cobertura",
+        "proposta_compra",
+        "justificativa_ia",
+        "acoes_fefo_sugeridas",
+        "governanca_humana",
+        "generated_at",
+        "expires_at"
+      ],
+      "properties": {
+        "payload_type": {
+          "const": "SugestaoCompra"
+        },
+        "suggestion_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "suggestion_code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "SUGGESTED",
+            "APPROVED_BY_GEISON",
+            "APPROVED_BY_LUCAS",
+            "ADJUSTED_AND_APPROVED",
+            "REJECTED",
+            "EXPIRED"
+          ]
+        },
+        "auto_execution_blocked": {
+          "const": true,
+          "description": "Invariante de arquitetura: o agente SUGERE compras, NUNCA compra sozinho."
+        },
+        "execution_authorized": {
+          "type": "boolean"
+        },
+        "ingredient": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ingredient_id", "code", "name", "category", "base_unit"],
+          "properties": {
+            "ingredient_id": { "type": "string", "minLength": 1 },
+            "code": { "type": "string", "minLength": 1 },
+            "name": { "type": "string", "minLength": 1 },
+            "category": { "type": "string", "minLength": 1 },
+            "base_unit": { "$ref": "#/$defs/BaseUnit" }
+          }
+        },
+        "supplier_sugerido": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "supplier_id",
+            "name",
+            "lead_time_days",
+            "purchase_unit_label",
+            "conversion_to_base_qty",
+            "min_order_packs",
+            "reference_unit_price_brl",
+            "dados_confirmados"
+          ],
+          "properties": {
+            "supplier_id": { "type": "string", "minLength": 1 },
+            "name": { "type": "string", "minLength": 1 },
+            "lead_time_days": { "type": "integer", "minimum": 0 },
+            "purchase_unit_label": { "type": "string", "minLength": 1 },
+            "conversion_to_base_qty": { "type": "number", "exclusiveMinimum": 0 },
+            "min_order_packs": { "type": "number", "exclusiveMinimum": 0 },
+            "reference_unit_price_brl": { "type": ["number", "null"], "minimum": 0 },
+            "dados_confirmados": { "type": "boolean" }
+          }
+        },
+        "metricas_cobertura": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "usable_stock_qty",
+            "in_transit_qty",
+            "expiring_soon_qty",
+            "nearest_lot_expiry",
+            "avg_daily_demand_qty",
+            "friday_peak_weight_applied",
+            "projected_coverage_days",
+            "lead_time_days",
+            "safety_margin_days",
+            "trigger_threshold_days",
+            "target_coverage_days",
+            "anti_excess_rule_satisfied"
+          ],
+          "properties": {
+            "usable_stock_qty": { "type": "number", "minimum": 0 },
+            "in_transit_qty": { "type": "number", "minimum": 0 },
+            "expiring_soon_qty": { "type": "number", "minimum": 0 },
+            "nearest_lot_expiry": { "type": ["string", "null"], "format": "date" },
+            "avg_daily_demand_qty": { "type": "number", "minimum": 0 },
+            "friday_peak_weight_applied": { "type": "number", "exclusiveMinimum": 0 },
+            "projected_coverage_days": { "type": "number", "minimum": 0 },
+            "lead_time_days": { "type": "integer", "minimum": 0 },
+            "safety_margin_days": { "type": "number", "minimum": 0 },
+            "trigger_threshold_days": { "type": "number", "minimum": 0 },
+            "target_coverage_days": { "type": "number", "minimum": 0 },
+            "anti_excess_rule_satisfied": {
+              "const": true,
+              "description": "TRUE somente quando projected_coverage_days < (lead_time_days + safety_margin_days)."
+            }
+          }
+        },
+        "proposta_compra": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "suggested_qty_base",
+            "suggested_packs",
+            "estimated_total_brl",
+            "expiry_risk_warning"
+          ],
+          "properties": {
+            "suggested_qty_base": { "type": "number", "exclusiveMinimum": 0 },
+            "suggested_packs": { "type": "number", "exclusiveMinimum": 0 },
+            "estimated_total_brl": { "type": ["number", "null"], "minimum": 0 },
+            "expiry_risk_warning": { "type": ["string", "null"] }
+          }
+        },
+        "justificativa_ia": {
+          "type": "string",
+          "minLength": 1
+        },
+        "acoes_fefo_sugeridas": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "governanca_humana": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "allowed_approvers",
+            "approved_by",
+            "approved_at",
+            "approval_channel",
+            "approved_qty_base",
+            "approved_packs",
+            "adjustment_reason",
+            "rejected_by",
+            "rejected_at",
+            "rejection_reason"
+          ],
+          "properties": {
+            "allowed_approvers": {
+              "const": ["geison", "lucas"]
+            },
+            "approved_by": {
+              "oneOf": [
+                { "$ref": "#/$defs/ApproverActor" },
+                { "type": "null" }
+              ]
+            },
+            "approved_at": {
+              "type": ["string", "null"],
+              "format": "date-time"
+            },
+            "approval_channel": {
+              "oneOf": [
+                { "$ref": "#/$defs/ApprovalChannel" },
+                { "type": "null" }
+              ]
+            },
+            "approved_qty_base": {
+              "type": ["number", "null"],
+              "exclusiveMinimum": 0
+            },
+            "approved_packs": {
+              "type": ["number", "null"],
+              "exclusiveMinimum": 0
+            },
+            "adjustment_reason": {
+              "type": ["string", "null"]
+            },
+            "rejected_by": {
+              "oneOf": [
+                { "$ref": "#/$defs/ApproverActor" },
+                { "type": "null" }
+              ]
+            },
+            "rejected_at": {
+              "type": ["string", "null"],
+              "format": "date-time"
+            },
+            "rejection_reason": {
+              "type": ["string", "null"]
+            }
+          }
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "campos_pendentes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "observacoes": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": { "enum": ["SUGGESTED", "EXPIRED"] }
+            }
+          },
+          "then": {
+            "properties": {
+              "execution_authorized": { "const": false },
+              "governanca_humana": {
+                "properties": {
+                  "approved_by": { "type": "null" },
+                  "approved_at": { "type": "null" },
+                  "approval_channel": { "type": "null" },
+                  "approved_qty_base": { "type": "null" },
+                  "approved_packs": { "type": "null" },
+                  "rejected_by": { "type": "null" },
+                  "rejected_at": { "type": "null" }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": { "const": "APPROVED_BY_GEISON" }
+            }
+          },
+          "then": {
+            "properties": {
+              "execution_authorized": { "const": true },
+              "governanca_humana": {
+                "properties": {
+                  "approved_by": { "const": "geison" },
+                  "approved_at": { "type": "string", "format": "date-time" },
+                  "approval_channel": { "$ref": "#/$defs/ApprovalChannel" },
+                  "approved_qty_base": { "type": "number", "exclusiveMinimum": 0 },
+                  "approved_packs": { "type": "number", "exclusiveMinimum": 0 },
+                  "rejected_by": { "type": "null" },
+                  "rejected_at": { "type": "null" }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": { "const": "APPROVED_BY_LUCAS" }
+            }
+          },
+          "then": {
+            "properties": {
+              "execution_authorized": { "const": true },
+              "governanca_humana": {
+                "properties": {
+                  "approved_by": { "const": "lucas" },
+                  "approved_at": { "type": "string", "format": "date-time" },
+                  "approval_channel": { "$ref": "#/$defs/ApprovalChannel" },
+                  "approved_qty_base": { "type": "number", "exclusiveMinimum": 0 },
+                  "approved_packs": { "type": "number", "exclusiveMinimum": 0 },
+                  "rejected_by": { "type": "null" },
+                  "rejected_at": { "type": "null" }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": { "const": "ADJUSTED_AND_APPROVED" }
+            }
+          },
+          "then": {
+            "properties": {
+              "execution_authorized": { "const": true },
+              "governanca_humana": {
+                "properties": {
+                  "approved_by": { "$ref": "#/$defs/ApproverActor" },
+                  "approved_at": { "type": "string", "format": "date-time" },
+                  "approval_channel": { "$ref": "#/$defs/ApprovalChannel" },
+                  "approved_qty_base": { "type": "number", "exclusiveMinimum": 0 },
+                  "approved_packs": { "type": "number", "exclusiveMinimum": 0 },
+                  "adjustment_reason": { "type": "string", "minLength": 1 },
+                  "rejected_by": { "type": "null" },
+                  "rejected_at": { "type": "null" }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": { "const": "REJECTED" }
+            }
+          },
+          "then": {
+            "properties": {
+              "execution_authorized": { "const": false },
+              "governanca_humana": {
+                "properties": {
+                  "approved_by": { "type": "null" },
+                  "approved_at": { "type": "null" },
+                  "approval_channel": { "$ref": "#/$defs/ApprovalChannel" },
+                  "rejected_by": { "$ref": "#/$defs/ApproverActor" },
+                  "rejected_at": { "type": "string", "format": "date-time" },
+                  "rejection_reason": { "type": "string", "minLength": 1 }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "EstoquePayloadBundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "payload_type",
+        "cliente",
+        "parceiro",
+        "aviso_dados_pendentes",
+        "fichas_tecnicas",
+        "eventos_consumo_exemplo",
+        "sugestoes_compra"
+      ],
+      "properties": {
+        "payload_type": {
+          "const": "EstoquePayloadBundle"
+        },
+        "cliente": { "type": "string" },
+        "parceiro": { "type": "string" },
+        "aviso_dados_pendentes": { "type": "string" },
+        "fichas_tecnicas": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/FichaTecnica"
+          }
+        },
+        "eventos_consumo_exemplo": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/EventoConsumoPedido"
+          }
+        },
+        "sugestoes_compra": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/SugestaoCompra"
+          }
+        }
+      }
+    }
+  }
+}

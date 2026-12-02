@@ -1,0 +1,541 @@
+{
+  "payload_type": "EstoquePayloadBundle",
+  "cliente": "Minas Tchê (Uberlândia - MG)",
+  "parceiro": "ROV Soluções Inteligentes",
+  "aviso_dados_pendentes": "TODOS os pesos, quantidades, perdas, fornecedores, preços e SKUs Yunes neste arquivo são ilustrativos ([PREENCHER]). O fluxo do rodízio na Yunes é ponto crítico a validar ([CONFIRMAR]).",
+  "fichas_tecnicas": [
+    {
+      "payload_type": "FichaTecnica",
+      "menu_item_id": "pizza_calabresa",
+      "yunes_item_id": "[PREENCHER_SKU_YUNES_PIZZA_CALABRESA]",
+      "codigo": "pizza_calabresa",
+      "nome": "Pizza Grande Calabresa",
+      "tipo_item": "PIZZA_GRANDE",
+      "suporta_fracao": true,
+      "canais_habilitados": ["COUNTER_PICKUP", "DINE_IN_RODIZIO"],
+      "versao_receita": 1,
+      "dados_confirmados": false,
+      "campos_pendentes": [
+        "[PREENCHER] yunes_item_id real no PDV Yunes",
+        "[PREENCHER] gramagem real de massa/disco, molho, muçarela, calabresa, cebola e orégano pesada com o Lucas",
+        "[PREENCHER] fator_perda_tecnica_pct por ingrediente",
+        "[CONFIRMAR] se massa é controlada por disco pronto ou por farinha/fermento/óleo",
+        "[CONFIRMAR] se consumo no DINE_IN_RODIZIO entra item-a-item pela Yunes"
+      ],
+      "componentes": [
+        {
+          "ingredient_id": "ing_massa_pizza_grande",
+          "ingredient_code": "INS-MASSA-G",
+          "ingredient_name": "[PREENCHER] Bola de Massa Pizza Grande",
+          "portion_type": "WHOLE_PIZZA_BASE",
+          "fraction_supported": false,
+          "applies_to_channel": "ALL",
+          "unidade_base": "g",
+          "quantidade_base": 350,
+          "fator_perda_tecnica_pct": 2.0,
+          "quantidade_bruta_estimada": 357.0,
+          "is_confirmed": false,
+          "observacao": "[PREENCHER] Peso ilustrativo de 1 disco grande (aplicado 1x por pizza física, mesmo em meio-a-meio)."
+        },
+        {
+          "ingredient_id": "ing_molho_tomate",
+          "ingredient_code": "INS-MOLHO-TOMATE",
+          "ingredient_name": "[PREENCHER] Molho de Tomate Temperado",
+          "portion_type": "WHOLE_PIZZA_BASE",
+          "fraction_supported": false,
+          "applies_to_channel": "ALL",
+          "unidade_base": "g",
+          "quantidade_base": 90,
+          "fator_perda_tecnica_pct": 3.0,
+          "quantidade_bruta_estimada": 92.7,
+          "is_confirmed": false,
+          "observacao": "[PREENCHER] Porcionamento ilustrativo por pizza grande inteira."
+        },
+        {
+          "ingredient_id": "ing_mucarela",
+          "ingredient_code": "INS-MUCARELA",
+          "ingredient_name": "[PREENCHER] Queijo Muçarela Ralado/Fatiado",
+          "portion_type": "HALF_OR_WHOLE_TOPPING",
+          "fraction_supported": true,
+          "applies_to_channel": "ALL",
+          "unidade_base": "g",
+          "quantidade_base": 250,
+          "fator_perda_tecnica_pct": 2.5,
+          "quantidade_bruta_estimada": 256.25,
+          "is_confirmed": false,
+          "observacao": "[PREENCHER] Peso ilustrativo para pizza inteira; em meio-a-meio aplica fração 0.5."
+        },
+        {
+          "ingredient_id": "ing_calabresa",
+          "ingredient_code": "INS-CALABRESA",
+          "ingredient_name": "[PREENCHER] Linguiça Calabresa Fatiada",
+          "portion_type": "HALF_OR_WHOLE_TOPPING",
+          "fraction_supported": true,
+          "applies_to_channel": "ALL",
+          "unidade_base": "g",
+          "quantidade_base": 200,
+          "fator_perda_tecnica_pct": 3.0,
+          "quantidade_bruta_estimada": 206.0,
+          "is_confirmed": false,
+          "observacao": "[PREENCHER] Peso ilustrativo para pizza inteira; em meio-a-meio aplica fração 0.5."
+        },
+        {
+          "ingredient_id": "ing_cebola",
+          "ingredient_code": "INS-CEBOLA",
+          "ingredient_name": "[PREENCHER] Cebola Fatiada",
+          "portion_type": "HALF_OR_WHOLE_TOPPING",
+          "fraction_supported": true,
+          "applies_to_channel": "ALL",
+          "unidade_base": "g",
+          "quantidade_base": 60,
+          "fator_perda_tecnica_pct": 8.0,
+          "quantidade_bruta_estimada": 64.8,
+          "is_confirmed": false,
+          "observacao": "[PREENCHER] Peso ilustrativo e perda de descasque/aparas a calibrar."
+        },
+        {
+          "ingredient_id": "ing_caixa_grande",
+          "ingredient_code": "EMB-CAIXA-G",
+          "ingredient_name": "[PREENCHER] Caixa Papelão Pizza Grande",
+          "portion_type": "PACKAGING",
+          "fraction_supported": false,
+          "applies_to_channel": "COUNTER_PICKUP_ONLY",
+          "unidade_base": "un",
+          "quantidade_base": 1,
+          "fator_perda_tecnica_pct": 1.0,
+          "quantidade_bruta_estimada": 1.01,
+          "is_confirmed": false,
+          "observacao": "[PREENCHER] Baixada SOMENTE em pedidos de retirada no balcão (não consome no rodízio)."
+        }
+      ],
+      "observacoes": "[PREENCHER] Ficha técnica ilustrativa para validação com Lucas e Geison antes da ativação da Fase 2."
+    },
+    {
+      "payload_type": "FichaTecnica",
+      "menu_item_id": "pizza_frango_catupiry",
+      "yunes_item_id": "[PREENCHER_SKU_YUNES_PIZZA_FRANGO_CATUPIRY]",
+      "codigo": "pizza_frango_catupiry",
+      "nome": "Pizza Grande Frango com Catupiry",
+      "tipo_item": "PIZZA_GRANDE",
+      "suporta_fracao": true,
+      "canais_habilitados": ["COUNTER_PICKUP", "DINE_IN_RODIZIO"],
+      "versao_receita": 1,
+      "dados_confirmados": false,
+      "campos_pendentes": [
+        "[PREENCHER] yunes_item_id real no PDV Yunes",
+        "[PREENCHER] gramagem real de frango desfiado, requeijão/catupiry e muçarela",
+        "[PREENCHER] confirmar se o frango é comprado cru (com fator de cocção) ou já cozido/desfiado"
+      ],
+      "componentes": [
+        {
+          "ingredient_id": "ing_massa_pizza_grande",
+          "ingredient_code": "INS-MASSA-G",
+          "ingredient_name": "[PREENCHER] Bola de Massa Pizza Grande",
+          "portion_type": "WHOLE_PIZZA_BASE",
+          "fraction_supported": false,
+          "applies_to_channel": "ALL",
+          "unidade_base": "g",
+          "quantidade_base": 350,
+          "fator_perda_tecnica_pct": 2.0,
+          "quantidade_bruta_estimada": 357.0,
+          "is_confirmed": false,
+          "observacao": "[PREENCHER] Peso ilustrativo; deduplicado em pedido meio-a-meio."
+        },
+        {
+          "ingredient_id": "ing_molho_tomate",
+          "ingredient_code": "INS-MOLHO-TOMATE",
+          "ingredient_name": "[PREENCHER] Molho de Tomate Temperado",
+          "portion_type": "WHOLE_PIZZA_BASE",
+          "fraction_supported": false,
+          "applies_to_channel": "ALL",
+          "unidade_base": "g",
+          "quantidade_base": 90,
+          "fator_perda_tecnica_pct": 3.0,
+          "quantidade_bruta_estimada": 92.7,
+          "is_confirmed": false,
+          "observacao": "[PREENCHER] Peso ilustrativo; deduplicado em pedido meio-a-meio."
+        },
+        {
+          "ingredient_id": "ing_mucarela",
+          "ingredient_code": "INS-MUCARELA",
+          "ingredient_name": "[PREENCHER] Queijo Muçarela Ralado/Fatiado",
+          "portion_type": "HALF_OR_WHOLE_TOPPING",
+          "fraction_supported": true,
+          "applies_to_channel": "ALL",
+          "unidade_base": "g",
+          "quantidade_base": 200,
+          "fator_perda_tecnica_pct": 2.5,
+          "quantidade_bruta_estimada": 205.0,
+          "is_confirmed": false,
+          "observacao": "[PREENCHER] Peso ilustrativo; multiplicado por 0.5 em meio-a-meio."
+        },
+        {
+          "ingredient_id": "ing_frango_desfiado",
+          "ingredient_code": "INS-FRANGO-DESF",
+          "ingredient_name": "[PREENCHER] Peito de Frango Cozido e Desfiado",
+          "portion_type": "HALF_OR_WHOLE_TOPPING",
+          "fraction_supported": true,
+          "applies_to_channel": "ALL",
+          "unidade_base": "g",
+          "quantidade_base": 220,
+          "fator_perda_tecnica_pct": 4.0,
+          "quantidade_bruta_estimada": 228.8,
+          "is_confirmed": false,
+          "observacao": "[PREENCHER] Peso ilustrativo; considerar rendimento de cocção se comprado in natura."
+        },
+        {
+          "ingredient_id": "ing_catupiry_bisnaga",
+          "ingredient_code": "INS-CATUPIRY",
+          "ingredient_name": "[PREENCHER] Requeijão Cremoso Tipo Catupiry (Bisnaga)",
+          "portion_type": "HALF_OR_WHOLE_TOPPING",
+          "fraction_supported": true,
+          "applies_to_channel": "ALL",
+          "unidade_base": "g",
+          "quantidade_base": 180,
+          "fator_perda_tecnica_pct": 3.0,
+          "quantidade_bruta_estimada": 185.4,
+          "is_confirmed": false,
+          "observacao": "[PREENCHER] Peso ilustrativo de cobertura; multiplicado por 0.5 em meio-a-meio."
+        },
+        {
+          "ingredient_id": "ing_caixa_grande",
+          "ingredient_code": "EMB-CAIXA-G",
+          "ingredient_name": "[PREENCHER] Caixa Papelão Pizza Grande",
+          "portion_type": "PACKAGING",
+          "fraction_supported": false,
+          "applies_to_channel": "COUNTER_PICKUP_ONLY",
+          "unidade_base": "un",
+          "quantidade_base": 1,
+          "fator_perda_tecnica_pct": 1.0,
+          "quantidade_bruta_estimada": 1.01,
+          "is_confirmed": false,
+          "observacao": "[PREENCHER] Baixada somente na retirada no balcão."
+        }
+      ],
+      "observacoes": "[PREENCHER] Par de exemplo para demonstrar explosão de pizza meio-a-meio 0.5 + 0.5."
+    },
+    {
+      "payload_type": "FichaTecnica",
+      "menu_item_id": "crust_catupiry",
+      "yunes_item_id": "[PREENCHER_SKU_YUNES_BORDA_CATUPIRY]",
+      "codigo": "crust_catupiry",
+      "nome": "Borda Recheada de Catupiry (Pizza Grande)",
+      "tipo_item": "BORDA_RECHEADA",
+      "suporta_fracao": false,
+      "canais_habilitados": ["COUNTER_PICKUP", "DINE_IN_RODIZIO"],
+      "versao_receita": 1,
+      "dados_confirmados": false,
+      "campos_pendentes": [
+        "[PREENCHER] yunes_item_id real da borda",
+        "[PREENCHER] gramagem exata aplicada na borda da pizza grande",
+        "[CONFIRMAR] marca real usada (Catupiry Original vs requeijão culinário)"
+      ],
+      "componentes": [
+        {
+          "ingredient_id": "ing_catupiry_bisnaga",
+          "ingredient_code": "INS-CATUPIRY",
+          "ingredient_name": "[PREENCHER] Requeijão Cremoso Tipo Catupiry (Bisnaga)",
+          "portion_type": "STUFFED_EDGE",
+          "fraction_supported": false,
+          "applies_to_channel": "ALL",
+          "unidade_base": "g",
+          "quantidade_base": 150,
+          "fator_perda_tecnica_pct": 3.0,
+          "quantidade_bruta_estimada": 154.5,
+          "is_confirmed": false,
+          "observacao": "[PREENCHER] Peso ilustrativo da borda inteira para pizza grande."
+        }
+      ],
+      "observacoes": "[PREENCHER] Modificador acoplado à pizza física; não sofre divisão de fração mesmo em pizza meio-a-meio."
+    },
+    {
+      "payload_type": "FichaTecnica",
+      "menu_item_id": "bev_coca_2l",
+      "yunes_item_id": "[PREENCHER_SKU_YUNES_COCA_2L]",
+      "codigo": "bev_coca_2l",
+      "nome": "Refrigerante 2L (Ex.: Coca-Cola 2L)",
+      "tipo_item": "BEBIDA",
+      "suporta_fracao": false,
+      "canais_habilitados": ["COUNTER_PICKUP", "DINE_IN_RODIZIO"],
+      "versao_receita": 1,
+      "dados_confirmados": false,
+      "campos_pendentes": [
+        "[PREENCHER] yunes_item_id por SKU de refrigerante 2L",
+        "[CONFIRMAR] se pedidos de retirada 2L consomem sacola plástica no balcão"
+      ],
+      "componentes": [
+        {
+          "ingredient_id": "ing_coca_cola_2l",
+          "ingredient_code": "BEB-COCA-2L",
+          "ingredient_name": "[PREENCHER] Refrigerante Coca-Cola PET 2L",
+          "portion_type": "BEVERAGE_UNIT",
+          "fraction_supported": false,
+          "applies_to_channel": "ALL",
+          "unidade_base": "un",
+          "quantidade_base": 1,
+          "fator_perda_tecnica_pct": 0.0,
+          "quantidade_bruta_estimada": 1.0,
+          "is_confirmed": false,
+          "observacao": "[PREENCHER] Baixa unitária direta 1:1 por garrafa retirada ou servida."
+        }
+      ],
+      "observacoes": "Baixa unitária direta sem fracionamento."
+    },
+    {
+      "payload_type": "FichaTecnica",
+      "menu_item_id": "rodizio_mix_padrao_grande",
+      "yunes_item_id": null,
+      "codigo": "rodizio_mix_padrao_grande",
+      "nome": "Lote de Rodízio de Pizza Grande — Mix Padrão [CONFIRMAR]",
+      "tipo_item": "RODIZIO_MIX_PADRAO",
+      "suporta_fracao": false,
+      "canais_habilitados": ["DINE_IN_RODIZIO"],
+      "versao_receita": 1,
+      "dados_confirmados": false,
+      "campos_pendentes": [
+        "[CONFIRMAR] Se a Yunes registra cada pizza assada do rodízio (Cenário A) ou apenas entradas por pessoa (Cenário B - usa este modelo)",
+        "[PREENCHER] Mix real de sabores do rodízio do Minas Tchê (curva ABC dos sabores que mais saem no salão)",
+        "[PREENCHER] Fator médio ponderado de insumos por pizza de rodízio e quebra operacional do salão"
+      ],
+      "componentes": [
+        {
+          "ingredient_id": "ing_massa_pizza_grande",
+          "ingredient_code": "INS-MASSA-G",
+          "ingredient_name": "[PREENCHER] Bola de Massa Pizza Grande",
+          "portion_type": "RODIZIO_BATCH",
+          "fraction_supported": false,
+          "applies_to_channel": "DINE_IN_RODIZIO_ONLY",
+          "unidade_base": "g",
+          "quantidade_base": 350,
+          "fator_perda_tecnica_pct": 4.0,
+          "quantidade_bruta_estimada": 364.0,
+          "is_confirmed": false,
+          "observacao": "[CONFIRMAR] Aplicado por pizza assada no lote de fechamento de turno do rodízio (sem caixa de balcão)."
+        },
+        {
+          "ingredient_id": "ing_molho_tomate",
+          "ingredient_code": "INS-MOLHO-TOMATE",
+          "ingredient_name": "[PREENCHER] Molho de Tomate Temperado",
+          "portion_type": "RODIZIO_BATCH",
+          "fraction_supported": false,
+          "applies_to_channel": "DINE_IN_RODIZIO_ONLY",
+          "unidade_base": "g",
+          "quantidade_base": 90,
+          "fator_perda_tecnica_pct": 4.0,
+          "quantidade_bruta_estimada": 93.6,
+          "is_confirmed": false,
+          "observacao": "[PREENCHER] Quantidade média por pizza de rodízio."
+        },
+        {
+          "ingredient_id": "ing_mucarela",
+          "ingredient_code": "INS-MUCARELA",
+          "ingredient_name": "[PREENCHER] Queijo Muçarela Ralado/Fatiado",
+          "portion_type": "RODIZIO_BATCH",
+          "fraction_supported": false,
+          "applies_to_channel": "DINE_IN_RODIZIO_ONLY",
+          "unidade_base": "g",
+          "quantidade_base": 235,
+          "fator_perda_tecnica_pct": 3.5,
+          "quantidade_bruta_estimada": 243.225,
+          "is_confirmed": false,
+          "observacao": "[PREENCHER] Média ponderada pelo mix de sabores do rodízio quando Plano B estiver ativo [CONFIRMAR]."
+        }
+      ],
+      "mix_sabores_rodizio": [
+        {
+          "menu_item_code": "pizza_calabresa",
+          "nome_sabor": "Calabresa",
+          "percentual_mix": 25.0,
+          "observacao": "[PREENCHER] Percentual ilustrativo do mix do salão"
+        },
+        {
+          "menu_item_code": "pizza_mussarela",
+          "nome_sabor": "Mussarela",
+          "percentual_mix": 20.0,
+          "observacao": "[PREENCHER] Percentual ilustrativo do mix do salão"
+        },
+        {
+          "menu_item_code": "pizza_frango_catupiry",
+          "nome_sabor": "Frango com Catupiry",
+          "percentual_mix": 20.0,
+          "observacao": "[PREENCHER] Percentual ilustrativo do mix do salão"
+        },
+        {
+          "menu_item_code": "outros_sabores_rodizio",
+          "nome_sabor": "[PREENCHER] Demais sabores doces e salgados do rodízio",
+          "percentual_mix": 35.0,
+          "observacao": "[PREENCHER] Detalhar sabores reais do rodízio com Geison/Lucas"
+        }
+      ],
+      "observacoes": "[CONFIRMAR] Modelo exclusivo para o Plano B (caso a Yunes não registre pizza-a-pizza do rodízio). No Cenário A, cada pizza lançada na Yunes dispara sua ficha técnica individual sem embalagem."
+    }
+  ],
+  "eventos_consumo_exemplo": [
+    {
+      "payload_type": "EventoConsumoPedido",
+      "event_id": "yunes-evt-exemplo-balcao-001",
+      "source_system": "YUNES_ADAPTER",
+      "yunes_order_id": "[PREENCHER_YUNES_ORDER_ID_4821]",
+      "service_channel": "COUNTER_PICKUP",
+      "payment_method": "STONE_CARD_COUNTER",
+      "rodizio_tracking_mode": "NOT_APPLICABLE",
+      "occurred_at": "2026-12-04T20:15:00-03:00",
+      "itens_pedido": [
+        {
+          "line_id": "linha-1-pizza-meio-a-meio",
+          "categoria_consumo": "PIZZA_MEIO_A_MEIO",
+          "quantidade_unidades_fisicas": 1,
+          "sabores": [
+            {
+              "menu_item_id": "pizza_calabresa",
+              "codigo": "pizza_calabresa",
+              "nome": "Calabresa",
+              "fracao": 0.5
+            },
+            {
+              "menu_item_id": "pizza_frango_catupiry",
+              "codigo": "pizza_frango_catupiry",
+              "nome": "Frango com Catupiry",
+              "fracao": 0.5
+            }
+          ],
+          "borda_recheada": {
+            "menu_item_id": "crust_catupiry",
+            "codigo": "crust_catupiry",
+            "nome": "Borda Recheada de Catupiry",
+            "quantidade": 1
+          },
+          "adicionais": [],
+          "embalagem_aplicavel": true,
+          "observacao": "Explosão: 1x massa + 1x molho + 1x caixa balcão + 0.5x recheio Calabresa + 0.5x recheio Frango Catupiry + 1x borda Catupiry."
+        },
+        {
+          "line_id": "linha-2-bebida",
+          "categoria_consumo": "BEBIDA",
+          "quantidade_unidades_fisicas": 1,
+          "sabores": [
+            {
+              "menu_item_id": "bev_coca_2l",
+              "codigo": "bev_coca_2l",
+              "nome": "Refrigerante Coca-Cola 2L",
+              "fracao": 1
+            }
+          ],
+          "borda_recheada": null,
+          "adicionais": [],
+          "embalagem_aplicavel": false,
+          "observacao": "Retirada no balcão com pagamento na maquininha Stone."
+        }
+      ],
+      "campos_pendentes": [
+        "[PREENCHER] Formato exato do payload de saída do Yunes Adapter quando conectado à API oficial"
+      ],
+      "observacoes": "Exemplo ilustrativo de pedido de retirada no balcão (meio-a-meio + borda + refrigerante 2L)."
+    },
+    {
+      "payload_type": "EventoConsumoPedido",
+      "event_id": "rodizio-turno-exemplo-sexta-001",
+      "source_system": "RODIZIO_SHIFT_CLOSE",
+      "yunes_order_id": null,
+      "service_channel": "DINE_IN_RODIZIO",
+      "payment_method": "RODIZIO_SALAO",
+      "rodizio_tracking_mode": "SCENARIO_B_SHIFT_CLOSE",
+      "occurred_at": "2026-12-04T23:55:00-03:00",
+      "itens_pedido": [
+        {
+          "line_id": "rodizio-lote-sexta",
+          "categoria_consumo": "RODIZIO_LOTE",
+          "quantidade_unidades_fisicas": 45,
+          "sabores": [
+            {
+              "menu_item_id": "rodizio_mix_padrao_grande",
+              "codigo": "rodizio_mix_padrao_grande",
+              "nome": "Lote de Rodízio de Pizza Grande — Mix Padrão [CONFIRMAR]",
+              "fracao": 1
+            }
+          ],
+          "borda_recheada": null,
+          "adicionais": [],
+          "embalagem_aplicavel": false,
+          "observacao": "[PREENCHER / CONFIRMAR] Quantidade ilustrativa de pizzas assadas no salão informada pelo Lucas no fechamento de turno (Plano B)."
+        }
+      ],
+      "campos_pendentes": [
+        "[CONFIRMAR] Confirmar com Geison/Lucas se o rodízio passa item-a-item pela Yunes (Cenário A) ou usa este apontamento de fechamento (Cenário B)"
+      ],
+      "observacoes": "Sem baixa de caixa de viagem; apenas insumos de produção aplicados ao lote."
+    }
+  ],
+  "sugestoes_compra": [
+    {
+      "payload_type": "SugestaoCompra",
+      "suggestion_id": "00000000-0000-0000-0000-000000000101",
+      "suggestion_code": "SUG-2026-0001",
+      "status": "SUGGESTED",
+      "auto_execution_blocked": true,
+      "execution_authorized": false,
+      "ingredient": {
+        "ingredient_id": "ing_mucarela",
+        "code": "INS-MUCARELA",
+        "name": "[PREENCHER] Queijo Muçarela Ralado/Fatiado",
+        "category": "LATICINIO_QUEIJO",
+        "base_unit": "g"
+      },
+      "supplier_sugerido": {
+        "supplier_id": "sup_laticinios_uberlandia",
+        "name": "[PREENCHER] Fornecedor de Laticínios (Uberlândia/MG)",
+        "lead_time_days": 2,
+        "purchase_unit_label": "[PREENCHER] Peça 4kg (4000g)",
+        "conversion_to_base_qty": 4000,
+        "min_order_packs": 2,
+        "reference_unit_price_brl": 148.0,
+        "dados_confirmados": false
+      },
+      "metricas_cobertura": {
+        "usable_stock_qty": 24000,
+        "in_transit_qty": 0,
+        "expiring_soon_qty": 8000,
+        "nearest_lot_expiry": "2026-12-06",
+        "avg_daily_demand_qty": 16000,
+        "friday_peak_weight_applied": 2.3,
+        "projected_coverage_days": 1.5,
+        "lead_time_days": 2,
+        "safety_margin_days": 2.0,
+        "trigger_threshold_days": 4.0,
+        "target_coverage_days": 7.0,
+        "anti_excess_rule_satisfied": true
+      },
+      "proposta_compra": {
+        "suggested_qty_base": 88000,
+        "suggested_packs": 22,
+        "estimated_total_brl": 3256.0,
+        "expiry_risk_warning": "[PREENCHER] Existe lote atual de 8.000g vencendo em 2026-12-06 (<= 3 dias): priorizar saída FEFO antes de abrir lote novo."
+      },
+      "justificativa_ia": "[EXEMPLO ILUSTRATIVO - PREENCHER PARÂMETROS REAIS] Cobertura projetada (1,50 dias) está abaixo do ponto de ressuprimento (lead_time 2d + margem_segurança 2d = 4,00 dias), considerando o pico previsto de sexta-feira (~300 atendimentos + rodízio [PREENCHER]) e ausência de pedidos em trânsito.",
+      "acoes_fefo_sugeridas": [
+        "Avisar Lucas no WhatsApp Interno: priorizar lote de 8.000g com vencimento próximo no salão de rodízio e nos primeiros pedidos de balcão.",
+        "Não efetuar compra automática: aguardar aprovação explícita de Geison ou Lucas."
+      ],
+      "governanca_humana": {
+        "allowed_approvers": ["geison", "lucas"],
+        "approved_by": null,
+        "approved_at": null,
+        "approval_channel": null,
+        "approved_qty_base": null,
+        "approved_packs": null,
+        "adjustment_reason": null,
+        "rejected_by": null,
+        "rejected_at": null,
+        "rejection_reason": null
+      },
+      "generated_at": "2026-12-03T08:00:00-03:00",
+      "expires_at": "2026-12-04T12:00:00-03:00",
+      "campos_pendentes": [
+        "[PREENCHER] Fornecedor real, preço unitário (R$/peça), peso da embalagem, lote mínimo e lead_time_days",
+        "[PREENCHER] Estoque real atual, estoque de segurança e curva histórica real da sexta-feira (~300 atendimentos + rodízio)",
+        "[CONFIRMAR] Limiar de alçada de valor entre Lucas e Geison"
+      ],
+      "observacoes": "Sugestão pendente de aprovação humana. Bloqueio automático garantido (execution_authorized=false)."
+    }
+  ]
+}
