@@ -1,32 +1,46 @@
-# Minas Tchê — Central Operacional IA (Demo)
+# Minas Tchê — Central Operacional IA (ROV Soluções Inteligentes)
 
-Dashboard executivo de demonstração desenvolvido pela **ROV Soluções Inteligentes** para a **Minas Tchê** (Uberlândia, MG).
+Projeto completo em 3 frentes para a pizzaria e rodízio **Minas Tchê** (Uberlândia - MG), desenvolvido pela **ROV Soluções Inteligentes**.
 
-## Regras Operacionais Refletidas no Painel
-- **0% Delivery — 100% Retirada no Balcão**
-- **Pagamento exclusivo na maquininha Stone, na retirada**
-- **Sistema Yunes isolado atrás de adapter mockado** (`src/lib/adapters/yunes.ts`) enquanto a API oficial não é confirmada
-- **Coexistência WhatsApp** no mesmo número oficial da loja (redução de até 4h de espera para ~18s médios no pico da sexta-feira)
-- **Estoque & Compras (Fase 2)**: o agente **sugere**, nunca compra automaticamente — aprovação explícita do **Geison** ou **Lucas**
+> **Regras operacionais fundamentais:** operação de **retirada no balcão (0% delivery)**, pagamento presencial **somente na maquininha Stone na retirada**, integração com o sistema **Yunes isolada atrás de adapter**, e governança humana estrita (na Fase 2, **o agente sugere compras, nunca compra sozinho**). Todos os dados dependentes do cliente estão marcados com `[PREENCHER]` ou `[CONFIRMAR]`.
 
-## Marcações de Dados Simulados
-- `[PREENCHER]`: sabores, preços de cardápio, fornecedores, custos unitários e credenciais de produção da Yunes/Stone.
-- `[CONFIRMAR]`: confirmar na implantação se o consumo de rodízio no salão passa pela Yunes para compor a baixa de estoque.
+---
 
-## Desenvolvimento Local
+## Estrutura do Repositório (e Branches por Frente)
 
+| Frente | Branch | Localização | Escopo |
+| :--- | :--- | :--- | :--- |
+| **Frente 1 — Dashboard de Demonstração** | `dashboard` | Raiz (`src/`, `vercel.json`, `package.json`) | Painel executivo Next.js 16 + Tailwind v4 com 7 abas interativas, pronto para deploy na Vercel |
+| **Frente 2 — Agente de WhatsApp (Fase 1)** | `agent` | [`agent/`](./agent/README.md) | Arquitetura Meta Cloud API (coexistência + ROV Tech Provider), `YunesAdapter`, fluxos receptivo/repasse/ativo/interno e suíte Vitest (20 testes, incluindo pico de 300 conversas) |
+| **Frente 3 — Estoque (Fase 2 — Desenho)** | `docs/estoque` | [`docs/estoque.md`](./docs/estoque.md) e [`docs/schema/`](./docs/schema/) | Especificação completa, DDL PostgreSQL (`estoque.sql`), JSON Schema Draft 2020-12 e exemplos de fichas técnicas |
+
+### Documentos de Controle e Próximos Passos
+- [`MATERIAL-PENDENTE.md`](./MATERIAL-PENDENTE.md) — Lista priorizada do que pedir para Geison, Lucas e Taliene (começando por acesso/documentação da Yunes).
+- [`STATUS.md`](./STATUS.md) — Status detalhado (`feito`, `mock` ou `bloqueado` com motivo) de cada item do briefing + guia para trocar os mocks por integrações reais.
+
+---
+
+## Como Executar Localmente
+
+### Dashboard (Next.js)
 ```bash
 npm install
-npm run dev
+npm run dev       # desenvolvimento em http://localhost:3000
+npm run lint      # ESLint
+npm run build     # build de produção (pronto para Vercel)
 ```
 
-## Build e Verificação
-
+### Agente de WhatsApp (Fase 1 + Testes)
 ```bash
-npx tsc --noEmit
-npm run lint
+cd agent
+npm install
+npm run typecheck
 npm run build
-npm run start
+npm test          # roda os 20 testes (pico de sexta ~300, erros, ambíguo, irritado, outbound/interno)
 ```
 
-Configurado na raiz do repositório com `vercel.json` (`{ "framework": "nextjs" }`) para deploy direto na Vercel.
+---
+
+## Deploy na Vercel (Dashboard)
+
+O aplicativo Next.js está configurado na raiz do repositório com `vercel.json` (`{ "framework": "nextjs" }`). Basta importar o repositório `abner22bmm-hue/minas-tche` na Vercel (sem precisar alterar Root Directory) e clicar em **Deploy**.
