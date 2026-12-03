@@ -547,7 +547,12 @@ export function OverviewTab({
               />
             </div>
           ) : (
-            <div className="mt-4 space-y-4 overflow-y-auto max-h-[380px] pr-1">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="Feed cronológico do pulso da operação"
+              className="mt-4 space-y-4 overflow-y-auto max-h-[380px] pr-1 rounded-lg"
+            >
               {pulseEvents.map((ev) => {
                 const iconEl = ev.isAiAction ? (
                   <Sparkles className="h-3.5 w-3.5 text-info-text" aria-hidden="true" />

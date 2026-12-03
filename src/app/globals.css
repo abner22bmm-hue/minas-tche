@@ -295,10 +295,12 @@ button:not(:disabled):active {
   z-index: -2;
   background-color: #161311;
   background-image:
-    radial-gradient(circle at 88% 32%, rgba(184, 41, 20, 0.24), transparent 52%),
-    radial-gradient(circle at 72% 82%, rgba(194, 106, 10, 0.14), transparent 46%),
+    radial-gradient(circle at 86% 32%, rgba(184, 41, 20, 0.24), transparent 54%),
+    radial-gradient(circle at 70% 84%, rgba(194, 106, 10, 0.14), transparent 48%),
     url('/assets/surface-basalt-grain.webp');
-  background-size: cover, cover, 420px 420px;
+  background-size: cover, cover, cover;
+  background-position: center, center, right center;
+  background-repeat: no-repeat;
 }
 
 .media-banner__scrim {

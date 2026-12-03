@@ -93,8 +93,16 @@ export function InventoryTab({
   }, [fefoFilter]);
 
   const stockChartData = useMemo(() => {
+    const shortLabels: Record<string, string> = {
+      'ing-1': 'Mussarela',
+      'ing-2': 'Farinha',
+      'ing-3': 'Molho',
+      'ing-4': 'Calabresa',
+      'ing-5': 'Catupiry',
+      'ing-6': 'Caixas',
+    };
     return TECHNICAL_SHEET_INGREDIENTS.slice(0, 6).map((item) => ({
-      name: item.ingredient.split(' ')[0] + (item.ingredient.includes('Pizza') ? ' Caixas' : ''),
+      name: shortLabels[item.id] ?? item.ingredient.split(' ')[0],
       consumoSexta: item.estimatedPickupConsumption,
       estoqueAtual: item.currentStock,
       unit: item.unit,
@@ -552,6 +560,7 @@ export function InventoryTab({
                 <CartesianGrid strokeDasharray="3 3" stroke={CHART_COLORS.grid} vertical={false} />
                 <XAxis
                   dataKey="name"
+                  interval={0}
                   tick={CHART_AXIS_TICK_SM}
                   axisLine={{ stroke: CHART_COLORS.grid }}
                   tickLine={false}

@@ -386,39 +386,39 @@ function DashboardShell() {
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Topbar */}
         <header className="sticky top-0 z-30 border-b border-border-subtle bg-bg-page/90 backdrop-blur-md">
-          <div className="px-4 sm:px-6 lg:px-8 py-3 lg:py-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
+          <div className="px-4 sm:px-6 lg:px-8 py-3 lg:py-3.5 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0 flex-1">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-expanded={mobileMenuOpen}
                 aria-label="Abrir navegação"
-                className="lg:hidden rounded-lg border border-border-default bg-bg-surface p-2 text-text-primary"
+                className="lg:hidden rounded-lg border border-border-default bg-bg-surface p-2 text-text-primary shrink-0"
               >
                 <Menu className="h-5 w-5" aria-hidden="true" />
               </button>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2.5">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2 min-w-0">
                   <h1 className="font-display text-xl sm:text-2xl font-bold text-text-primary truncate">
                     {tabHeader.title}
                   </h1>
                   <button
                     type="button"
                     onClick={() => setOpenDrawer('checklist')}
-                    className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-bg-subtle border border-border-subtle px-2.5 py-1 text-[11px] font-medium text-text-secondary hover:bg-bg-surface hover:text-text-primary transition-colors"
+                    className="hidden 2xl:inline-flex shrink-0 items-center gap-1.5 rounded-full bg-bg-subtle border border-border-subtle px-2.5 py-1 text-[11px] font-medium text-text-secondary hover:bg-bg-surface hover:text-text-primary transition-colors"
                     title="Abrir checklist do que ainda precisa de dado real"
                   >
                     <span className="h-1.5 w-1.5 rounded-full bg-border-strong" aria-hidden="true" />
                     Dados de demonstração
                   </button>
                 </div>
-                <p className="hidden sm:block text-[13px] text-text-secondary mt-0.5">
+                <p className="hidden sm:block text-[13px] text-text-secondary mt-0.5 truncate">
                   {tabHeader.subtitle}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
+            <div className="flex items-center gap-2 shrink-0 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
               <div
                 className="inline-flex shrink-0 rounded-lg bg-bg-subtle border border-border-subtle p-1"
                 role="group"
@@ -438,7 +438,7 @@ function DashboardShell() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => changeScenario(item.key)}
-                      className={`whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold transition-colors duration-150 ${
+                      className={`whitespace-nowrap rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors duration-150 ${
                         active
                           ? 'bg-bg-surface text-text-primary shadow-sm border border-border-subtle'
                           : 'text-text-secondary hover:text-text-primary border border-transparent'
@@ -455,7 +455,7 @@ function DashboardShell() {
               <button
                 type="button"
                 onClick={() => setOpenDrawer('yunes')}
-                className="shrink-0 inline-flex items-center gap-2 rounded-lg bg-bg-surface border border-border-default px-3 py-2 text-xs font-semibold text-text-primary hover:border-warning-graphic transition-colors"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-bg-surface border border-border-default px-2.5 py-2 text-xs font-semibold text-text-primary hover:border-warning-graphic transition-colors"
               >
                 <span className="live-dot h-2 w-2 rounded-full bg-warning-graphic" aria-hidden="true" />
                 <Database className="h-3.5 w-3.5 text-warning-text" aria-hidden="true" />
@@ -465,7 +465,7 @@ function DashboardShell() {
               <button
                 type="button"
                 onClick={() => setOpenDrawer('stone')}
-                className="shrink-0 inline-flex items-center gap-2 rounded-lg bg-bg-surface border border-border-default px-3 py-2 text-xs font-semibold text-text-primary hover:border-success-solid transition-colors"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-bg-surface border border-border-default px-2.5 py-2 text-xs font-semibold text-text-primary hover:border-success-solid transition-colors"
               >
                 <CreditCard className="h-3.5 w-3.5 text-success-text" aria-hidden="true" />
                 Stone
@@ -479,7 +479,7 @@ function DashboardShell() {
                 }}
                 aria-expanded={assistantOpen}
                 aria-keyshortcuts="Meta+K Control+K"
-                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-accent-subtle border border-accent-solid/35 px-3 py-2 text-xs font-semibold text-accent-text hover:bg-accent-solid hover:text-text-on-solid transition-colors"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-accent-subtle border border-accent-solid/35 px-2.5 py-2 text-xs font-semibold text-accent-text hover:bg-accent-solid hover:text-text-on-solid transition-colors"
                 title="Abrir assistente operacional IA (⌘K ou Ctrl+K)"
               >
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />

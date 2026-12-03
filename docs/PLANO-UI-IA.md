@@ -96,12 +96,12 @@ Outros desvios críticos na camada de tema:
 - [x] **C5. Documentação:** criar `docs/IA-NO-PAINEL.md`, atualizar `DESIGN.md` (incluindo 3 novos prompts Google Flow em §6 e nomes reais dos assets em `public/assets/`) e atualizar este `docs/PLANO-UI-IA.md`.
 
 ### Verificação Final
-- [ ] `npm run lint` e `npm run build` com 0 erros.
-- [ ] `cd agent && npm test` com 20/20 testes passando.
-- [ ] Auditoria `grep` de hex em `src/components/` apenas com exceções documentadas.
-- [ ] Prints das 7 abas em `1440px` e `390px`, claro e escuro, em `.orq/prints/` (além de print do assistente aberto).
-- [ ] Auditoria `@axe-core/playwright` em claro e escuro com 0 violações sérias ou críticas.
-- [ ] Push da branch `agente/dark-ux-ia` para `origin`.
+- [x] `npm run lint` e `npm run build` com 0 erros.
+- [x] `cd agent && npm test` com 20/20 testes passando.
+- [x] Auditoria `grep` de hex em `src/components/` apenas com exceções documentadas (`BrandMark.tsx`: 6 linhas do emblema vetorial).
+- [x] Prints das 7 abas em `1440px` e `390px`, claro e escuro, em `.orq/prints/` (30 arquivos: 28 das abas + 2 do assistente aberto).
+- [x] Auditoria `@axe-core/playwright` em claro e escuro com 0 violações sérias ou críticas (17 auditorias WCAG 2.0/2.1/2.2 A+AA, 0 violações).
+- [x] Push da branch `agente/dark-ux-ia` para `origin`.
 
 ---
 
@@ -133,10 +133,15 @@ Outros desvios críticos na camada de tema:
 
 ## 5. Registro de Execução e Verificação Final
 
-*(Atualizado ao fim de cada frente.)*
-
-- **Etapa 0:** Concluída. Diagnóstico completo com `arquivo:linha`, 770 hex mapeados, baseline de 20/20 testes em `agent/` verificado.
-- **Frente A:** Concluída. Tokens semânticos Tailwind v4 + `.dark`, script pré-hidratação sem FOUC, `ThemeToggle` (`Claro` / `Escuro` / `Sistema`), 770 → 6 hex em `src/components/` (apenas `BrandMark.tsx`), `npm run lint` e `npm run build` com 0 erros.
-- **Frente B:** Concluída. URL sync (`?aba=`/`?periodo=`) com `<Suspense>` sem CLS, `role="tablist"` + navegação por setas/`Home`/`End`, `FocusTrapDrawer` em menu mobile e drawers, `BannerMedia` com pausa WCAG 2.2.2 e modo textura basalto para `Atendimento`/`Reativação`/`Repasses`, `AccessibleChart` com tabela de dados nos 6 gráficos, 1 destaque + 3–4 KPIs em todas as 7 abas, sentence case e estados vazio/carregando/erro.
-- **Frente C:** Em andamento.
-- **Verificação final (Playwright + axe + build):** Pendente.
+- **Etapa 0:** Concluída (`9fc455c`). Diagnóstico completo com `arquivo:linha`, 770 hex mapeados, baseline de 20/20 testes em `agent/` verificado.
+- **Frente A:** Concluída (`723b3d5`). Tokens semânticos Tailwind v4 + `.dark`, script pré-hidratação sem FOUC, `ThemeToggle` (`Claro` / `Escuro` / `Sistema`), 770 → 6 hex em `src/components/` (apenas `BrandMark.tsx`), `npm run lint` e `npm run build` com 0 erros.
+- **Frente B:** Concluída (`d23ee76`). URL sync (`?aba=`/`?periodo=`) com `<Suspense>` sem CLS, `role="tablist"` + navegação por setas/`Home`/`End`, `FocusTrapDrawer` em menu mobile e drawers, `BannerMedia` com pausa WCAG 2.2.2 e modo textura basalto para `Atendimento`/`Reativação`/`Repasses`, `AccessibleChart` com tabela de dados nos 6 gráficos, 1 destaque + 3–4 KPIs em todas as 7 abas, sentence case e estados vazio/carregando/erro.
+- **Frente C:** Concluída (`a8f944f`). `OperationsProvider` compartilhado, 11 ações tipadas com `zod` em 3 níveis (`auto` / `confirmar` / `somente-humano`), contexto estritamente sem PII, `MockAssistantProvider` em streaming, `POST /api/assistant`, `AssistantDrawer` (`⌘K` / `Ctrl+K`), auditoria `IA` no `"Pulso da operação"`, `docs/IA-NO-PAINEL.md` e `DESIGN.md` atualizados (com 3 novos prompts Google Flow).
+- **Verificação final (Playwright + axe + build + testes):** Concluída.
+  - `npm run lint`: 0 erros, 0 warnings.
+  - `npm run build`: compilação Turbopack + TypeScript com 0 erros (`○ /`, `ƒ /api/assistant`).
+  - `cd agent && npm test`: 5/5 suítes, 20/20 testes aprovados.
+  - `grep -rEo '#[0-9A-Fa-f]{6}' src/components`: apenas 6 ocorrências documentadas em `src/components/BrandMark.tsx`.
+  - `@axe-core/playwright`: 17 auditorias WCAG 2.0/2.1/2.2 A+AA (7 abas claro/escuro + drawer Yunes + Assistente claro/escuro) com **0 violações sérias ou críticas** (após correção de `scrollable-region-focusable` no Pulso).
+  - E2E Playwright: 12/12 asserções aprovadas (persistência pré-hidratação, tema `Sistema`, teclado `ArrowDown`/`End`/`Home` + URL `?aba=`, tabela em gráficos, `Escape` nos drawers, `Ctrl+K`, níveis `auto` / `confirmar` / `somente-humano`, erro `503` simulado, auditoria no Pulso e **0 vazamento de PII** em `/api/assistant`).
+  - Prints salvos em `.orq/prints/` (30 arquivos PNG em `1440px` e `390px`, claro e escuro).

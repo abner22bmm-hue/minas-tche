@@ -69,6 +69,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     applyThemeToDocument(preference);
+    if (preference !== 'sistema') return;
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const handleMediaChange = () => {
+      applyThemeToDocument('sistema');
+    };
+    media.addEventListener('change', handleMediaChange);
+    return () => media.removeEventListener('change', handleMediaChange);
   }, [preference, resolvedTheme]);
 
   const setPreference = useCallback((next: ThemePreference) => {
