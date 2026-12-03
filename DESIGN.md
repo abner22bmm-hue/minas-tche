@@ -2,7 +2,7 @@
 
 Guia oficial de design para construção e evolução do painel de demonstração e operação da pizzaria e rodízio **Minas Tchê** (Uberlândia - MG), projetado pela **ROV Soluções Inteligentes**.
 
-> **Nota de contexto:** Este documento consolida as decisões visuais, de acessibilidade, motion e visualização de dados derivadas das 5 skills instaladas em `.claude/skills/` (`frontend-design`, `web-design-guidelines`, `better-colors`, `emil-design-eng` e `data-visualization`) aplicadas ao briefing do projeto Minas Tchê neste repositório.
+> **Nota de contexto:** Este documento consolida as decisões visuais, de modo escuro, acessibilidade, motion, visualização de dados e IA embutida (HITL) derivadas das 9 skills auditadas em `.claude/skills/` (`frontend-design`, `web-design-guidelines`, `better-colors`, `emil-design-eng`, `data-visualization`, `tailwind-design-system`, `better-accessibility`, `vercel-react-best-practices` e `human-in-the-loop-design`) aplicadas ao projeto Minas Tchê.
 
 ---
 
@@ -345,11 +345,23 @@ Seguindo `frontend-design` e `web-design-guidelines`:
   - Explicar exatamente o que falhou e o próximo passo acionável: ex. `"Sem resposta do adapter Yunes. O pedido #MT-4821 foi mantido na fila local — tente reenviar ou confirme manualmente no balcão."`
   - Usar `--color-danger-subtle` + borda `--color-danger-solid` + ícone `AlertOctagon` + anúncio via `role="alert"` (para erros globais) ou `aria-describedby` + `aria-invalid="true"` (em campos de formulário, ex.: ajuste de quantidade de compra).
 
+### 5.6 Assistente Operacional Embutido (IA + Human-in-the-Loop)
+Derivado de `human-in-the-loop-design` e `better-accessibility` (detalhado em `docs/IA-NO-PAINEL.md`):
+- **Abertura e foco:** botão discreto na topbar (`Assistente ⌘K`) + atalho global `⌘K` / `Ctrl+K`, abrindo drawer lateral com `FocusTrapDrawer`, `Escape` para fechar e restauração de foco ao gatilho.
+- **Privacidade visível:** faixa superior do drawer indica explicitamente `"Contexto sem dados pessoais (PII)"` e permite selecionar o operador (`Lucas (Gestor)` / `Geison (Dono)`).
+- **Três estilos visuais de card (nunca misturar níveis):**
+  - **`Auto` (`--color-info-*`):** leitura, navegação (`?aba=`), troca de período (`?periodo=`) e filtros — executados imediatamente com registro `IA` no `"Pulso da operação"`.
+  - **`Confirmar` (`--color-warning-*` → `--color-success-*` ao confirmar):** exibe o impacto exato da decisão (código do pedido/repasse/insumo, antes → depois) com botões explícitos `Confirmar como Lucas/Geison` e `Cancelar`. Nunca auto-executa.
+  - **`Somente humano` (`--color-danger-*` + ícone `Lock`):** bloqueio inegociável para `aprovar_compra` e `recusar_compra` (*"O agente sugere, nunca compra"*), oferecendo apenas atalho de navegação para a aba `Estoque`.
+- **Estados obrigatórios:** estado vazio com chips contextuais por aba, streaming progressivo em `role="log" aria-live="polite"`, e estado de erro em `role="alert"` com ação `"Tentar novamente"`.
+
 ---
 
 ## 6. Prompts para o Google Flow
 
 Todos os assets abaixo devem ser gerados no **Google Flow** (Veo / Imagen), otimizados antes do commit (WebP para imagens; MP4 H.264 comprimido `< 4 MB` + imagem `poster` WebP para vídeos) e salvos em `public/assets/`. **Nenhum asset deve conter texto, letras, números ou logotipos gerados pela IA.**
+
+> **Assets já presentes em `public/assets/`:** `hero-oven-loop.mp4`, `hero-oven-poster.webp`, `surface-stone-grain.webp`, `surface-basalt-grain.webp`, `counter-pickup-editorial.webp`, `phase2-ingredients-still.webp`, `evolution-peel-loop.mp4` e `evolution-peel-poster.webp`. Os Assets 6, 7 e 8 abaixo estão prontos para geração no Google Flow; até lá, as abas `Atendimento`, `Reativação` e `Repasses` utilizam `BannerMedia` em modo `textureOnly` sobre `surface-basalt-grain.webp`.
 
 ### Asset 1 — Fundo Ambiente do Hero Executivo ("O Cérebro")
 - **Arquivo esperado:** `public/assets/hero-oven-loop.mp4` (+ quadro estático `public/assets/hero-oven-poster.webp`)
@@ -357,21 +369,21 @@ Todos os assets abaixo devem ser gerados no **Google Flow** (Veo / Imagen), otim
 - **Duração:** `8 seconds`
 - **Loop perfeito:** **Sim** (seamless loop — primeiro e último frame idênticos em movimento e exposição)
 - **Paleta a respeitar:** `#11100E` (basalto/sombras dominantes), `#1B1916` (pedra refratária), `#B82914` (brasa contida), `#C26A0A` (reflexo âmbar suave nas bordas das brasas)
-- **Onde entra no painel:** Fundo discreto do card escuro executivo **"Antes vs Agora"** na aba `Visão Geral`, atrás de um scrim escuro à esquerda (`linear-gradient(90deg, #11100E 0%, rgba(17,16,14,0.86) 55%, rgba(17,16,14,0.45) 100%)`) garantindo contraste `>= 10:1` para o texto. Exibido com `<video autoplay muted loop playsinline poster="/assets/hero-oven-poster.webp">`, botão discreto de pausa e substituição automática pelo `poster` sob `prefers-reduced-motion: reduce`.
+- **Onde entra no painel:** Fundo discreto do card escuro executivo **"Antes vs Agora"** na aba `Visão geral`, atrás de um scrim escuro à esquerda garantindo contraste `>= 10:1` para o texto. Exibido com `<video autoplay muted loop playsinline poster="/assets/hero-oven-poster.webp">`, botão discreto de pausa (WCAG 2.2.2) e substituição automática pelo `poster` sob `prefers-reduced-motion: reduce`.
 - **Prompt (Google Flow — English):**
   > Ultra-slow, meditative architectural close-up inside a contemporary stone wood-fired pizza oven at night, camera completely locked on a tripod. The left 60% of the frame is deep, clean volcanic charcoal shadow (#11100E and #1B1916) providing calm negative space for white UI typography. On the right third, glowing embers and quiet low flames breathe gently over dark firebrick in deep vermilion red (#B82914) and muted ochre amber (#C26A0A), with subtle heat shimmer and a few tiny rising sparks that fade smoothly. Editorial cinema photography, anamorphic soft bokeh, matte natural film grain, moody controlled lighting, zero smoke haze obscuring clarity, no people, no food, no text, no logos, seamless perfect 8-second loop.
 
 ---
 
 ### Asset 2 — Textura Mineral Sutil (Claro & Escuro)
-- **Arquivos esperados:** `public/assets/surface-stone-grain.png` (Claro) e `public/assets/surface-basalt-grain.png` (Escuro)
+- **Arquivos esperados:** `public/assets/surface-stone-grain.webp` (Claro) e `public/assets/surface-basalt-grain.webp` (Escuro)
 - **Proporção:** `1:1` (2048×2048px, repetição contínua / seamless tile)
 - **Duração:** Estático (imagem)
 - **Loop perfeito:** **Sim (espacial / seamless tileable)**
 - **Paleta a respeitar:**
   - Claro: `#F7F5F0`, `#EFECE6`, `#D0C8BC`
   - Escuro: `#11100E`, `#1B1916`, `#2C2823`
-- **Onde entra no painel:** Camada `background-image` com `opacity: 0.04` (Claro) e `0.06` (Escuro) sobre banners editoriais de destaque e cabeçalho da sidebar, dando profundidade tátil sem criar ruído visual nem prejudicar contraste de texto.
+- **Onde entra no painel:** Camada `background-image` em `.page-texture` (claro e `.dark`), `.rail-texture` (sidebar) e `.media-banner__texture` (banners de texto sobre basalto).
 - **Prompt — Variante Clara (Google Flow — English):**
   > Minimalist overhead macro photograph of fine honed warm limestone surface, ultra-subtle mineral grain, evenly lit soft diffused studio light with zero harsh shadows or vignettes. Flat uniform tone palette strictly within pale warm stone #F7F5F0, #EFECE6, and hairline specks of #D0C8BC. Seamless tileable texture, clean architectural material finish, high resolution, no cracks, no patterns, no text, no objects.
 - **Prompt — Variante Escura (Google Flow — English):**
@@ -385,7 +397,7 @@ Todos os assets abaixo devem ser gerados no **Google Flow** (Veo / Imagen), otim
 - **Duração:** Estático (imagem)
 - **Loop perfeito:** Não
 - **Paleta a respeitar:** `#181512`, `#EFECE6`, `#B82914`, `#15803D` (toque sutil no terminal verde de pagamento presencial), `#C26A0A` (luz quente de restaurante)
-- **Onde entra no painel:** Cabeçalho visual do drawer **Integração Stone** e banner informativo compacto da aba **Pedidos** reforçando visualmente a regra *"100% Retirada no Balcão · Pagamento presencial na maquininha"*.
+- **Onde entra no painel:** Cabeçalho visual do drawer **Integração Stone** e banner informativo da aba **Pedidos** reforçando visualmente *"100% retirada no balcão · Pagamento presencial na maquininha"*.
 - **Prompt (Google Flow — English):**
   > Contemporary editorial hospitality photograph of an artisan pizzeria pickup counter on a busy Friday evening. Natural kraft pizza boxes neatly stacked on a dark stone countertop (#181512 and #26231F) beside an understated matte green contactless card payment terminal (#15803D) resting in soft foreground focus. Warm tungsten pendant lighting casts subtle amber highlights (#C26A0A) and hints of deep vermilion terracotta accents (#B82914) in the softly blurred wood-fired kitchen background. Shallow depth of field, 50mm lens, authentic documentary style, clean composition with calm upper area, no visible brand logos, no readable text or numbers on boxes or screen, no delivery bags, no clutter.
 
@@ -397,18 +409,55 @@ Todos os assets abaixo devem ser gerados no **Google Flow** (Veo / Imagen), otim
 - **Duração:** Estático (imagem)
 - **Loop perfeito:** Não
 - **Paleta a respeitar:** `#161311` (ardósia escura), `#F7F5F0` (farinha/muçarela), `#B82914` (tomates San Marzano), `#15803D` (manjericão fresco), `#C26A0A` (azeite)
-- **Onde entra no painel:** Faixa visual de topo (com scrim escuro à esquerda) do cabeçalho da aba **Estoque & Compras (Fase 2)**, comunicando imediatamente o universo de ficha técnica, perecibilidade FEFO e controle de insumos sem usar ícones clichês.
+- **Onde entra no painel:** Banner de topo da aba **Estoque e compras (Fase 2)**, comunicando ficha técnica, perecibilidade FEFO e controle de insumos.
 - **Prompt (Google Flow — English):**
   > Wide panoramic 21:9 editorial still-life photograph from a 45-degree angle on a dark matte slate workbench (#161311). Arranged with deliberate precision on the right half of the frame: a small stainless kitchen scale, fresh mozzarella fior di latte (#F7F5F0), ripe deep-red San Marzano tomatoes (#B82914), vibrant green fresh basil leaves (#15803D), a dusted mound of fine pizza flour, and a glass cruet of golden olive oil (#C26A0A). Left half of the frame remains clean, uncluttered dark slate for high-contrast overlay text. Crisp directional softbox lighting from the right, Michelin kitchen documentary aesthetic, hyper-detailed textures, no text, no labels, no logos, no clutter.
 
 ---
 
-### Asset 5 — Pulso Orquestrado (Banner da Aba Evolução do Agente)
-- **Arquivo esperado:** `public/assets/evolution-ember-pulse.mp4` (+ quadro estático `public/assets/evolution-ember-poster.webp`)
+### Asset 5 — Pá de Forno em Movimento (Banner da Aba Evolução do Agente)
+- **Arquivo esperado:** `public/assets/evolution-peel-loop.mp4` (+ quadro estático `public/assets/evolution-peel-poster.webp`)
 - **Proporção:** `21:9` (panorâmico)
 - **Duração:** `6 seconds`
 - **Loop perfeito:** **Sim** (seamless loop)
-- **Paleta a respeitar:** `#11100E` (fundo profundo), `#26231F` (trilhas sutis), `#B82914` (fluxo principal), `#C26A0A` (pulsos secundários), `#4ADE80` (toque mínimo de convergência resolvida)
-- **Onde entra no painel:** Fundo sutil do cabeçalho escuro da aba **Evolução do Agente**, simbolizando a transição do atendimento desordenado para fluxo contínuo orquestrado por fases (com scrim sólido à esquerda, controle de pausa e fallback automático para `evolution-ember-poster.webp` sob `prefers-reduced-motion: reduce`).
+- **Paleta a respeitar:** `#11100E` (fundo profundo), `#26231F` (trilhas sutis), `#B82914` (brasa principal), `#C26A0A` (luz âmbar quente), `#4ADE80` (acento opcional de convergência)
+- **Onde entra no painel:** Fundo sutil do cabeçalho escuro da aba **Evolução do agente**, com botão discreto de pausa e fallback automático para `evolution-peel-poster.webp` sob `prefers-reduced-motion: reduce`.
 - **Prompt (Google Flow — English):**
-  > Ultra-clean, minimalist abstract motion graphic in 21:9 widescreen over a deep volcanic charcoal background (#11100E). On the right side of the frame, slender luminous hairline ribbons of warm vermilion (#B82914) and soft amber (#C26A0A) glide horizontally in calm, rhythmic laminar flow from left to right, gently converging into a single steady emerald-tinted filament (#4ADE80) symbolizing orchestrated operational clarity. The left 65% of the frame stays quiet, dark, and minimal for crisp UI text legibility. Matte architectural light, subtle optical depth of field, ultra-slow serene pacing, zero neon purple, zero cyber grid, zero glowing particles explosion, no text, no numbers, seamless 6-second loop.
+  > Ultra-clean, slow architectural cinema shot in 21:9 widescreen inside a dark artisan pizzeria hearth (#11100E and #1B1916). On the right third of the frame, a wooden pizza peel rests near warm glowing embers (#B82914 and #C26A0A) with serene, rhythmic heat shimmer and gentle dust motes catching warm tungsten edge light. The left 65% of the frame stays quiet, deep dark volcanic stone for crisp white UI typography. Matte editorial film grain, locked camera, zero neon purple, no text, no numbers, no logos, seamless 6-second loop.
+
+---
+
+### Asset 6 — Editorial de Pico de Sexta (Banner da Aba Atendimento / Inbound) *(Pendente de geração)*
+- **Arquivo esperado:** `public/assets/inbound-peak-editorial.webp`
+- **Proporção:** `16:9`
+- **Duração:** Estático (imagem)
+- **Loop perfeito:** Não
+- **Paleta a respeitar:** `#11100E` (sombra profunda à esquerda), `#1B1916` (bancada de pedra), `#B82914` (calor de forno ao fundo), `#C26A0A` (iluminação quente pendente), `#F5F2EC` (farinha e massa)
+- **Onde entra no painel:** Banner escuro de destaque da aba **Atendimento (`InboundTab`)**, substituindo o modo `textureOnly` sobre `surface-basalt-grain.webp` assim que gerado.
+- **Prompt (Google Flow — English):**
+  > Moody editorial hospitality photograph of an artisan wood-fired pizzeria prep line during a calm, well-orchestrated Friday night rush. The left 55% of the frame falls into clean, deep volcanic charcoal shadow (#11100E and #1B1916) providing quiet negative space for white UI typography. On the right side, freshly stretched pizza dough dusted with pale flour (#F5F2EC) rests on a dark slate counter, warmly lit by overhead amber tungsten pendants (#C26A0A) with a soft out-of-focus vermilion oven glow (#B82914) in the background. Documentary 50mm photography, shallow depth of field, matte natural film grain, zero clutter, no visible screens or phones with text, no logos, no readable text.
+
+---
+
+### Asset 7 — Hospitalidade de Casa Cheia (Banner da Aba Reativação / Outbound) *(Pendente de geração)*
+- **Arquivo esperado:** `public/assets/outbound-warmth-editorial.webp`
+- **Proporção:** `16:9`
+- **Duração:** Estático (imagem)
+- **Loop perfeito:** Não
+- **Paleta a respeitar:** `#11100E` (sombra esquerda para scrim), `#26231F` (madeira escura de mesa), `#C26A0A` (luz acolhedora âmbar), `#B82914` (molho/brasa contida), `#15803D` (manjericão fresco)
+- **Onde entra no painel:** Banner escuro de destaque da aba **Reativação (`OutboundTab`)**, comunicando hospitalidade cordial para clientes da casa, substituindo `textureOnly` assim que gerado.
+- **Prompt (Google Flow — English):**
+  > Warm, understated editorial photograph of a corner table inside a contemporary Brazilian artisan pizzeria in early evening before peak service. The left 60% of the frame is calm deep charcoal shadow (#11100E and #26231F) reserving unobstructed negative space for white UI copy. On the right third, a freshly baked wood-fired pizza slice on dark stoneware with fresh basil leaves (#15803D) and a small ceramic olive oil cruet catches soft golden amber candlelight (#C26A0A) and subtle terracotta warmth (#B82914). Quiet, inviting hospitality mood, 85mm lens, shallow depth of field, matte cinema grain, no people faces, no smartphones, no text, no logos.
+
+---
+
+### Asset 8 — Balcão em Coexistência Humana (Banner da Aba Repasses / Handoffs) *(Pendente de geração)*
+- **Arquivo esperado:** `public/assets/handoffs-counter-editorial.webp`
+- **Proporção:** `16:9`
+- **Duração:** Estático (imagem)
+- **Loop perfeito:** Não
+- **Paleta a respeitar:** `#11100E` (basalto esquerdo), `#1B1916` (pedra de balcão), `#15803D` (acento sutil de prontidão/coexistência), `#C26A0A` (luz pendente quente), `#EFECE6` (detalhes claros naturais)
+- **Onde entra no painel:** Banner escuro de destaque da aba **Repasses (`HandoffsTab`)**, reforçando a passagem imediata e humana no balcão sem trocar de número, substituindo `textureOnly` assim que gerado.
+- **Prompt (Google Flow — English):**
+  > Minimalist documentary hospitality photograph of an artisan pizzeria front counter desk at dusk, shot slightly off-angle with calm negative space across the left 60% in deep charcoal shadow (#11100E and #1B1916) for white UI typography. On the right third, a matte dark stone reception counter holds an open linen-bound reservation ledger, a warm brass bell, and a clean ceramic espresso cup under soft amber pendant lighting (#C26A0A) with a muted dark emerald ceramic vase (#15803D) adding subtle balance. Composed, human, attentive service atmosphere, 50mm lens, natural film grain, no faces, no readable writing, no logos, no clutter.
+

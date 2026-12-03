@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Boxes,
   ClipboardList,
@@ -14,31 +13,16 @@ import {
   Menu,
   MessageSquareText,
   ShoppingBag,
+  Sparkles,
   Store,
   X,
 } from 'lucide-react';
-import {
-  INITIAL_HANDOFFS,
-  INITIAL_PICKUP_ORDERS,
-  INITIAL_PULSE_EVENTS,
-  INITIAL_PURCHASE_SUGGESTIONS,
-  SCENARIO_DATASETS,
-  SMART_ALERTS,
-} from '@/data/minasTcheData';
-import {
-  HumanHandoff,
-  OperationPulseEvent,
-  OrderStatus,
-  PickupOrder,
-  PurchaseSuggestion,
-  ScenarioKey,
-  StonePaymentMethod,
-  TabKey,
-} from '@/types/dashboard';
-import { yunesMockAdapter } from '@/lib/adapters/yunes';
+import { TabKey } from '@/types/dashboard';
+import { OperationsProvider, useOperations } from '@/lib/operations/store';
 import { MinasTcheMark } from '@/components/BrandMark';
 import { ThemeToggle } from '@/components/ThemeToggle';
-import { DrawerType, IntegrationDrawers } from '@/components/IntegrationDrawers';
+import { IntegrationDrawers } from '@/components/IntegrationDrawers';
+import { AssistantDrawer } from '@/components/assistant/AssistantDrawer';
 import { FocusTrapDrawer } from '@/components/ui/FocusTrapDrawer';
 import { OverviewTab } from '@/components/tabs/OverviewTab';
 import { InboundTab } from '@/components/tabs/InboundTab';
@@ -47,32 +31,6 @@ import { OutboundTab } from '@/components/tabs/OutboundTab';
 import { HandoffsTab } from '@/components/tabs/HandoffsTab';
 import { InventoryTab } from '@/components/tabs/InventoryTab';
 import { EvolutionTab } from '@/components/tabs/EvolutionTab';
-
-const VALID_TABS: readonly TabKey[] = [
-  'visao-geral',
-  'inbound',
-  'pedidos',
-  'outbound',
-  'repasses',
-  'estoque',
-  'evolucao',
-];
-
-const VALID_SCENARIOS: readonly ScenarioKey[] = ['sexta', 'semana', 'mes'];
-
-function parseTabParam(raw: string | null): TabKey {
-  if (raw && (VALID_TABS as readonly string[]).includes(raw)) {
-    return raw as TabKey;
-  }
-  return 'visao-geral';
-}
-
-function parseScenarioParam(raw: string | null): ScenarioKey {
-  if (raw && (VALID_SCENARIOS as readonly string[]).includes(raw)) {
-    return raw as ScenarioKey;
-  }
-  return 'sexta';
-}
 
 const TAB_HEADER_META: Record<TabKey, { title: string; subtitle: string }> = {
   'visao-geral': {
@@ -105,82 +63,60 @@ const TAB_HEADER_META: Record<TabKey, { title: string; subtitle: string }> = {
   },
 };
 
-const SIMULATED_CUSTOMERS = [
-  {
-    name: 'Gustavo Henrique',
-    phone: '(34) 9****-6219',
-    flavor: '1/2 Pepperoni, 1/2 Portuguesa • borda catupiry',
-    price: 88,
-  },
-  {
-    name: 'Beatriz Martins',
-    phone: '(34) 9****-3044',
-    flavor: '1/2 Frango c/ Catupiry, 1/2 Quatro Queijos • sem orégano',
-    price: 84,
-  },
-  {
-    name: 'Lucas Prado',
-    phone: '(34) 9****-9912',
-    flavor: 'Combo Família Balcão + Refrigerante 2L',
-    price: 98,
-  },
-];
-
-function nowTimeString(): string {
-  const now = new Date();
-  return [now.getHours(), now.getMinutes(), now.getSeconds()]
-    .map((n) => String(n).padStart(2, '0'))
-    .join(':');
-}
-
-export function DashboardClient() {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-
-  const activeTab = parseTabParam(searchParams.get('aba'));
-  const scenarioKey = parseScenarioParam(searchParams.get('periodo'));
+function DashboardShell() {
+  const {
+    activeTab,
+    scenarioKey,
+    scenario,
+    openDrawer,
+    assistantOpen,
+    orders,
+    handoffs,
+    purchaseSuggestions,
+    pulseEvents,
+    alerts,
+    filters,
+    activeOrdersCount,
+    stoneCollectedCount,
+    openHandoffsCount,
+    pendingPurchasesCount,
+    latestOrderCode,
+    setOpenDrawer,
+    setAssistantOpen,
+    navigateTab,
+    changeScenario,
+    setAlertFilter,
+    setOrdersFilter,
+    setHandoffsFilter,
+    setFefoFilter,
+    advanceOrder,
+    simulateIncomingOrder,
+    resetOrdersDemo,
+    resolveHandoff,
+    convertHandoffToRule,
+    adjustPurchaseQuantity,
+    decidePurchase,
+    resetPurchaseDecision,
+  } = useOperations();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [openDrawer, setOpenDrawer] = useState<DrawerType>(null);
-
-  const [orders, setOrders] = useState<PickupOrder[]>(INITIAL_PICKUP_ORDERS);
-  const [simCounter, setSimCounter] = useState(0);
-  const [handoffs, setHandoffs] = useState<HumanHandoff[]>(INITIAL_HANDOFFS);
-  const [purchaseSuggestions, setPurchaseSuggestions] = useState<PurchaseSuggestion[]>(
-    INITIAL_PURCHASE_SUGGESTIONS
-  );
-  const [pulseEvents, setPulseEvents] = useState<OperationPulseEvent[]>(INITIAL_PULSE_EVENTS);
 
   const desktopTabRefs = useRef<Partial<Record<TabKey, HTMLButtonElement | null>>>({});
   const mobileTabRefs = useRef<Partial<Record<TabKey, HTMLButtonElement | null>>>({});
 
-  const scenario = SCENARIO_DATASETS[scenarioKey];
-
-  const updateUrlParams = useCallback(
-    (updates: { aba?: TabKey; periodo?: ScenarioKey }) => {
-      const next = new URLSearchParams(searchParams.toString());
-      if (updates.aba) next.set('aba', updates.aba);
-      if (updates.periodo) next.set('periodo', updates.periodo);
-      const query = next.toString();
-      router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
-    },
-    [pathname, router, searchParams]
-  );
-
-  const setActiveTab = useCallback(
-    (tab: TabKey) => {
-      updateUrlParams({ aba: tab });
-    },
-    [updateUrlParams]
-  );
-
-  const setScenarioKey = useCallback(
-    (nextScenario: ScenarioKey) => {
-      updateUrlParams({ periodo: nextScenario });
-    },
-    [updateUrlParams]
-  );
+  // Atalho global ⌘K / Ctrl+K para abrir/fechar o assistente IA
+  useEffect(() => {
+    const handleShortcut = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setOpenDrawer(null);
+        setMobileMenuOpen(false);
+        setAssistantOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleShortcut);
+    return () => window.removeEventListener('keydown', handleShortcut);
+  }, [setAssistantOpen, setOpenDrawer]);
 
   // Sincroniza título do documento ao mudar de aba (WCAG / SPA navigation)
   useEffect(() => {
@@ -211,204 +147,6 @@ export function DashboardClient() {
     pending.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [activeTab]);
-
-  const activeOrdersCount = useMemo(
-    () => orders.filter((o) => o.status !== 'retirado-pago').length,
-    [orders]
-  );
-
-  const stoneCollectedCount = useMemo(
-    () => orders.filter((o) => o.status === 'retirado-pago').length,
-    [orders]
-  );
-
-  const openHandoffsCount = useMemo(
-    () => handoffs.filter((h) => h.status === 'aguardando').length,
-    [handoffs]
-  );
-
-  const pendingPurchasesCount = useMemo(
-    () => purchaseSuggestions.filter((p) => p.status === 'pendente').length,
-    [purchaseSuggestions]
-  );
-
-  const appendPulseEvent = (event: Omit<OperationPulseEvent, 'id' | 'time'>) => {
-    setPulseEvents((prev) => [
-      {
-        ...event,
-        id: `pls-${Date.now()}`,
-        time: nowTimeString(),
-      },
-      ...prev.slice(0, 14),
-    ]);
-  };
-
-  const handleAdvanceOrder = async (orderId: string, stoneMethod?: StonePaymentMethod) => {
-    const target = orders.find((o) => o.id === orderId);
-    if (!target) return;
-
-    const nextMap: Record<OrderStatus, OrderStatus> = {
-      'na-fila': 'no-forno',
-      'no-forno': 'pronto',
-      pronto: 'retirado-pago',
-      'retirado-pago': 'retirado-pago',
-    };
-    const nextStatus = nextMap[target.status];
-
-    await yunesMockAdapter.syncOrderStatus(target.yunesSyncId, nextStatus);
-
-    setOrders((prev) =>
-      prev.map((o) => {
-        if (o.id !== orderId) return o;
-        return {
-          ...o,
-          status: nextStatus,
-          stoneMethod: stoneMethod ?? o.stoneMethod,
-          notes:
-            nextStatus === 'no-forno'
-              ? 'No forno a lenha agora • Aviso automático preparado'
-              : nextStatus === 'pronto'
-                ? 'Cliente avisado no WhatsApp para retirar no balcão'
-                : `Retirado no balcão • Pago em ${stoneMethod ?? 'Maquininha Stone'}`,
-        };
-      })
-    );
-
-    appendPulseEvent({
-      category: nextStatus === 'retirado-pago' ? 'stone' : 'yunes',
-      title:
-        nextStatus === 'no-forno'
-          ? `Pedido ${target.code} entrou no forno`
-          : nextStatus === 'pronto'
-            ? `Pedido ${target.code} pronto p/ retirada`
-            : `Pedido ${target.code} retirado & pago (${stoneMethod ?? 'Stone'})`,
-      detail: `${target.customerName} • Atualizado via YunesAdapter`,
-      metaTag: nextStatus === 'retirado-pago' ? 'Stone Balcão' : 'Status Cozinha',
-    });
-  };
-
-  const handleSimulateIncomingOrder = async () => {
-    const template = SIMULATED_CUSTOMERS[simCounter % SIMULATED_CUSTOMERS.length];
-    const nextCodeNum = 4822 + simCounter;
-    const nextSyncNum = 9022 + simCounter;
-    setSimCounter((c) => c + 1);
-
-    const newOrder: PickupOrder = {
-      id: `ord-sim-${nextCodeNum}`,
-      code: `#MT-${nextCodeNum}`,
-      customerName: template.name,
-      customerPhoneMasked: template.phone,
-      items: [
-        {
-          id: `item-sim-${nextCodeNum}`,
-          name: 'Pizza Grande Retirada',
-          details: template.flavor,
-          quantity: 1,
-          unitPrice: template.price,
-          needsFill: true,
-        },
-      ],
-      totalAmount: template.price,
-      pickupTime: '20:40',
-      elapsedMinutes: 1,
-      status: 'na-fila',
-      yunesSyncId: `YN-${nextSyncNum}`,
-      yunesLatencyMs: 37,
-      notes: 'Novo pedido simulado via WhatsApp IA • Pagamento na Stone ao retirar',
-      sourceChannel: 'WhatsApp IA',
-      needsFill: true,
-    };
-
-    const res = await yunesMockAdapter.pushPickupOrder(newOrder);
-
-    setOrders((prev) => [{ ...newOrder, yunesLatencyMs: res.latencyMs }, ...prev]);
-
-    appendPulseEvent({
-      category: 'yunes',
-      title: `Novo pedido ${newOrder.code} enviado via YunesAdapter`,
-      detail: `${newOrder.customerName} • ${template.flavor} • Retirada 20:40`,
-      metaTag: `Mock ${res.latencyMs}ms`,
-    });
-  };
-
-  const handleResetOrdersDemo = () => {
-    setOrders(INITIAL_PICKUP_ORDERS);
-    setSimCounter(0);
-  };
-
-  const handleResolveHandoff = (handoffId: string) => {
-    const target = handoffs.find((h) => h.id === handoffId);
-    setHandoffs((prev) =>
-      prev.map((h) =>
-        h.id === handoffId
-          ? { ...h, status: 'resolvido', assignedTo: 'Lucas (mesmo WhatsApp)' }
-          : h
-      )
-    );
-    if (target) {
-      appendPulseEvent({
-        category: 'repasse',
-        title: `Repasse ${target.code} resolvido no balcão`,
-        detail: `${target.customerName} (${target.reason}) • Atendido no mesmo número`,
-        metaTag: 'Coexistência Meta',
-      });
-    }
-  };
-
-  const handleConvertHandoffToRule = (handoffId: string) => {
-    const target = handoffs.find((h) => h.id === handoffId);
-    setHandoffs((prev) =>
-      prev.map((h) => (h.id === handoffId ? { ...h, convertedToRule: true } : h))
-    );
-    if (target) {
-      appendPulseEvent({
-        category: 'governanca',
-        title: `Novo aprendizado adicionado à IA (${target.code})`,
-        detail: target.learnedRuleProposal ?? 'Regra incorporada para reduzir repasses.',
-        metaTag: 'Evolução IA',
-      });
-    }
-  };
-
-  const handleAdjustQuantity = (id: string, nextQty: number) => {
-    setPurchaseSuggestions((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, adjustedQty: nextQty } : p))
-    );
-  };
-
-  const handleDecidePurchase = (
-    id: string,
-    status: 'aprovado-geison' | 'aprovado-lucas' | 'recusado'
-  ) => {
-    const target = purchaseSuggestions.find((p) => p.id === id);
-    const decidedAt = nowTimeString().slice(0, 5);
-    setPurchaseSuggestions((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, status, decidedAt } : p))
-    );
-
-    if (target) {
-      const actor =
-        status === 'aprovado-geison'
-          ? 'Geison aprovou compra'
-          : status === 'aprovado-lucas'
-            ? 'Lucas aprovou compra'
-            : 'Compra recusada pela gestão';
-      appendPulseEvent({
-        category: 'governanca',
-        title: `${actor}: ${target.itemName}`,
-        detail: `${target.adjustedQty} ${target.unit} • ${target.supplierMock}`,
-        metaTag: 'Fase 2 Aprovação',
-      });
-    }
-  };
-
-  const handleResetPurchaseDecision = (id: string) => {
-    setPurchaseSuggestions((prev) =>
-      prev.map((p) =>
-        p.id === id ? { ...p, status: 'pendente', decidedAt: undefined } : p
-      )
-    );
-  };
 
   const navItems: Array<{
     key: TabKey;
@@ -460,10 +198,10 @@ export function DashboardClient() {
 
   const handleSelectTab = useCallback(
     (tab: TabKey) => {
-      setActiveTab(tab);
+      navigateTab(tab);
       setMobileMenuOpen(false);
     },
-    [setActiveTab]
+    [navigateTab]
   );
 
   const handleTabKeyDown = (
@@ -485,13 +223,12 @@ export function DashboardClient() {
     if (nextIndex === null) return;
     event.preventDefault();
     const nextTab = navItems[nextIndex].key;
-    setActiveTab(nextTab);
+    navigateTab(nextTab);
     const refMap = variant === 'desktop' ? desktopTabRefs : mobileTabRefs;
     refMap.current[nextTab]?.focus();
   };
 
   const tabHeader = TAB_HEADER_META[activeTab];
-  const latestOrderCode = orders[0]?.code ?? '#MT-4821';
 
   const renderSidebar = (variant: 'desktop' | 'mobile') => (
     <div className="rail-texture flex h-full flex-col justify-between text-rail-text border-r border-rail-border">
@@ -546,7 +283,10 @@ export function DashboardClient() {
                 }`}
               >
                 <span className="flex items-center gap-2.5 min-w-0">
-                  <span className={active ? 'text-rail-accent' : 'text-rail-text-muted'} aria-hidden="true">
+                  <span
+                    className={active ? 'text-rail-accent' : 'text-rail-text-muted'}
+                    aria-hidden="true"
+                  >
                     {item.icon}
                   </span>
                   <span className="truncate">{item.label}</span>
@@ -616,7 +356,10 @@ export function DashboardClient() {
       </a>
 
       {/* Desktop Permanent Sidebar */}
-      <aside className="hidden lg:block w-[260px] shrink-0 sticky top-0 h-screen" aria-label="Menu lateral">
+      <aside
+        className="hidden lg:block w-[260px] shrink-0 sticky top-0 h-screen"
+        aria-label="Menu lateral"
+      >
         {renderSidebar('desktop')}
       </aside>
 
@@ -669,7 +412,9 @@ export function DashboardClient() {
                     Dados de demonstração
                   </button>
                 </div>
-                <p className="hidden sm:block text-[13px] text-text-secondary mt-0.5">{tabHeader.subtitle}</p>
+                <p className="hidden sm:block text-[13px] text-text-secondary mt-0.5">
+                  {tabHeader.subtitle}
+                </p>
               </div>
             </div>
 
@@ -692,7 +437,7 @@ export function DashboardClient() {
                       key={item.key}
                       type="button"
                       aria-pressed={active}
-                      onClick={() => setScenarioKey(item.key)}
+                      onClick={() => changeScenario(item.key)}
                       className={`whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold transition-colors duration-150 ${
                         active
                           ? 'bg-bg-surface text-text-primary shadow-sm border border-border-subtle'
@@ -725,6 +470,24 @@ export function DashboardClient() {
                 <CreditCard className="h-3.5 w-3.5 text-success-text" aria-hidden="true" />
                 Stone
               </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setOpenDrawer(null);
+                  setAssistantOpen(true);
+                }}
+                aria-expanded={assistantOpen}
+                aria-keyshortcuts="Meta+K Control+K"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-accent-subtle border border-accent-solid/35 px-3 py-2 text-xs font-semibold text-accent-text hover:bg-accent-solid hover:text-text-on-solid transition-colors"
+                title="Abrir assistente operacional IA (⌘K ou Ctrl+K)"
+              >
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Assistente</span>
+                <kbd className="hidden sm:inline rounded bg-bg-surface/80 px-1 py-0.5 font-code text-[10px] font-semibold text-text-secondary border border-border-subtle">
+                  ⌘K
+                </kbd>
+              </button>
             </div>
           </div>
         </header>
@@ -744,11 +507,13 @@ export function DashboardClient() {
             {activeTab === 'visao-geral' && (
               <OverviewTab
                 scenario={scenario}
-                alerts={SMART_ALERTS}
+                alerts={alerts}
                 pulseEvents={pulseEvents}
                 pendingPurchasesCount={pendingPurchasesCount}
                 openHandoffsCount={openHandoffsCount}
                 onNavigate={handleSelectTab}
+                alertFilter={filters.alertas}
+                onAlertFilterChange={setAlertFilter}
               />
             )}
 
@@ -757,9 +522,15 @@ export function DashboardClient() {
             {activeTab === 'pedidos' && (
               <OrdersTab
                 orders={orders}
-                onAdvanceOrder={handleAdvanceOrder}
-                onSimulateIncomingOrder={handleSimulateIncomingOrder}
-                onResetOrdersDemo={handleResetOrdersDemo}
+                onAdvanceOrder={(id, method) => {
+                  void advanceOrder(id, method);
+                }}
+                onSimulateIncomingOrder={() => {
+                  void simulateIncomingOrder();
+                }}
+                onResetOrdersDemo={resetOrdersDemo}
+                filter={filters.pedidos}
+                onFilterChange={setOrdersFilter}
               />
             )}
 
@@ -769,17 +540,29 @@ export function DashboardClient() {
               <HandoffsTab
                 scenario={scenario}
                 handoffs={handoffs}
-                onResolveHandoff={handleResolveHandoff}
-                onConvertHandoffToRule={handleConvertHandoffToRule}
+                onResolveHandoff={(id) => {
+                  resolveHandoff(id);
+                }}
+                onConvertHandoffToRule={(id) => {
+                  convertHandoffToRule(id);
+                }}
+                statusFilter={filters.repasses}
+                onStatusFilterChange={setHandoffsFilter}
               />
             )}
 
             {activeTab === 'estoque' && (
               <InventoryTab
                 suggestions={purchaseSuggestions}
-                onAdjustQuantity={handleAdjustQuantity}
-                onDecidePurchase={handleDecidePurchase}
-                onResetPurchaseDecision={handleResetPurchaseDecision}
+                onAdjustQuantity={(id, qty) => {
+                  adjustPurchaseQuantity(id, qty);
+                }}
+                onDecidePurchase={(id, status) => {
+                  decidePurchase(id, status);
+                }}
+                onResetPurchaseDecision={resetPurchaseDecision}
+                fefoFilter={filters.fefo}
+                onFefoFilterChange={setFefoFilter}
               />
             )}
 
@@ -791,9 +574,12 @@ export function DashboardClient() {
         <footer className="border-t border-border-subtle bg-bg-subtle/60 px-4 sm:px-6 lg:px-8 py-3.5">
           <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-text-secondary">
             <span>
-              <strong className="text-text-primary">Minas Tchê</strong> (Uberlândia, MG) • Painel demonstrativo de operação e IA
+              <strong className="text-text-primary">Minas Tchê</strong> (Uberlândia, MG) • Painel
+              demonstrativo de operação e IA
             </span>
-            <span>Itens marcados como <em>simulado</em> ou <em>a confirmar</em> aguardam dados reais.</span>
+            <span>
+              Itens marcados como <em>simulado</em> ou <em>a confirmar</em> aguardam dados reais.
+            </span>
           </div>
         </footer>
       </div>
@@ -805,6 +591,17 @@ export function DashboardClient() {
         lastOrderCode={latestOrderCode}
         stoneCollectedCount={stoneCollectedCount}
       />
+
+      {/* Embedded AI Assistant Drawer (⌘K / Ctrl+K) */}
+      <AssistantDrawer />
     </div>
+  );
+}
+
+export function DashboardClient() {
+  return (
+    <OperationsProvider>
+      <DashboardShell />
+    </OperationsProvider>
   );
 }

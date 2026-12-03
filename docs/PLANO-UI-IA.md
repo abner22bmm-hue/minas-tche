@@ -86,14 +86,14 @@ Outros desvios críticos na camada de tema:
 - [x] **B4. Revisão das 7 abas:** regra de densidade (1 destaque + 3–5 KPIs + detalhes sob demanda), sentence case em rótulos e títulos, elevação visual de `Atendimento`, `Reativação` e `Repasses` com `BannerMedia`, correção de sliders em `EvolutionTab` (`<label htmlFor>`), correção de `focus:outline-none` e `<span>` vazio em `InventoryTab`, estados vazios nas filas/alertas e preservação das animações (`tab-enter`, `reveal`, `count-in`, `live-dot`) + `prefers-reduced-motion`.
 
 ### Frente C — IA dentro do painel (sem provedor real)
-- [ ] **C1. Camada de operações compartilhada (`src/lib/operations/`):** extrair estado e handlers de `DashboardClient.tsx` para `OperationsProvider` + `useOperations()`, com metadados de auditoria (`actor`, `confirmedBy`) e alinhamento semântico com `agent/src/flows/internal.ts` (`InternalRecipient`, `SuggestionStatus`, `HandoffReason`).
-- [ ] **C2. Registro de ações, permissões e contexto seguro (`src/lib/ai/`):**
+- [x] **C1. Camada de operações compartilhada (`src/lib/operations/`):** extrair estado e handlers de `DashboardClient.tsx` para `OperationsProvider` + `useOperations()`, com metadados de auditoria (`actor`, `confirmedBy`) e alinhamento semântico com `agent/src/flows/internal.ts` (`InternalRecipient`, `SuggestionStatus`, `HandoffReason`).
+- [x] **C2. Registro de ações, permissões e contexto seguro (`src/lib/ai/`):**
   - `actions.ts`: registro com schemas `zod` e 3 níveis (`auto`, `confirmar`, `somente-humano`).
   - `context.ts`: construtor de contexto da tela atual **sem PII** (remove nomes e telefones de clientes).
   - `provider.ts`: interface `AssistantProvider` + `MockAssistantProvider` determinístico (respostas baseadas nos mocks, streaming simulado, cobertura dos 3 níveis de permissão e gatilho opcional de erro).
-- [ ] **C3. Route Handler (`src/app/api/assistant/route.ts`):** validação `zod`, fallback automático para `MockAssistantProvider` quando não houver provedor configurado, resposta em streaming (NDJSON/SSE), zero chaves no repo, compatível com `cacheComponents: true` (sem `export const dynamic`).
-- [ ] **C4. Interface do Assistente (`src/components/assistant/AssistantDrawer.tsx`):** drawer lateral + atalho `⌘K`/`Ctrl+K`, sugestões contextuais por aba, cards de confirmação HITL (com seleção do aprovador `Lucas`/`Geison` e resumo explícito do impacto), card educativo/bloqueado para `somente-humano` ("O agente sugere, nunca compra"), estados vazio/digitando/streaming/erro, trilha com tag `IA` no `"Pulso da operação"`.
-- [ ] **C5. Documentação:** criar `docs/IA-NO-PAINEL.md`, atualizar `DESIGN.md` (incluindo 3 novos prompts Google Flow em §6 e nomes reais dos assets em `public/assets/`) e atualizar este `docs/PLANO-UI-IA.md`.
+- [x] **C3. Route Handler (`src/app/api/assistant/route.ts`):** validação `zod`, fallback automático para `MockAssistantProvider` quando não houver provedor configurado, resposta em streaming (NDJSON/SSE), zero chaves no repo, compatível com `cacheComponents: true` (sem `export const dynamic`).
+- [x] **C4. Interface do Assistente (`src/components/assistant/AssistantDrawer.tsx`):** drawer lateral + atalho `⌘K`/`Ctrl+K`, sugestões contextuais por aba, cards de confirmação HITL (com seleção do aprovador `Lucas`/`Geison` e resumo explícito do impacto), card educativo/bloqueado para `somente-humano` ("O agente sugere, nunca compra"), estados vazio/digitando/streaming/erro, trilha com tag `IA` no `"Pulso da operação"`.
+- [x] **C5. Documentação:** criar `docs/IA-NO-PAINEL.md`, atualizar `DESIGN.md` (incluindo 3 novos prompts Google Flow em §6 e nomes reais dos assets em `public/assets/`) e atualizar este `docs/PLANO-UI-IA.md`.
 
 ### Verificação Final
 - [ ] `npm run lint` e `npm run build` com 0 erros.
