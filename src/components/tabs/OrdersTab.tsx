@@ -16,12 +16,15 @@ import { OrderStatus, PickupOrder, StonePaymentMethod } from '@/types/dashboard'
 import { formatBRL } from '@/lib/formatters';
 import { BannerMedia } from '@/components/ui/BannerMedia';
 import { FillTag } from '@/components/ui/FillTag';
+import { EmptyState } from '@/components/ui/StateFeedback';
 
 interface OrdersTabProps {
   orders: PickupOrder[];
   onAdvanceOrder: (orderId: string, stoneMethod?: StonePaymentMethod) => void;
   onSimulateIncomingOrder: () => void;
   onResetOrdersDemo: () => void;
+  filter?: 'todos' | OrderStatus;
+  onFilterChange?: (filter: 'todos' | OrderStatus) => void;
 }
 
 const STATUS_META: Record<
@@ -31,15 +34,15 @@ const STATUS_META: Record<
   'na-fila': {
     label: 'Na fila (Yunes)',
     badgeClass: 'bg-warning-subtle text-warning-text border-warning-graphic/35',
-    nextAction: 'Enviar p/ forno',
+    nextAction: 'Enviar para o forno',
   },
   'no-forno': {
     label: 'No forno',
     badgeClass: 'bg-accent-subtle text-accent-text border-accent-solid/30',
-    nextAction: 'Marcar pronto p/ retirada',
+    nextAction: 'Marcar pronto para retirada',
   },
   pronto: {
-    label: 'Pronto p/ retirada',
+    label: 'Pronto para retirada',
     badgeClass: 'bg-success-subtle text-success-text border-success-solid/30',
     nextAction: 'Confirmar retirada e Stone',
   },
@@ -60,8 +63,13 @@ export function OrdersTab({
   onAdvanceOrder,
   onSimulateIncomingOrder,
   onResetOrdersDemo,
+  filter: controlledFilter,
+  onFilterChange,
 }: OrdersTabProps) {
-  const [filter, setFilter] = useState<'todos' | OrderStatus>('todos');
+  const [internalFilter, setInternalFilter] = useState<'todos' | OrderStatus>('todos');
+  const filter = controlledFilter ?? internalFilter;
+  const setFilter = onFilterChange ?? setInternalFilter;
+
   const [stonePickerOrderId, setStonePickerOrderId] = useState<string | null>(null);
 
   const counts = useMemo(() => {
@@ -74,6 +82,14 @@ export function OrdersTab({
     };
   }, [orders]);
 
+  const stoneTotal = useMemo(
+    () =>
+      orders
+        .filter((o) => o.status === 'retirado-pago')
+        .reduce((acc, o) => acc + o.totalAmount, 0),
+    [orders]
+  );
+
   const filteredOrders = useMemo(() => {
     if (filter === 'todos') return orders;
     return orders.filter((o) => o.status === filter);
@@ -81,22 +97,21 @@ export function OrdersTab({
 
   return (
     <div className="space-y-6">
-      {/* Operational Inviolable Rule Banner */}
+      {/* 1 Destaque principal: regra operacional inviolável com foto do balcão */}
       <section className="media-banner rounded-2xl bg-bg-rail text-rail-text px-6 py-6 lg:px-8 lg:py-8 lg:min-h-[200px] border border-rail-border flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <BannerMedia image="/assets/counter-pickup-editorial.webp" position="70% 60%" />
-        <div className="flex items-start gap-3.5">
+        <div className="flex items-start gap-3.5 max-w-2xl">
           <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rail-raised border border-rail-border-strong">
             <Store className="h-5 w-5 text-rail-warning" aria-hidden="true" />
           </div>
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-display text-base sm:text-lg font-bold text-text-on-solid">
-                100% retirada no balcão, pagamento na Stone
-              </h2>
-            </div>
+            <h2 className="font-display text-base sm:text-lg font-bold text-text-on-solid">
+              100% retirada no balcão, pagamento na Stone
+            </h2>
             <p className="text-xs text-rail-text-secondary mt-1 leading-relaxed">
               Não fazemos delivery e não enviamos link de pagamento online. Avance o status abaixo
-              para simular em tempo real o fluxo da cozinha até a retirada e cobrança presencial no balcão.
+              para simular em tempo real o fluxo da cozinha até a retirada e cobrança presencial no
+              balcão.
             </p>
           </div>
         </div>
@@ -122,16 +137,71 @@ export function OrdersTab({
         </div>
       </section>
 
+      {/* 4 KPIs da fila da cozinha e retirada (DESIGN.md §3) */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div className="editorial-card rounded-xl p-5">
+          <div className="flex items-center justify-between text-xs font-medium text-text-secondary">
+            <span>Na fila (Yunes)</span>
+            <Clock className="h-4 w-4 text-warning-graphic" aria-hidden="true" />
+          </div>
+          <div className="mt-3 font-display text-3xl font-bold text-text-primary font-mono-num">
+            {counts['na-fila']}
+          </div>
+          <p className="mt-2 text-xs text-text-secondary">Aguardando entrada no forno a lenha</p>
+        </div>
+
+        <div className="editorial-card rounded-xl p-5">
+          <div className="flex items-center justify-between text-xs font-medium text-text-secondary">
+            <span>No forno</span>
+            <Flame className="h-4 w-4 text-accent-text" aria-hidden="true" />
+          </div>
+          <div className="mt-3 font-display text-3xl font-bold text-accent-text font-mono-num">
+            {counts['no-forno']}
+          </div>
+          <p className="mt-2 text-xs text-text-secondary">Em assamento para janela agendada</p>
+        </div>
+
+        <div className="editorial-card rounded-xl p-5">
+          <div className="flex items-center justify-between text-xs font-medium text-text-secondary">
+            <span>Prontos para retirada</span>
+            <ShoppingBag className="h-4 w-4 text-success-text" aria-hidden="true" />
+          </div>
+          <div className="mt-3 font-display text-3xl font-bold text-success-text font-mono-num">
+            {counts.pronto}
+          </div>
+          <p className="mt-2 text-xs text-text-secondary">Cliente avisado no WhatsApp</p>
+        </div>
+
+        <div className="editorial-card rounded-xl p-5">
+          <div className="flex items-center justify-between text-xs font-medium text-text-secondary">
+            <span>Retirados e pagos (Stone)</span>
+            <CreditCard className="h-4 w-4 text-success-text" aria-hidden="true" />
+          </div>
+          <div className="mt-3 flex items-baseline justify-between gap-2">
+            <span className="font-display text-3xl font-bold text-text-primary font-mono-num">
+              {counts['retirado-pago']}
+            </span>
+            <span className="font-mono-num text-xs font-semibold text-success-text">
+              {formatBRL(stoneTotal)}
+            </span>
+          </div>
+          <div className="mt-2 flex items-center justify-between text-xs text-text-secondary">
+            <span>Recebido no balcão</span>
+            <FillTag variant="preencher" compact />
+          </div>
+        </div>
+      </section>
+
       {/* Filter Bar */}
       <section className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar pedidos por etapa">
           {(
             [
               { key: 'todos', label: 'Todos na fila' },
               { key: 'na-fila', label: 'Na fila (Yunes)' },
               { key: 'no-forno', label: 'No forno' },
-              { key: 'pronto', label: 'Pronto p/ retirada' },
-              { key: 'retirado-pago', label: 'Retirado e pago (Stone)' },
+              { key: 'pronto', label: 'Prontos para retirada' },
+              { key: 'retirado-pago', label: 'Retirados e pagos (Stone)' },
             ] as const
           ).map((item) => {
             const active = filter === item.key;
@@ -169,14 +239,16 @@ export function OrdersTab({
       {/* Orders Grid */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {filteredOrders.length === 0 ? (
-          <div className="lg:col-span-2 editorial-card rounded-2xl p-10 text-center">
-            <ShoppingBag className="h-8 w-8 text-text-muted mx-auto" aria-hidden="true" />
-            <p className="mt-3 text-sm font-semibold text-text-primary">
-              Nenhum pedido neste estágio no momento.
-            </p>
-            <p className="mt-1 text-xs text-text-secondary">
-              Use &ldquo;Simular novo pedido WhatsApp&rdquo; ou mude o filtro acima para visualizar outros pedidos.
-            </p>
+          <div className="lg:col-span-2">
+            <EmptyState
+              icon={<ShoppingBag className="h-5 w-5" aria-hidden="true" />}
+              title="Nenhum pedido neste estágio no momento"
+              description="Use “Simular novo pedido WhatsApp” ou limpe o filtro para visualizar todos os pedidos da fila."
+              actionLabel={filter !== 'todos' ? 'Ver todos os pedidos' : 'Simular novo pedido'}
+              onAction={
+                filter !== 'todos' ? () => setFilter('todos') : onSimulateIncomingOrder
+              }
+            />
           </div>
         ) : (
           filteredOrders.map((order) => {
@@ -199,7 +271,9 @@ export function OrdersTab({
                         className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-semibold ${meta.badgeClass}`}
                       >
                         {order.status === 'no-forno' && <Flame className="h-3 w-3" aria-hidden="true" />}
-                        {order.status === 'retirado-pago' && <CheckCircle2 className="h-3 w-3" aria-hidden="true" />}
+                        {order.status === 'retirado-pago' && (
+                          <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                        )}
                         {meta.label}
                       </span>
                     </div>

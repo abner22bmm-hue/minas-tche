@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
   Boxes,
   ClipboardList,
@@ -38,6 +39,7 @@ import { yunesMockAdapter } from '@/lib/adapters/yunes';
 import { MinasTcheMark } from '@/components/BrandMark';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { DrawerType, IntegrationDrawers } from '@/components/IntegrationDrawers';
+import { FocusTrapDrawer } from '@/components/ui/FocusTrapDrawer';
 import { OverviewTab } from '@/components/tabs/OverviewTab';
 import { InboundTab } from '@/components/tabs/InboundTab';
 import { OrdersTab } from '@/components/tabs/OrdersTab';
@@ -45,6 +47,32 @@ import { OutboundTab } from '@/components/tabs/OutboundTab';
 import { HandoffsTab } from '@/components/tabs/HandoffsTab';
 import { InventoryTab } from '@/components/tabs/InventoryTab';
 import { EvolutionTab } from '@/components/tabs/EvolutionTab';
+
+const VALID_TABS: readonly TabKey[] = [
+  'visao-geral',
+  'inbound',
+  'pedidos',
+  'outbound',
+  'repasses',
+  'estoque',
+  'evolucao',
+];
+
+const VALID_SCENARIOS: readonly ScenarioKey[] = ['sexta', 'semana', 'mes'];
+
+function parseTabParam(raw: string | null): TabKey {
+  if (raw && (VALID_TABS as readonly string[]).includes(raw)) {
+    return raw as TabKey;
+  }
+  return 'visao-geral';
+}
+
+function parseScenarioParam(raw: string | null): ScenarioKey {
+  if (raw && (VALID_SCENARIOS as readonly string[]).includes(raw)) {
+    return raw as ScenarioKey;
+  }
+  return 'sexta';
+}
 
 const TAB_HEADER_META: Record<TabKey, { title: string; subtitle: string }> = {
   'visao-geral': {
@@ -106,8 +134,13 @@ function nowTimeString(): string {
 }
 
 export function DashboardClient() {
-  const [activeTab, setActiveTab] = useState<TabKey>('visao-geral');
-  const [scenarioKey, setScenarioKey] = useState<ScenarioKey>('sexta');
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const activeTab = parseTabParam(searchParams.get('aba'));
+  const scenarioKey = parseScenarioParam(searchParams.get('periodo'));
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDrawer, setOpenDrawer] = useState<DrawerType>(null);
 
@@ -119,11 +152,47 @@ export function DashboardClient() {
   );
   const [pulseEvents, setPulseEvents] = useState<OperationPulseEvent[]>(INITIAL_PULSE_EVENTS);
 
+  const desktopTabRefs = useRef<Partial<Record<TabKey, HTMLButtonElement | null>>>({});
+  const mobileTabRefs = useRef<Partial<Record<TabKey, HTMLButtonElement | null>>>({});
+
   const scenario = SCENARIO_DATASETS[scenarioKey];
+
+  const updateUrlParams = useCallback(
+    (updates: { aba?: TabKey; periodo?: ScenarioKey }) => {
+      const next = new URLSearchParams(searchParams.toString());
+      if (updates.aba) next.set('aba', updates.aba);
+      if (updates.periodo) next.set('periodo', updates.periodo);
+      const query = next.toString();
+      router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    },
+    [pathname, router, searchParams]
+  );
+
+  const setActiveTab = useCallback(
+    (tab: TabKey) => {
+      updateUrlParams({ aba: tab });
+    },
+    [updateUrlParams]
+  );
+
+  const setScenarioKey = useCallback(
+    (nextScenario: ScenarioKey) => {
+      updateUrlParams({ periodo: nextScenario });
+    },
+    [updateUrlParams]
+  );
+
+  // Sincroniza título do documento ao mudar de aba (WCAG / SPA navigation)
+  useEffect(() => {
+    const meta = TAB_HEADER_META[activeTab];
+    document.title = `${meta.title} • Minas Tchê | ROV Soluções Inteligentes`;
+  }, [activeTab]);
 
   // Revela as seções abaixo da dobra conforme o scroll (uma vez por aba).
   useEffect(() => {
-    const sections = Array.from(document.querySelectorAll<HTMLElement>('#conteudo > div > section'));
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>('#conteudo [role="tabpanel"] > div > section')
+    );
     const fold = window.innerHeight * 0.9;
     const pending = sections.filter((el) => el.getBoundingClientRect().top > fold);
     if (pending.length === 0 || !('IntersectionObserver' in window)) return;
@@ -389,15 +458,42 @@ export function DashboardClient() {
     },
   ];
 
-  const handleSelectTab = (tab: TabKey) => {
-    setActiveTab(tab);
-    setMobileMenuOpen(false);
+  const handleSelectTab = useCallback(
+    (tab: TabKey) => {
+      setActiveTab(tab);
+      setMobileMenuOpen(false);
+    },
+    [setActiveTab]
+  );
+
+  const handleTabKeyDown = (
+    event: React.KeyboardEvent<HTMLButtonElement>,
+    index: number,
+    variant: 'desktop' | 'mobile'
+  ) => {
+    let nextIndex: number | null = null;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+      nextIndex = (index + 1) % navItems.length;
+    } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + navItems.length) % navItems.length;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = navItems.length - 1;
+    }
+
+    if (nextIndex === null) return;
+    event.preventDefault();
+    const nextTab = navItems[nextIndex].key;
+    setActiveTab(nextTab);
+    const refMap = variant === 'desktop' ? desktopTabRefs : mobileTabRefs;
+    refMap.current[nextTab]?.focus();
   };
 
   const tabHeader = TAB_HEADER_META[activeTab];
   const latestOrderCode = orders[0]?.code ?? '#MT-4821';
 
-  const SidebarContent = (
+  const renderSidebar = (variant: 'desktop' | 'mobile') => (
     <div className="rail-texture flex h-full flex-col justify-between text-rail-text border-r border-rail-border">
       <div>
         {/* Brand Block */}
@@ -405,7 +501,10 @@ export function DashboardClient() {
           <div className="flex items-center gap-3">
             <MinasTcheMark className="h-10 w-10 shrink-0" />
             <div className="min-w-0">
-              <div className="font-display text-lg font-bold tracking-tight text-text-on-solid leading-none">
+              <div
+                id={variant === 'mobile' ? 'mobile-nav-title' : undefined}
+                className="font-display text-lg font-bold tracking-tight text-text-on-solid leading-none"
+              >
                 Minas Tchê
               </div>
               <div className="text-[11px] text-rail-text-secondary mt-1 truncate">
@@ -416,16 +515,30 @@ export function DashboardClient() {
           <p className="mt-3 text-[11px] text-rail-text-muted">Projeto ROV Soluções Inteligentes</p>
         </div>
 
-        {/* Navigation Links */}
-        <nav className="px-3 py-4 space-y-1" aria-label="Navegação principal">
-          {navItems.map((item) => {
+        {/* Accessible ARIA Tablist Navigation */}
+        <div
+          role="tablist"
+          aria-orientation="vertical"
+          aria-label="Abas do painel operacional"
+          className="px-3 py-4 space-y-1"
+        >
+          {navItems.map((item, idx) => {
             const active = activeTab === item.key;
+            const refMap = variant === 'desktop' ? desktopTabRefs : mobileTabRefs;
             return (
               <button
                 key={item.key}
+                ref={(el) => {
+                  refMap.current[item.key] = el;
+                }}
+                id={`${variant}-tab-${item.key}`}
                 type="button"
+                role="tab"
+                aria-selected={active}
+                aria-controls={`panel-${item.key}`}
+                tabIndex={active ? 0 : -1}
                 onClick={() => handleSelectTab(item.key)}
-                aria-current={active ? 'page' : undefined}
+                onKeyDown={(e) => handleTabKeyDown(e, idx, variant)}
                 className={`relative w-full flex items-center justify-between gap-2 rounded-lg px-3.5 py-2.5 text-left text-[13px] font-medium transition-colors duration-150 ${
                   active
                     ? 'bg-white/[0.08] text-text-on-solid before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[3px] before:rounded-full before:bg-rail-accent'
@@ -433,7 +546,7 @@ export function DashboardClient() {
                 }`}
               >
                 <span className="flex items-center gap-2.5 min-w-0">
-                  <span className={active ? 'text-rail-accent' : 'text-rail-text-muted'}>
+                  <span className={active ? 'text-rail-accent' : 'text-rail-text-muted'} aria-hidden="true">
                     {item.icon}
                   </span>
                   <span className="truncate">{item.label}</span>
@@ -460,7 +573,7 @@ export function DashboardClient() {
               </button>
             );
           })}
-        </nav>
+        </div>
       </div>
 
       {/* Sidebar Footer: Operational Rules + Checklist Button */}
@@ -501,33 +614,30 @@ export function DashboardClient() {
       >
         Pular para o conteúdo
       </a>
+
       {/* Desktop Permanent Sidebar */}
-      <aside className="hidden lg:block w-[260px] shrink-0 sticky top-0 h-screen">
-        {SidebarContent}
+      <aside className="hidden lg:block w-[260px] shrink-0 sticky top-0 h-screen" aria-label="Menu lateral">
+        {renderSidebar('desktop')}
       </aside>
 
-      {/* Mobile Sidebar Overlay */}
-      {mobileMenuOpen && (
-        <div
-          className="fixed inset-0 z-50 flex lg:hidden bg-bg-rail/60 backdrop-blur-[2px]"
+      {/* Mobile Accessible Focus-Trap Sidebar Drawer */}
+      <FocusTrapDrawer
+        open={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+        labelledBy="mobile-nav-title"
+        side="left"
+        panelClassName="w-72 lg:hidden"
+      >
+        <button
+          type="button"
           onClick={() => setMobileMenuOpen(false)}
+          className="absolute top-4 right-3 z-10 rounded-lg p-2 text-rail-text-secondary hover:bg-rail-raised hover:text-text-on-solid"
+          aria-label="Fechar menu de navegação"
         >
-          <div
-            className="w-72 h-full relative"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(false)}
-              className="absolute top-4 right-3 z-10 rounded-lg p-1.5 text-rail-text-secondary hover:bg-rail-raised hover:text-text-on-solid"
-              aria-label="Fechar menu"
-            >
-              <X className="h-5 w-5" />
-            </button>
-            {SidebarContent}
-          </div>
-        </div>
-      )}
+          <X className="h-5 w-5" aria-hidden="true" />
+        </button>
+        {renderSidebar('mobile')}
+      </FocusTrapDrawer>
 
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
@@ -538,10 +648,11 @@ export function DashboardClient() {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="lg:hidden rounded-lg border border-border-default bg-bg-surface p-2 text-text-primary"
+                aria-expanded={mobileMenuOpen}
                 aria-label="Abrir navegação"
+                className="lg:hidden rounded-lg border border-border-default bg-bg-surface p-2 text-text-primary"
               >
-                <Menu className="h-5 w-5" />
+                <Menu className="h-5 w-5" aria-hidden="true" />
               </button>
               <div className="min-w-0">
                 <div className="flex items-center gap-2.5">
@@ -619,50 +730,61 @@ export function DashboardClient() {
         </header>
 
         {/* Active Tab Viewport */}
-        <main id="conteudo" key={activeTab} className="tab-enter flex-1 px-4 sm:px-6 lg:px-8 py-6 lg:py-8 max-w-[1360px] w-full mx-auto">
-          {activeTab === 'visao-geral' && (
-            <OverviewTab
-              scenario={scenario}
-              alerts={SMART_ALERTS}
-              pulseEvents={pulseEvents}
-              pendingPurchasesCount={pendingPurchasesCount}
-              openHandoffsCount={openHandoffsCount}
-              onNavigate={handleSelectTab}
-            />
-          )}
+        <main
+          id="conteudo"
+          tabIndex={-1}
+          key={activeTab}
+          className="tab-enter flex-1 px-4 sm:px-6 lg:px-8 py-6 lg:py-8 max-w-[1360px] w-full mx-auto focus:outline-none"
+        >
+          <div
+            id={`panel-${activeTab}`}
+            role="tabpanel"
+            aria-labelledby={`desktop-tab-${activeTab}`}
+          >
+            {activeTab === 'visao-geral' && (
+              <OverviewTab
+                scenario={scenario}
+                alerts={SMART_ALERTS}
+                pulseEvents={pulseEvents}
+                pendingPurchasesCount={pendingPurchasesCount}
+                openHandoffsCount={openHandoffsCount}
+                onNavigate={handleSelectTab}
+              />
+            )}
 
-          {activeTab === 'inbound' && <InboundTab scenario={scenario} />}
+            {activeTab === 'inbound' && <InboundTab scenario={scenario} />}
 
-          {activeTab === 'pedidos' && (
-            <OrdersTab
-              orders={orders}
-              onAdvanceOrder={handleAdvanceOrder}
-              onSimulateIncomingOrder={handleSimulateIncomingOrder}
-              onResetOrdersDemo={handleResetOrdersDemo}
-            />
-          )}
+            {activeTab === 'pedidos' && (
+              <OrdersTab
+                orders={orders}
+                onAdvanceOrder={handleAdvanceOrder}
+                onSimulateIncomingOrder={handleSimulateIncomingOrder}
+                onResetOrdersDemo={handleResetOrdersDemo}
+              />
+            )}
 
-          {activeTab === 'outbound' && <OutboundTab scenario={scenario} />}
+            {activeTab === 'outbound' && <OutboundTab scenario={scenario} />}
 
-          {activeTab === 'repasses' && (
-            <HandoffsTab
-              scenario={scenario}
-              handoffs={handoffs}
-              onResolveHandoff={handleResolveHandoff}
-              onConvertHandoffToRule={handleConvertHandoffToRule}
-            />
-          )}
+            {activeTab === 'repasses' && (
+              <HandoffsTab
+                scenario={scenario}
+                handoffs={handoffs}
+                onResolveHandoff={handleResolveHandoff}
+                onConvertHandoffToRule={handleConvertHandoffToRule}
+              />
+            )}
 
-          {activeTab === 'estoque' && (
-            <InventoryTab
-              suggestions={purchaseSuggestions}
-              onAdjustQuantity={handleAdjustQuantity}
-              onDecidePurchase={handleDecidePurchase}
-              onResetPurchaseDecision={handleResetPurchaseDecision}
-            />
-          )}
+            {activeTab === 'estoque' && (
+              <InventoryTab
+                suggestions={purchaseSuggestions}
+                onAdjustQuantity={handleAdjustQuantity}
+                onDecidePurchase={handleDecidePurchase}
+                onResetPurchaseDecision={handleResetPurchaseDecision}
+              />
+            )}
 
-          {activeTab === 'evolucao' && <EvolutionTab />}
+            {activeTab === 'evolucao' && <EvolutionTab />}
+          </div>
         </main>
 
         {/* Subtle Footer */}

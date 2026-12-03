@@ -13,7 +13,9 @@ import {
 import {
   ArrowRight,
   CheckCircle2,
+  Clock,
   Compass,
+  Gauge,
   Layers,
   ShieldCheck,
   TrendingUp,
@@ -33,7 +35,16 @@ import {
 } from '@/lib/chartTheme';
 import { BannerMedia } from '@/components/ui/BannerMedia';
 import { FillTag } from '@/components/ui/FillTag';
+import { AccessibleChart } from '@/components/ui/AccessibleChart';
 import { useIsClient } from '@/components/ui/useIsClient';
+
+const MATURITY_CHART_DATA = [
+  { etapa: 'Antes', autonomia: 0, recuperacao: 0 },
+  { etapa: 'Fase 0', autonomia: 25, recuperacao: 15 },
+  { etapa: 'Fase 1', autonomia: 86, recuperacao: 78 },
+  { etapa: 'Fase 2', autonomia: 90, recuperacao: 90 },
+  { etapa: 'Fase 3', autonomia: 92, recuperacao: 100 },
+];
 
 export function EvolutionTab() {
   const isClient = useIsClient();
@@ -56,20 +67,26 @@ export function EvolutionTab() {
     };
   }, [fridaysPerMonth, avgTicketSim]);
 
-  const maturityChartData = [
-    { etapa: 'Antes', autonomia: 0, recuperacao: 0 },
-    { etapa: 'Fase 0', autonomia: 25, recuperacao: 15 },
-    { etapa: 'Fase 1', autonomia: 86, recuperacao: 78 },
-    { etapa: 'Fase 2', autonomia: 90, recuperacao: 90 },
-    { etapa: 'Fase 3', autonomia: 92, recuperacao: 100 },
-  ];
+  const maturityTableRows = useMemo(
+    () =>
+      MATURITY_CHART_DATA.map((row) => ({
+        etapa: row.etapa,
+        autonomia: `${row.autonomia}%`,
+        recuperacao: `${row.recuperacao}%`,
+      })),
+    []
+  );
 
   return (
     <div className="space-y-6">
-      {/* Executive Header */}
-      <section className="media-banner rounded-2xl bg-bg-rail text-rail-text p-6 lg:p-8 lg:min-h-[240px] border border-rail-border flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <BannerMedia image="/assets/evolution-peel-poster.webp" video="/assets/evolution-peel-loop.mp4" position="right center" />
-        <div className="space-y-1.5 max-w-3xl">
+      {/* 1 Destaque principal: Banner de Evolução com vídeo em loop e botão de pausa */}
+      <section className="media-banner rounded-2xl bg-bg-rail text-rail-text p-6 lg:p-8 lg:min-h-[220px] border border-rail-border flex flex-col justify-center">
+        <BannerMedia
+          image="/assets/evolution-peel-poster.webp"
+          video="/assets/evolution-peel-loop.mp4"
+          position="right center"
+        />
+        <div className="space-y-2 max-w-2xl">
           <div className="flex items-center gap-2 text-xs font-bold text-rail-warning">
             <Compass className="h-4 w-4" aria-hidden="true" />
             Roteiro de evolução
@@ -84,20 +101,58 @@ export function EvolutionTab() {
             <strong className="text-text-on-solid">Taliene</strong>, e as metas de cada etapa.
           </p>
         </div>
+      </section>
 
-        <div className="rounded-xl bg-rail-surface/85 backdrop-blur-md border border-rail-border-strong px-4 py-3 shrink-0">
-          <div className="text-[10px] text-rail-text-muted">
-            Maturidade da fase selecionada
+      {/* 3 KPIs da fase / simulação (DESIGN.md §3) */}
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="editorial-card rounded-xl p-5">
+          <div className="flex items-center justify-between text-xs font-medium text-text-secondary">
+            <span>Maturidade da automação</span>
+            <Gauge className="h-4 w-4 text-success-text" aria-hidden="true" />
           </div>
-          <div className="font-mono-num text-2xl font-bold text-rail-success mt-0.5">
+          <div className="mt-3 font-display text-3xl font-bold text-success-text font-mono-num">
             {selectedPhase.maturityPercent}%
           </div>
-          <div className="text-[11px] text-rail-text-secondary">{selectedPhase.numberLabel}</div>
+          <p className="mt-2 text-xs text-text-secondary">
+            {selectedPhase.numberLabel} · {selectedPhase.statusLabel}
+          </p>
+        </div>
+
+        <div className="editorial-card rounded-xl p-5">
+          <div className="flex items-center justify-between text-xs font-medium text-text-secondary">
+            <span>Pedidos e receita recuperados / mês</span>
+            <TrendingUp className="h-4 w-4 text-accent-text" aria-hidden="true" />
+          </div>
+          <div className="mt-3 flex items-baseline justify-between gap-2">
+            <span className="font-display text-3xl font-bold text-accent-text font-mono-num">
+              {formatBRL(projectedImpact.monthlyRecoveredRevenue)}
+            </span>
+            <FillTag variant="preencher" compact />
+          </div>
+          <p className="mt-2 text-xs text-text-secondary">
+            ~<strong className="font-mono-num text-text-primary">{formatNumber(projectedImpact.monthlyOrdersRecovered)}</strong> retiradas/mês ({fridaysPerMonth} sextas)
+          </p>
+        </div>
+
+        <div className="editorial-card rounded-xl p-5">
+          <div className="flex items-center justify-between text-xs font-medium text-text-secondary">
+            <span>Horas economizadas / mês</span>
+            <Clock className="h-4 w-4 text-text-primary" aria-hidden="true" />
+          </div>
+          <div className="mt-3 font-display text-3xl font-bold text-text-primary font-mono-num">
+            ~{formatNumber(projectedImpact.monthlyHoursSaved)}h
+          </div>
+          <p className="mt-2 text-xs text-text-secondary">
+            Equipe liberada para o balcão e o salão do rodízio
+          </p>
         </div>
       </section>
 
       {/* Interactive Phase Selector Timeline */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <section
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
+        aria-label="Linha do tempo das fases"
+      >
         {EVOLUTION_PHASES.map((phase, index) => {
           const isSelected = phase.id === selectedPhase.id;
           return (
@@ -176,9 +231,7 @@ export function EvolutionTab() {
                 key={m.label}
                 className="rounded-xl bg-bg-page border border-border-subtle px-4 py-2.5"
               >
-                <div className="text-[10px] text-text-muted">
-                  {m.label}
-                </div>
+                <div className="text-[10px] text-text-muted">{m.label}</div>
                 <div className="font-mono-num text-sm font-bold text-text-primary mt-0.5">
                   {m.target}
                 </div>
@@ -269,9 +322,8 @@ export function EvolutionTab() {
         </div>
       </section>
 
-      {/* Executive Comparison Table + Interactive Monthly Impact Simulator */}
+      {/* Executive Comparison Table + Interactive Monthly Impact Simulator + AccessibleChart */}
       <section className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-        {/* Table: Antes vs Fase 1 vs Fase 2 */}
         <div className="xl:col-span-7 editorial-card rounded-2xl p-6">
           <div className="flex items-center justify-between gap-2 pb-4 border-b border-border-subtle">
             <div>
@@ -288,20 +340,22 @@ export function EvolutionTab() {
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-border-subtle text-[11px] text-text-muted">
-                  <th className="py-2.5 pr-3 font-semibold">Indicador</th>
-                  <th className="py-2.5 px-3 font-semibold">Antes</th>
-                  <th className="py-2.5 px-3 font-semibold text-accent-text">Fase 1</th>
-                  <th className="py-2.5 pl-3 font-semibold text-success-text">Fase 2</th>
+                <tr className="bg-bg-subtle border-b border-border-subtle text-xs text-text-secondary">
+                  <th scope="col" className="py-2.5 px-3 font-semibold rounded-tl-lg">Indicador</th>
+                  <th scope="col" className="py-2.5 px-3 font-semibold">Antes</th>
+                  <th scope="col" className="py-2.5 px-3 font-semibold text-accent-text">Fase 1</th>
+                  <th scope="col" className="py-2.5 px-3 font-semibold text-success-text rounded-tr-lg">
+                    Fase 2
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border-subtle text-xs">
                 {BEFORE_VS_PHASE_COMPARISON.map((row) => (
                   <tr key={row.metric} className="hover:bg-bg-subtle/60">
-                    <td className="py-3.5 pr-3 font-semibold text-text-primary">{row.metric}</td>
+                    <td className="py-3.5 px-3 font-semibold text-text-primary">{row.metric}</td>
                     <td className="py-3.5 px-3 text-text-muted">{row.before}</td>
                     <td className="py-3.5 px-3 font-medium text-text-primary">{row.phase1}</td>
-                    <td className="py-3.5 pl-3 font-medium text-success-text">{row.phase2}</td>
+                    <td className="py-3.5 px-3 font-medium text-success-text">{row.phase2}</td>
                   </tr>
                 ))}
               </tbody>
@@ -309,131 +363,151 @@ export function EvolutionTab() {
           </div>
         </div>
 
-        {/* Interactive Monthly Impact Simulator + Maturity Chart */}
-        <div className="xl:col-span-5 editorial-card rounded-2xl p-6 space-y-5">
-          <div className="flex items-center justify-between gap-2">
-            <div>
-              <div className="flex items-center gap-1.5">
-                <TrendingUp className="h-4 w-4 text-accent-text" aria-hidden="true" />
-                <h2 className="font-display text-lg font-bold text-text-primary">
-                  Simulador de impacto mensal
-                </h2>
-              </div>
-              <p className="text-xs text-text-secondary mt-0.5">
-                Ajuste ticket médio e sextas no mês <FillTag variant="preencher" compact />
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-3 rounded-xl bg-bg-page border border-border-subtle p-4">
-            <div>
-              <div className="flex items-center justify-between text-xs mb-1">
-                <label htmlFor="sim-ticket-medio" className="text-text-secondary">
-                  Ticket médio simulado
-                </label>
-                <span className="font-mono-num font-bold text-text-primary">
-                  {formatBRL(avgTicketSim, 2)}
-                </span>
-              </div>
-              <input
-                id="sim-ticket-medio"
-                type="range"
-                min={70}
-                max={130}
-                step={5}
-                value={avgTicketSim}
-                onChange={(e) => setAvgTicketSim(Number(e.target.value))}
-                className="w-full accent-accent-solid"
-              />
-            </div>
-
-            <div>
-              <div className="flex items-center justify-between text-xs mb-1">
-                <label htmlFor="sim-sextas-mes" className="text-text-secondary">
-                  Sextas-feiras de pico no mês
-                </label>
-                <span className="font-mono-num font-bold text-text-primary">
-                  {fridaysPerMonth} sextas
-                </span>
-              </div>
-              <input
-                id="sim-sextas-mes"
-                type="range"
-                min={4}
-                max={5}
-                step={1}
-                value={fridaysPerMonth}
-                onChange={(e) => setFridaysPerMonth(Number(e.target.value))}
-                className="w-full accent-warning-graphic"
-              />
-            </div>
-
-            <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border-subtle">
+        {/* Simulator + Maturity AccessibleChart */}
+        <div className="xl:col-span-5 space-y-6">
+          <div className="editorial-card rounded-2xl p-6 space-y-4">
+            <div className="flex items-center justify-between gap-2">
               <div>
-                <div className="text-[10px] text-text-muted">
-                  Receita recuperada / mês
+                <div className="flex items-center gap-1.5">
+                  <TrendingUp className="h-4 w-4 text-accent-text" aria-hidden="true" />
+                  <h2 className="font-display text-lg font-bold text-text-primary">
+                    Simulador de impacto mensal
+                  </h2>
                 </div>
-                <div className="font-mono-num text-xl font-bold text-accent-text mt-0.5">
-                  {formatBRL(projectedImpact.monthlyRecoveredRevenue)}
-                </div>
+                <p className="text-xs text-text-secondary mt-0.5">
+                  Ajuste ticket médio e sextas no mês <FillTag variant="preencher" compact />
+                </p>
               </div>
+            </div>
+
+            <div className="space-y-3 rounded-xl bg-bg-page border border-border-subtle p-4">
               <div>
-                <div className="text-[10px] text-text-muted">
-                  Horas poupadas / mês
+                <div className="flex items-center justify-between text-xs mb-1">
+                  <label htmlFor="sim-ticket-medio" className="text-text-secondary">
+                    Ticket médio simulado
+                  </label>
+                  <span className="font-mono-num font-bold text-text-primary">
+                    {formatBRL(avgTicketSim, 2)}
+                  </span>
                 </div>
-                <div className="font-mono-num text-xl font-bold text-success-text mt-0.5">
-                  ~{formatNumber(projectedImpact.monthlyHoursSaved)}h
+                <input
+                  id="sim-ticket-medio"
+                  type="range"
+                  min={70}
+                  max={130}
+                  step={5}
+                  value={avgTicketSim}
+                  onChange={(e) => setAvgTicketSim(Number(e.target.value))}
+                  className="w-full accent-accent-solid"
+                />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between text-xs mb-1">
+                  <label htmlFor="sim-sextas-mes" className="text-text-secondary">
+                    Sextas-feiras de pico no mês
+                  </label>
+                  <span className="font-mono-num font-bold text-text-primary">
+                    {fridaysPerMonth} sextas
+                  </span>
+                </div>
+                <input
+                  id="sim-sextas-mes"
+                  type="range"
+                  min={4}
+                  max={5}
+                  step={1}
+                  value={fridaysPerMonth}
+                  onChange={(e) => setFridaysPerMonth(Number(e.target.value))}
+                  className="w-full accent-warning-graphic"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border-subtle">
+                <div>
+                  <div className="text-[10px] text-text-muted">Receita recuperada / mês</div>
+                  <div className="font-mono-num text-xl font-bold text-accent-text mt-0.5">
+                    {formatBRL(projectedImpact.monthlyRecoveredRevenue)}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[10px] text-text-muted">Horas poupadas / mês</div>
+                  <div className="font-mono-num text-xl font-bold text-success-text mt-0.5">
+                    ~{formatNumber(projectedImpact.monthlyHoursSaved)}h
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="h-[175px] w-full">
-            {isClient ? (
-              <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-                <BarChart
-                  data={maturityChartData}
-                  margin={{ top: 6, right: 8, left: -20, bottom: 0 }}
-                >
-                  <CartesianGrid strokeDasharray="3 3" stroke={CHART_COLORS.grid} vertical={false} />
-                  <XAxis
-                    dataKey="etapa"
-                    tick={CHART_AXIS_TICK_SM}
-                    axisLine={{ stroke: CHART_COLORS.grid }}
-                    tickLine={false}
-                  />
-                  <YAxis
-                    unit="%"
-                    domain={[0, 100]}
-                    tick={CHART_AXIS_TICK_SM}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <Tooltip
-                    contentStyle={CHART_TOOLTIP_CONTENT_STYLE}
-                    labelStyle={CHART_TOOLTIP_LABEL_STYLE}
-                    itemStyle={CHART_TOOLTIP_ITEM_STYLE}
-                  />
-                  <Bar
-                    dataKey="autonomia"
-                    name="% Resolução IA"
-                    fill={CHART_COLORS.series3}
-                    radius={[5, 5, 0, 0]}
-                    barSize={18}
-                  />
-                  <Bar
-                    dataKey="recuperacao"
-                    name="Índice impacto"
-                    fill={CHART_COLORS.series4}
-                    radius={[5, 5, 0, 0]}
-                    barSize={18}
-                  />
-                </BarChart>
-              </ResponsiveContainer>
-            ) : (
-              <div className="h-full w-full rounded-xl bg-bg-subtle" />
-            )}
-          </div>
+          <AccessibleChart
+            id="evolution-maturity-chart"
+            title="Curva de maturidade por fase"
+            conclusion="A Fase 1 já entrega 86% de resolução autônoma; as Fases 2 e 3 consolidam estoque FEFO e previsão de demanda."
+            ariaDescription="Gráfico de barras comparando percentual de resolução IA e índice de impacto operacional de Antes até a Fase 3."
+            heightClass="h-[190px]"
+            isLoading={!isClient}
+            isEmpty={MATURITY_CHART_DATA.length === 0}
+            legend={
+              <>
+                <span className="inline-flex items-center gap-1.5 text-text-secondary">
+                  <span className="h-2.5 w-2.5 rounded-sm bg-chart-3" />
+                  % resolução IA
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-text-secondary">
+                  <span className="h-2.5 w-2.5 rounded-sm bg-chart-4" />
+                  Índice de impacto
+                </span>
+              </>
+            }
+            tableColumns={[
+              { key: 'etapa', label: 'Etapa' },
+              { key: 'autonomia', label: 'Resolução IA', align: 'right' },
+              { key: 'recuperacao', label: 'Índice impacto', align: 'right' },
+            ]}
+            tableRows={maturityTableRows}
+          >
+            <ResponsiveContainer width="100%" height="100%" minWidth={0}>
+              <BarChart
+                data={MATURITY_CHART_DATA}
+                margin={{ top: 6, right: 8, left: -20, bottom: 0 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" stroke={CHART_COLORS.grid} vertical={false} />
+                <XAxis
+                  dataKey="etapa"
+                  tick={CHART_AXIS_TICK_SM}
+                  axisLine={{ stroke: CHART_COLORS.grid }}
+                  tickLine={false}
+                />
+                <YAxis
+                  unit="%"
+                  domain={[0, 100]}
+                  tick={CHART_AXIS_TICK_SM}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                <Tooltip
+                  contentStyle={CHART_TOOLTIP_CONTENT_STYLE}
+                  labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                  itemStyle={CHART_TOOLTIP_ITEM_STYLE}
+                />
+                <Bar
+                  dataKey="autonomia"
+                  name="% Resolução IA"
+                  fill={CHART_COLORS.series3}
+                  radius={[5, 5, 0, 0]}
+                  barSize={18}
+                />
+                <Bar
+                  dataKey="recuperacao"
+                  name="Índice impacto"
+                  fill={CHART_COLORS.series4}
+                  radius={[5, 5, 0, 0]}
+                  barSize={18}
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          </AccessibleChart>
         </div>
       </section>
     </div>

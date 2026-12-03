@@ -77,13 +77,13 @@ Outros desvios críticos na camada de tema:
 - [x] **A4. Verificação de exceções HEX e contraste AA:** validar `grep -rEo '#[0-9A-Fa-f]{6}' src/components` contendo apenas a exceção documentada de `BrandMark.tsx`.
 
 ### Frente B — UI, UX e Acessibilidade em todas as abas
-- [ ] **B1. Sincronização de URL (`?aba=` e `?periodo=`):** leitura e escrita via `useSearchParams` + `router.replace`, com `<Suspense fallback={<DashboardSkeleton />}>` em `src/app/page.tsx`.
-- [ ] **B2. Acessibilidade de navegação e foco:** `role="tablist"`, `role="tab"`, `aria-selected`, roving `tabIndex`, setas + `Home`/`End`, `role="tabpanel"` em `#conteudo`; `FocusTrapDrawer` reutilizável para menu mobile, `IntegrationDrawers` e painel da IA (`Escape`, focus trap, `overscroll-behavior: contain`, restauração de foco).
-- [ ] **B3. `BannerMedia` + `AccessibleChart` + `StateFeedback`:**
+- [x] **B1. Sincronização de URL (`?aba=` e `?periodo=`):** leitura e escrita via `useSearchParams` + `router.replace`, com `<Suspense fallback={<DashboardSkeleton />}>` em `src/app/page.tsx`.
+- [x] **B2. Acessibilidade de navegação e foco:** `role="tablist"`, `role="tab"`, `aria-selected`, roving `tabIndex`, setas + `Home`/`End`, `role="tabpanel"` em `#conteudo`; `FocusTrapDrawer` reutilizável para menu mobile, `IntegrationDrawers` e painel da IA (`Escape`, focus trap, `overscroll-behavior: contain`, restauração de foco).
+- [x] **B3. `BannerMedia` + `AccessibleChart` + `StateFeedback`:**
   - `BannerMedia.tsx`: suporte a modo textura basalto (sem inventar imagem/vídeo) + controle discreto de pausar/reproduzir vídeo (WCAG 2.2.2) + pausa em `document.hidden`.
   - `AccessibleChart.tsx`: título, 1 frase de conclusão, `role="img"` + `<title>`/`<desc>`, botão `"Ver tabela de dados"`, estados de carregamento (sem CLS), vazio e erro.
   - `StateFeedback.tsx`: componentes padronizados para vazio, carregando e erro.
-- [ ] **B4. Revisão das 7 abas:** regra de densidade (1 destaque + 3–5 KPIs + detalhes sob demanda), sentence case em rótulos e títulos, elevação visual de `Atendimento`, `Reativação` e `Repasses` com `BannerMedia`, correção de sliders em `EvolutionTab` (`<label htmlFor>`), correção de `focus:outline-none` e `<span>` vazio em `InventoryTab`, estados vazios nas filas/alertas e preservação das animações (`tab-enter`, `reveal`, `count-in`, `live-dot`) + `prefers-reduced-motion`.
+- [x] **B4. Revisão das 7 abas:** regra de densidade (1 destaque + 3–5 KPIs + detalhes sob demanda), sentence case em rótulos e títulos, elevação visual de `Atendimento`, `Reativação` e `Repasses` com `BannerMedia`, correção de sliders em `EvolutionTab` (`<label htmlFor>`), correção de `focus:outline-none` e `<span>` vazio em `InventoryTab`, estados vazios nas filas/alertas e preservação das animações (`tab-enter`, `reveal`, `count-in`, `live-dot`) + `prefers-reduced-motion`.
 
 ### Frente C — IA dentro do painel (sem provedor real)
 - [ ] **C1. Camada de operações compartilhada (`src/lib/operations/`):** extrair estado e handlers de `DashboardClient.tsx` para `OperationsProvider` + `useOperations()`, com metadados de auditoria (`actor`, `confirmedBy`) e alinhamento semântico com `agent/src/flows/internal.ts` (`InternalRecipient`, `SuggestionStatus`, `HandoffReason`).
@@ -137,6 +137,6 @@ Outros desvios críticos na camada de tema:
 
 - **Etapa 0:** Concluída. Diagnóstico completo com `arquivo:linha`, 770 hex mapeados, baseline de 20/20 testes em `agent/` verificado.
 - **Frente A:** Concluída. Tokens semânticos Tailwind v4 + `.dark`, script pré-hidratação sem FOUC, `ThemeToggle` (`Claro` / `Escuro` / `Sistema`), 770 → 6 hex em `src/components/` (apenas `BrandMark.tsx`), `npm run lint` e `npm run build` com 0 erros.
-- **Frente B:** Em andamento.
-- **Frente C:** Pendente.
+- **Frente B:** Concluída. URL sync (`?aba=`/`?periodo=`) com `<Suspense>` sem CLS, `role="tablist"` + navegação por setas/`Home`/`End`, `FocusTrapDrawer` em menu mobile e drawers, `BannerMedia` com pausa WCAG 2.2.2 e modo textura basalto para `Atendimento`/`Reativação`/`Repasses`, `AccessibleChart` com tabela de dados nos 6 gráficos, 1 destaque + 3–4 KPIs em todas as 7 abas, sentence case e estados vazio/carregando/erro.
+- **Frente C:** Em andamento.
 - **Verificação final (Playwright + axe + build):** Pendente.

@@ -66,6 +66,8 @@ export interface OperationPulseEvent {
   title: string;
   detail: string;
   metaTag: string;
+  isAiAction?: boolean;
+  confirmedBy?: string;
 }
 
 export interface HourlyTrafficPoint {
