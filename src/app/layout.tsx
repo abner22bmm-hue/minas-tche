@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { Bricolage_Grotesque, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import { ThemeProvider } from '@/components/ThemeProvider';
+import { IntroShell } from '@/components/intro/IntroGate';
 import { THEME_PREHYDRATION_SCRIPT } from '@/lib/theme';
+import { INTRO_PREHYDRATION_SCRIPT } from '@/lib/intro';
 import './globals.css';
 
 const bricolage = Bricolage_Grotesque({
@@ -44,9 +46,12 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_PREHYDRATION_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: INTRO_PREHYDRATION_SCRIPT }} />
       </head>
       <body className="min-h-full bg-bg-page text-text-primary font-sans selection:bg-accent-solid/15 selection:text-text-primary">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <IntroShell>{children}</IntroShell>
+        </ThemeProvider>
       </body>
     </html>
   );

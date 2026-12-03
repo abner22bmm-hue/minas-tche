@@ -100,6 +100,14 @@
   --shadow-card: 0 1px 2px rgba(24, 21, 18, 0.04), 0 8px 20px -12px rgba(24, 21, 18, 0.1);
   --shadow-floating: 0 4px 12px -2px rgba(24, 21, 18, 0.1), 0 16px 32px -12px rgba(24, 21, 18, 0.16);
   --shadow-drawer: -12px 0 36px -8px rgba(24, 21, 18, 0.22);
+
+  /* Tokens fixos da marca para a animação de entrada (independentes de tema) */
+  --color-brand-red: #d84b37;
+  --color-brand-black: #232323;
+  --color-intro-basalt: #161311;
+  --color-intro-cream: #efe7dc;
+  --color-intro-cta: #b82914;
+  --color-intro-cta-hover: #99200e;
 }
 
 /* Mecanismo único de modo escuro — classe .dark no <html> + color-scheme */
@@ -407,6 +415,96 @@ button:not(:disabled):active {
   scrollbar-width: none;
 }
 
+/* Porta de entrada (IntroGate): zero flash + gatilho sincronizado das animações do painel */
+html[data-intro="pular"] [data-intro-gate] {
+  display: none !important;
+}
+
+html[data-intro="ativo"] .tab-enter,
+html[data-intro="ativo"] .count-in {
+  animation: none !important;
+  opacity: 0;
+}
+
+.intro-gate__basalt {
+  background-color: var(--color-intro-basalt);
+  background-image:
+    linear-gradient(rgba(22, 19, 17, 0.93), rgba(22, 19, 17, 0.93)),
+    url('/assets/surface-basalt-grain.webp');
+  background-size: auto, 400px 400px;
+}
+
+.intro-gate__brand-red {
+  background-color: var(--color-brand-red);
+  clip-path: circle(0% at 50% 50%);
+}
+
+.intro-gate__logo-box {
+  width: min(56vmin, 420px);
+  height: min(56vmin, 420px);
+}
+
+@media (max-width: 639px) {
+  .intro-gate__logo-box {
+    width: min(72vw, 420px);
+    height: min(72vw, 420px);
+  }
+}
+
+.intro-gate__steam-wisp {
+  filter: blur(2.5px);
+  will-change: transform, opacity;
+}
+
+.intro-gate__cta {
+  background-color: var(--color-intro-cta);
+  color: #ffffff;
+}
+
+.intro-gate__caption {
+  background-color: rgba(22, 19, 17, 0.86);
+  color: var(--color-intro-cream);
+}
+
+.intro-gate__sound-btn,
+.intro-gate__skip-btn {
+  background-color: rgba(22, 19, 17, 0.88);
+  color: var(--color-intro-cream);
+  border: 1px solid rgba(239, 231, 220, 0.24);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .intro-gate__cta:not(:disabled):hover {
+    background-color: var(--color-intro-cta-hover);
+  }
+  .intro-gate__sound-btn:hover,
+  .intro-gate__skip-btn:hover {
+    background-color: rgba(35, 31, 28, 0.96);
+    border-color: rgba(239, 231, 220, 0.45);
+  }
+}
+
+.intro-gate :focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(22, 19, 17, 0.85);
+}
+
+@keyframes intro-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.intro-fade-in {
+  animation: intro-fade-in 180ms var(--ease-out) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -421,5 +519,36 @@ button:not(:disabled):active {
   }
   .ambient-loop-video {
     display: none;
+  }
+  html[data-intro="ativo"] .tab-enter,
+  html[data-intro="ativo"] .count-in {
+    opacity: 1;
+  }
+  .intro-gate__brand-red {
+    clip-path: none !important;
+  }
+  .intro-gate #ring {
+    fill: var(--color-brand-black) !important;
+    transform: none !important;
+  }
+  .intro-gate #monogram path {
+    fill: var(--color-brand-black) !important;
+    stroke: none !important;
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+  .intro-gate__steam-wisp {
+    display: none !important;
+  }
+  .intro-gate__cta {
+    box-shadow: 0 0 0 2px var(--color-intro-basalt);
+  }
+  .intro-gate__caption,
+  .intro-gate__sound-btn,
+  .intro-gate__skip-btn {
+    background-color: var(--color-intro-basalt) !important;
+    color: var(--color-intro-cream) !important;
+    border-color: rgba(239, 231, 220, 0.32) !important;
   }
 }
