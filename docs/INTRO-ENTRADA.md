@@ -13,8 +13,10 @@ Documentação técnica da tela de entrada (`IntroGate`), arquitetura sem flash 
 | `src/app/icon.svg` | Favicon com o mesmo visual oficial da marca (`#D84B37` + `#232323`). |
 | `src/lib/intro.ts` | Constantes de tempo, script inline pré-hidratação (`INTRO_PREHYDRATION_SCRIPT`), leitura de parâmetros/storage (`mt:intro-vista`, `mt:intro-som`), espera de fontes e `hero-oven-poster.webp`, e helpers de Web Audio API. |
 | `src/components/intro/IntroGate.tsx` | Camada fixa de entrada (`IntroGate`) sobre o painel e envoltório (`IntroShell`) que gerencia `data-intro`, atributo `inert`, estados da animação e foco pós-entrada em `#conteudo`. |
-| `src/app/layout.tsx` | Injeta `INTRO_PREHYDRATION_SCRIPT` no `<head>` antes da hidratação e envolve `{children}` em `<IntroShell>`. |
-| `src/app/globals.css` | Tokens `--color-intro-basalt`, `--color-intro-cream`, `--color-intro-cta`, `--color-brand-red`, `--color-brand-black`; regra pré-hidratação `html[data-intro="pular"]`; retenção sincronizada de `.tab-enter` / `.count-in`; overrides de `@media (prefers-reduced-motion: reduce)`. |
+| `public/assets/intro-marmore-desktop.webp` | Fundo da porta em telas paisagem (`2560×1440`, `243,6 KB`, gerado por IA e calibrado para luminância próxima de `#161311`). |
+| `public/assets/intro-marmore-mobile.webp` | Recorte retrato `9:16` da mesma placa de mármore (`1080×1920`, `149,2 KB`) para telas estreitas/retrato. |
+| `src/app/layout.tsx` | Injeta `INTRO_PREHYDRATION_SCRIPT` no `<head>`, pré-carrega os WebPs com `ReactDOM.preload` (`fetchPriority="high"` e `media` exclusivos) e envolve `{children}` em `<IntroShell>`. |
+| `src/app/globals.css` | Tokens `--color-intro-basalt`, `--color-intro-cream`, `--color-intro-cta`, `--color-brand-red`, `--color-brand-black`; `.intro-gate__basalt` com imagem de mármore + fallback `#161311` + scrim radial leve; regra pré-hidratação `html[data-intro="pular"]`; retenção sincronizada de `.tab-enter` / `.count-in`; overrides de `@media (prefers-reduced-motion: reduce)`. |
 
 ---
 
@@ -40,7 +42,7 @@ porta ──(clique em Entrar)──▶ carregando ──(se >=1800ms sem pronti
 
 | Fase / Marco | Janela | Comportamento visual, sonoro e de acessibilidade |
 | :--- | :--- | :--- |
-| **`porta`** | Antes do clique | Fundo basalto `#161311` com textura `surface-basalt-grain.webp` sutil. Logo centralizada (`min(56vmin, 420px)` no desktop, `min(72vw, 420px)` em telas `<=639px`). Anel `#EFE7DC` girando a `30 s/volta` (WAAPI). Monograma apenas contornado (`#D84B37`, `stroke-width: 2.6`, `25%` de opacidade). Botão `Entrar` (`#B82914`, branco, `>=44px` altura) com foco inicial + legenda `"Central IA · Painel da operação"`. Botão `Som ligado/desligado` (`aria-pressed`) no canto superior direito. |
+| **`porta`** | Antes do clique | Parede de mármore escuro fosco e áspero (`intro-marmore-desktop.webp` ou recorte retrato `intro-marmore-mobile.webp` com `background-size: cover`, fallback `#161311` e scrim radial leve `8% → 28%`). Logo centralizada (`min(56vmin, 420px)` no desktop, `min(72vw, 420px)` em telas `<=639px`). Anel `#EFE7DC` girando a `30 s/volta` (WAAPI). Monograma apenas contornado (`#D84B37`, `stroke-width: 2.6`, `25%` de opacidade). Botão `Entrar` (`#B82914`, branco, `>=44px` altura) com foco inicial + legenda `"Central IA · Painel da operação"`. Botão `Som ligado/desligado` (`aria-pressed`) no canto superior direito. |
 | **`carregando`** | `0 ms` a `>=1800 ms` | Região recebe `aria-busy="true"` e anuncia `"Carregando painel…"` via `aria-live="polite"`. Botão `Entrar` some em `150 ms`; em `150 ms` entra o botão `Pular` (tecla `Esc` também pula). O anel acelera suavemente de `1×` (`30 s`) para `3,75×` (`8 s/volta`) via `playbackRate` sem salto de ângulo. O contorno do monograma desenha de `0%` a `100%` (`stroke-dasharray`/`getTotalLength`), mantendo teto de `~94%` enquanto as dependências reais não concluem (`document.fonts.ready`, decode de `/assets/hero-oven-poster.webp` e `AudioBuffer` decodificado, cada um com timeout de `3500 ms` e teto global de `6000 ms`). |
 | **`aguardando`** | `>1800 ms` até pronto (máx. `6000 ms`) | Caso algum recurso ainda esteja pendente após `1800 ms`, o traço pulsa suavemente entre opacidade `0,6` e `1,0` em ciclo de `1,2 s` até a conclusão ou o timeout máximo de `6000 ms`. |
 | **`impacto` (`T`)** | `T` a `T+700 ms` | No mesmo frame: (1) dispara `intro-sizzle.mp3` via `BufferSource -> GainNode(0.8)` se o som estiver ligado e decodificado; (2) monograma preenche em `#232323` e remove o contorno em `120 ms` (`var(--ease-out)`); (3) círculo vermelho `#D84B37` se expande do centro da logo até o canto mais distante da viewport em `420 ms` (`var(--ease-out)`); (4) logo aplica `scale(1 -> 1.04 -> 1)` em `180 ms`; (5) anel muda de `#EFE7DC` para `#232323` em `200 ms` e desacelera do ângulo atual até parar alinhado em `0°` em `700 ms` (`"MINAS TCHÊ"` no topo); (6) 4 fios de vapor creme (`blur(2.5px)`) sobem do topo do MT (`translateY 0 -> -70px`, `scaleX 1 -> 1.3`, opacidade `0 -> 0.7 -> 0` em `900 ms`, escalonados de `70 em 70 ms`). |
@@ -93,7 +95,20 @@ porta ──(clique em Entrar)──▶ carregando ──(se >=1800ms sem pronti
 
 ---
 
-## 6. Guia rápido de manutenção (áudio e marca)
+## 6. Guia rápido de manutenção (fundo, áudio e marca)
+
+### Fundo de mármore escuro (gerado por IA)
+- **Origem:** Imagem gerada via ferramenta de geração por IA (`generate_image` via subagente `image-generator` do Antigravity, modelo `gemini-3.1-flash-image`), escolhida a **Candidata 2** entre 3 candidatas arquivadas em `.orq/prints/intro/fundo/candidata-{1,2,3}.jpg`.
+- **Prompt usado (Candidata 2):**
+  > `Overhead flat frontal close-up photograph of a raw rough-honed dark espresso-black marble stone wall (#161311 tonal range), matte tactile unpolished mineral texture with subtle micro-pores and coarse stone grain. Subtle organic low-contrast muted umber and dusty taupe hairline veining dispersed gently near the sides, calm uniform middle zone. Flat even diffused lighting, no glossy reflections, no bright highlights, no gold metallic veins, no strong shadows or vignetting, no perspective distortion, no objects, no text, no frame, 16:9.`
+- **Arquivos finais e calibração (Pillow + UnsharpMask + WebP `method=6`):**
+  - Desktop (`public/assets/intro-marmore-desktop.webp`): `2560×1440` (recorte 16:9 central), `243,6 KB` (`q=86`), luminância média `0,00674` (alvo `#161311` = `0,00677`).
+  - Mobile/Retrato (`public/assets/intro-marmore-mobile.webp`): `1080×1920` (recorte `9:16` deslocado em `x=120` para manter veios discretos na borda e centro calmo), `149,2 KB` (`q=88`), luminância média `0,00763`.
+  - **Contraste AA medido diretamente nos pixels renderizados (mármore + scrim radial leve):** legenda `"Central IA · Painel da operação"` em `#EFE7DC` atinge `15,80:1` na média (`15,07:1` no percentil 99) no desktop e `15,30:1` (`14,14:1` no p99) no mobile; botão `Entrar` mede `5,96:1` texto-sobre-fundo (`6,24:1` teórico) e `3,11:1` botão-sobre-mármore.
+- **Como trocar o fundo:**
+  1. Gere/prepare novas imagens calibradas próximas ao tom `#161311` e exporte nos caminhos `public/assets/intro-marmore-desktop.webp` (`2560×1440`, ideal ≤ 250 KB) e `public/assets/intro-marmore-mobile.webp` (`1080×1920`, ideal ≤ 160 KB).
+  2. Se alterar nomes ou rotas, atualize ambos os URLs tanto em `.intro-gate__basalt` (`src/app/globals.css`) quanto nas chamadas `preload(...)` de `src/app/layout.tsx`.
+  3. Revalide o contraste com Playwright + `@axe-core/playwright` após a troca.
 
 ### Trocar o áudio de impacto
 1. Substitua o arquivo `public/assets/intro-sizzle.mp3` (ou atualize `INTRO_AUDIO_URL` em `src/lib/intro.ts`).
@@ -115,3 +130,4 @@ porta ──(clique em Entrar)──▶ carregando ──(se >=1800ms sem pronti
 4. **Correção acessória WCAG 2.5.3 no painel (`src/components/ui/BannerMedia.tsx`):** A auditoria `@axe-core/playwright` após a entrada identificou `label-content-name-mismatch` no botão `"Pausar fundo"` (cujo `aria-label` era `"Pausar vídeo de fundo"`, não contendo o texto visível contíguo). Ajustamos o `aria-label`/`title` para `"Pausar fundo em vídeo"`, zerando violações `serious`/`critical` em todo o painel.
 5. **Orçamento de bundle:** O chunk JS compilado contendo `IntroGate`, `MinasTcheLogo` (paths verbatim completos) e `src/lib/intro.ts` resultou em **12,3 KB gzip** (`12.639` bytes), abaixo do teto de `15 KB gzip`.
 6. **Gravação de vídeo no ambiente sem `ffmpeg-1013`:** Como `/opt/pw-browsers/ffmpeg-1013/ffmpeg-linux` não existe neste container (sem baixar binários extras), os vídeos em `.orq/prints/intro/` foram capturados via CDP `Page.startScreencast` com timestamps reais e codificados localmente com `/usr/bin/ffmpeg` (`libx264`).
+7. **Preload condicional por media query sem vírgula no header HTTP:** Na chamada `ReactDOM.preload` do `src/app/layout.tsx` (emitida pelo Next 16.5 como cabeçalho HTTP `Link` na resposta SSR inicial), substituímos a vírgula por `or` em `(max-width: 639px) or (orientation: portrait)` para evitar escape `%2C` pelo serializador HTTP e assegurar que cada viewport baixe apenas a imagem correspondente (desktop ou retrato), validado via inspeção de rede no Chromium.
