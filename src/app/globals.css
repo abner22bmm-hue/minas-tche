@@ -429,9 +429,19 @@ html[data-intro="ativo"] .count-in {
 .intro-gate__basalt {
   background-color: var(--color-intro-basalt);
   background-image:
-    linear-gradient(rgba(22, 19, 17, 0.93), rgba(22, 19, 17, 0.93)),
-    url('/assets/surface-basalt-grain.webp');
-  background-size: auto, 400px 400px;
+    radial-gradient(circle at 50% 50%, rgba(22, 19, 17, 0.08) 0%, rgba(22, 19, 17, 0.28) 100%),
+    url('/assets/intro-marmore-desktop.webp');
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+  background-size: cover, cover;
+}
+
+@media (max-width: 639px), (orientation: portrait) {
+  .intro-gate__basalt {
+    background-image:
+      radial-gradient(circle at 50% 50%, rgba(22, 19, 17, 0.08) 0%, rgba(22, 19, 17, 0.28) 100%),
+      url('/assets/intro-marmore-mobile.webp');
+  }
 }
 
 .intro-gate__brand-red {
@@ -462,8 +472,9 @@ html[data-intro="ativo"] .count-in {
 }
 
 .intro-gate__caption {
-  background-color: rgba(22, 19, 17, 0.86);
+  background-color: transparent;
   color: var(--color-intro-cream);
+  text-shadow: 0 1px 6px rgba(10, 8, 7, 0.7);
 }
 
 .intro-gate__sound-btn,

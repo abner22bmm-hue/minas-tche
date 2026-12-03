@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { preload } from 'react-dom';
 import { Bricolage_Grotesque, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { IntroShell } from '@/components/intro/IntroGate';
@@ -38,6 +39,19 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  preload('/assets/intro-marmore-desktop.webp', {
+    as: 'image',
+    type: 'image/webp',
+    fetchPriority: 'high',
+    media: '(min-width: 640px) and (orientation: landscape)',
+  });
+  preload('/assets/intro-marmore-mobile.webp', {
+    as: 'image',
+    type: 'image/webp',
+    fetchPriority: 'high',
+    media: '(max-width: 639px) or (orientation: portrait)',
+  });
+
   return (
     <html
       lang="pt-BR"
