@@ -295,6 +295,18 @@ Derivado integralmente de `emil-design-eng`, `frontend-design` e `web-design-gui
 ```
 Sob `prefers-reduced-motion: reduce`, remover toda translação, escala de entrada, `clip-path` e vídeo em loop — preservando apenas transições curtas de opacidade/cor que auxiliam a compreensão de estado e a imagem `poster` estática.
 
+### Animação de entrada (`IntroGate`)
+Abertura de marca executada uma vez por sessão (`sessionStorage['mt:intro-vista']`, sobreponível via `?intro=1` / `?intro=0`), sem dependências externas (`SVG + CSS + WAAPI + Web Audio API`) e com orçamento de bundle dedicado abaixo de `15 KB gzip` — detalhamento completo em [`docs/INTRO-ENTRADA.md`](docs/INTRO-ENTRADA.md):
+- **Cores fixas da marca (independentes de tema):** basalto `--color-intro-basalt` (`#161311`), creme `--color-intro-cream` (`#EFE7DC`), vermelho da marca `--color-brand-red` (`#D84B37`), preto da marca `--color-brand-black` (`#232323`), e CTA `--color-intro-cta` (`#B82914`, contraste `6,24:1` com branco). Textos pequenos e botões secundários sobre `#D84B37` recebem base `#161311` para manter contraste WCAG AA.
+- **Roteiro após clique em `Entrar`:**
+  1. `porta` → basalto sutil (`surface-basalt-grain.webp`), anel `#EFE7DC` girando a `30 s/volta`, monograma `#D84B37` só contornado (`25%` opacidade), botão `Entrar` em foco e botão de som (`localStorage['mt:intro-som']`, `aria-pressed`).
+  2. `carregando` (`0 ms` a `>=1800 ms`, teto `6000 ms`) → anel acelera via `playbackRate` (`3,75×` = `8 s/volta`), traço do MT desenha aguardando `document.fonts.ready`, decode de `/assets/hero-oven-poster.webp` e decode de `/assets/intro-sizzle.mp3`; botão `Pular` + tecla `Esc` disponíveis.
+  3. `aguardando` → se algum recurso passar de `1800 ms`, contorno pulsa (`0,6 <-> 1` em `1,2 s`).
+  4. `impacto` (`T` a `T+700 ms`) → chiado (`GainNode 0,8`), círculo `#D84B37` expandindo do centro da logo (`420 ms var(--ease-out)`), MT preenchido em `#232323` (`120 ms`), pulso de escala (`1 -> 1,04 -> 1` em `180 ms`), 4 fios de vapor creme (`900 ms`, stagger `70 ms`) e anel escurecendo para `#232323` enquanto desacelera para parar alinhado a `0°` (`700 ms var(--ease-out)`).
+  5. `pronto` (`T+700` a `T+1300 ms`) → pausa de leitura e anúncio `"Painel pronto"` em `aria-live`.
+  6. `revelando` (`T+1300` a `T+1900 ms`) → `html[data-intro="revelando"]` libera `.tab-enter` e `.count-in` junto da íris circular fechando sobre o centro da logo (`600 ms cubic-bezier(0.77, 0, 0.175, 1)`); ao final desmonta a camada, libera `inert` do painel e leva o foco para `#conteudo`.
+- **Movimento reduzido:** exibe diretamente o estado estático final em `#D84B37` + `#232323` (sem giro, traço, vapor ou círculo expansivo) e sai com fade de `300 ms` ao clicar em `Entrar`.
+
 ---
 
 ## 5. Componentes
