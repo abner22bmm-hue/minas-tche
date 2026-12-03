@@ -188,20 +188,26 @@ export function IntroGate({ phase, onPhaseChange, onComplete }: IntroGateProps) 
     activeWaapiRef.current = [];
   }, []);
 
-  const getLogoCenterOrigin = useCallback((): { cx: number; cy: number } => {
+  const getLogoCenterOrigin = useCallback((): { cx: number; cy: number; maxRadius: number } => {
     const gate = gateRef.current;
     const logo = logoWrapRef.current;
+    const vw = typeof window !== 'undefined' ? window.innerWidth : 1440;
+    const vh = typeof window !== 'undefined' ? window.innerHeight : 900;
     if (!gate || !logo) {
-      return {
-        cx: typeof window !== 'undefined' ? window.innerWidth / 2 : 720,
-        cy: typeof window !== 'undefined' ? window.innerHeight / 2 : 450,
-      };
+      const cx = vw / 2;
+      const cy = vh / 2;
+      return { cx, cy, maxRadius: Math.ceil(Math.hypot(cx, cy)) + 4 };
     }
     const gateRect = gate.getBoundingClientRect();
     const logoRect = logo.getBoundingClientRect();
+    const cx = Math.round(logoRect.left - gateRect.left + logoRect.width / 2);
+    const cy = Math.round(logoRect.top - gateRect.top + logoRect.height / 2);
+    const maxRx = Math.max(cx, gateRect.width - cx);
+    const maxRy = Math.max(cy, gateRect.height - cy);
     return {
-      cx: Math.round(logoRect.left - gateRect.left + logoRect.width / 2),
-      cy: Math.round(logoRect.top - gateRect.top + logoRect.height / 2),
+      cx,
+      cy,
+      maxRadius: Math.ceil(Math.hypot(maxRx, maxRy)) + 4,
     };
   }, []);
 
@@ -271,6 +277,12 @@ export function IntroGate({ phase, onPhaseChange, onComplete }: IntroGateProps) 
   const finishSequence = useCallback(() => {
     if (finishedRef.current) return;
     finishedRef.current = true;
+    // Oculta a camada antes de cancelar as animações WAAPI, evitando flash de 1 frame antes do unmount.
+    const gateEl = gateRef.current;
+    if (gateEl) {
+      gateEl.style.visibility = 'hidden';
+      gateEl.style.opacity = '0';
+    }
     clearAllTimersAndAnimations();
     markIntroSeen();
     setDocumentIntroState('fim');
@@ -309,6 +321,10 @@ export function IntroGate({ phase, onPhaseChange, onComplete }: IntroGateProps) 
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (!gateEl || typeof gateEl.animate !== 'function' || prefersReduced) {
+      if (gateEl) {
+        gateEl.style.visibility = 'hidden';
+        gateEl.style.opacity = '0';
+      }
       setDocumentIntroState('fim');
       onComplete();
       return;
@@ -321,6 +337,8 @@ export function IntroGate({ phase, onPhaseChange, onComplete }: IntroGateProps) 
     });
     activeWaapiRef.current.push(fadeOut);
     fadeOut.onfinish = () => {
+      gateEl.style.visibility = 'hidden';
+      gateEl.style.opacity = '0';
       setDocumentIntroState('fim');
       onComplete();
     };
@@ -357,7 +375,7 @@ export function IntroGate({ phase, onPhaseChange, onComplete }: IntroGateProps) 
     setSkipVisible(false);
     onPhaseChange('impacto');
 
-    const { cx, cy } = getLogoCenterOrigin();
+    const { cx, cy, maxRadius } = getLogoCenterOrigin();
 
     // 1) Som de chiado exatamente no mesmo frame da inversão de cores.
     if (soundEnabledRef.current && decodedAudioRef.current) {
@@ -388,13 +406,13 @@ export function IntroGate({ phase, onPhaseChange, onComplete }: IntroGateProps) 
       }
     }
 
-    // 3) Círculo vermelho #D84B37 se expande do centro da logo (0 -> 150%, 420 ms, --ease-out).
+    // 3) Círculo vermelho #D84B37 se expande do centro da logo até o canto mais distante (420 ms, --ease-out).
     const redLayer = redLayerRef.current;
     if (redLayer && typeof redLayer.animate === 'function') {
       const expandAnim = redLayer.animate(
         [
-          { clipPath: `circle(0% at ${cx}px ${cy}px)` },
-          { clipPath: `circle(150% at ${cx}px ${cy}px)` },
+          { clipPath: `circle(0px at ${cx}px ${cy}px)` },
+          { clipPath: `circle(${maxRadius}px at ${cx}px ${cy}px)` },
         ],
         {
           duration: 420,
@@ -500,8 +518,8 @@ export function IntroGate({ phase, onPhaseChange, onComplete }: IntroGateProps) 
       if (gateEl && typeof gateEl.animate === 'function') {
         const revealAnim = gateEl.animate(
           [
-            { clipPath: `circle(150% at ${revealOrigin.cx}px ${revealOrigin.cy}px)` },
-            { clipPath: `circle(0% at ${revealOrigin.cx}px ${revealOrigin.cy}px)` },
+            { clipPath: `circle(${revealOrigin.maxRadius}px at ${revealOrigin.cx}px ${revealOrigin.cy}px)` },
+            { clipPath: `circle(0px at ${revealOrigin.cx}px ${revealOrigin.cy}px)` },
           ],
           {
             duration: INTRO_REVEAL_DURATION_MS,
@@ -821,6 +839,7 @@ export function IntroShell({ children }: { children: React.ReactNode }) {
   );
 
   const [phase, setPhase] = useState<IntroPhase>('porta');
+  const shouldFocusContentRef = useRef(false);
 
   const effectivePhase: IntroPhase = initialSkip ? 'fim' : phase;
   const isGateMounted = effectivePhase !== 'fim';
@@ -840,16 +859,27 @@ export function IntroShell({ children }: { children: React.ReactNode }) {
     }
   }, [initialSkip, effectivePhase]);
 
+  useEffect(() => {
+    if (effectivePhase !== 'fim' || !shouldFocusContentRef.current) return;
+    shouldFocusContentRef.current = false;
+    const focusMain = () => {
+      const main = document.getElementById('conteudo');
+      main?.focus({ preventScroll: true });
+    };
+    focusMain();
+    if (document.activeElement?.id !== 'conteudo') {
+      const raf = window.requestAnimationFrame(focusMain);
+      return () => window.cancelAnimationFrame(raf);
+    }
+  }, [effectivePhase]);
+
   const handlePhaseChange = useCallback((next: IntroPhase) => {
     setPhase(next);
   }, []);
 
   const handleComplete = useCallback(() => {
+    shouldFocusContentRef.current = true;
     setPhase('fim');
-    window.requestAnimationFrame(() => {
-      const main = document.getElementById('conteudo');
-      main?.focus({ preventScroll: true });
-    });
   }, []);
 
   return (

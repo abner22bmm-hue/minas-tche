@@ -94,8 +94,8 @@ export function BannerMedia({
             type="button"
             onClick={handleTogglePlayback}
             aria-pressed={pausedByUser}
-            aria-label={pausedByUser ? 'Reproduzir vídeo de fundo' : 'Pausar vídeo de fundo'}
-            title={pausedByUser ? 'Reproduzir vídeo de fundo' : 'Pausar vídeo de fundo'}
+            aria-label={pausedByUser ? 'Reproduzir vídeo de fundo' : 'Pausar fundo em vídeo'}
+            title={pausedByUser ? 'Reproduzir vídeo de fundo' : 'Pausar fundo em vídeo'}
             className="ambient-loop-video absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 rounded-lg bg-rail-surface/85 border border-rail-border-strong px-2.5 py-1.5 text-[11px] font-medium text-rail-text-secondary hover:text-text-on-solid hover:bg-rail-raised transition-colors backdrop-blur-sm"
           >
             {pausedByUser ? (
