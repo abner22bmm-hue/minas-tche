@@ -29,3 +29,13 @@ O vermelho da marca é diferente do `--color-accent-solid` do DESIGN.md (`#B8291
 ```bash
 python3 -I scripts/vetorizar-logo.py docs/brand/minas-tche-logo-referencia.png public/brand
 ```
+
+## Som da animação de entrada
+| Item | Valor |
+|---|---|
+| Arquivo | `public/assets/intro-sizzle.mp3` (MP3 96 kbps, 44,1 kHz, estéreo, 1,28 s, ~16 KB) |
+| Origem | Epidemic Sound, via Higgsfield: "Water, Steam, Sizzle On Hot Metal Plate 02" (`epidemic_sound:2a085a79-8804-4702-bf72-ba6df484bd32`) |
+| Licença | Uso no painel confirmado pelo responsável do projeto em 03/12/2026 |
+| Tratamento | Corte do silêncio inicial, fade-in de 5 ms, fade-out exponencial de 0,85 s a 1,23 s, volume −6,3 dB (−16,9 LUFS, pico −5,2 dBFS) |
+
+**Sincronia:** o ataque do chiado começa ~10 ms após o início do arquivo e o pico fica em ~350 ms. Dispare o som **no mesmo frame** da troca de cor; não é preciso compensar atraso.
