@@ -1,6 +1,6 @@
 # Skills de Design, UX, React e IA Instaladas — Claude Code
 
-Catálogo das **9 skills** instaladas em `.claude/skills/` neste repositório (5 skills originais de design + 4 skills adicionais para modo escuro/Tailwind v4, acessibilidade de dashboards, boas práticas React/Next.js e human-in-the-loop para IA embutida).
+Catálogo das **11 skills** instaladas em `.claude/skills/` neste repositório (5 skills originais de design + 4 skills do Lote 2 para modo escuro/Tailwind v4, acessibilidade de dashboards, boas práticas React/Next.js e human-in-the-loop para IA embutida + 2 skills do Lote 3 para coreografia multi-etapa/traço SVG e Web Audio API/UX).
 
 Todas foram selecionadas de fontes públicas reconhecidas e mantidas, **lidas integralmente antes da instalação** e verificadas quanto à segurança: **100% Markdown/JSON declarativo (zero scripts executáveis, zero downloads em runtime, zero pedidos de credenciais e zero acesso fora do repositório)**.
 
@@ -21,6 +21,8 @@ Todas foram selecionadas de fontes públicas reconhecidas e mantidas, **lidas in
 | 7 | `better-accessibility` | UX e acessibilidade WCAG 2.2 de dashboards (teclado, foco, drawers, formulários, leitores de tela) | `jakubkrehel/skills` | `672ae44` |
 | 8 | `vercel-react-best-practices` | Boas práticas React/Next.js: performance, hidratação sem flash, re-renders, estado e bundle | `vercel-labs/agent-skills` | `5a37a63` |
 | 9 | `human-in-the-loop-design` | IA embutida: níveis de permissão, confirmação anti-rubber-stamp, timeouts seguros e auditoria | `mohitagw15856/pm-claude-skills` | `c6f237f` |
+| 10 | `choreograph` | Coreografia multi-etapa, sincronização de impacto, traço SVG (`stroke-dasharray`/`pathLength`) e interrupção | `emilkowalski/skills` | `f2a50de` |
+| 11 | `userinterface-wiki` | Web Audio API (`AudioContext`, pré-carregamento, ganho, limpeza de nós), feedback sonoro acessível, staging e UX | `raphaelsalaja/userinterface-wiki` | `256a954` |
 
 ---
 
@@ -95,14 +97,32 @@ Todas foram selecionadas de fontes públicas reconhecidas e mantidas, **lidas in
 
 ---
 
+## Detalhamento — Novas Skills (Lote 3: Animação de Traço SVG, Coreografia e Web Audio API)
+
+### 10. `choreograph`
+- **Pasta local:** `.claude/skills/choreograph/` (`SKILL.md`, `RECIPES.md`)
+- **Origem:** https://github.com/emilkowalski/skills/tree/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills/choreograph
+- **Commit:** `f2a50de0df80919bea4a498af1c7d2b38bce5ebf`
+- **Para que serve:** Orquestra sequências multi-etapa e animações coordenadas: papéis (`Lead` / `Support` / `Decoration` / `Static`), relações temporais (`Together`, `Overlap`, `Sequence`, `Carry`), sincronização de efeitos secundários no instante exato do impacto, receita de desenho progressivo de traço em SVG (`pathLength`, `stroke-dasharray`, `stroke-dashoffset`, compensação subpixel `[1.05, 0]`, `animation-fill-mode: both`), cancelamento seguro contra empilhamento e colapso de coreografia sob `prefers-reduced-motion`.
+- **Por que foi escolhida:** Preenche a lacuna de desenho de traço SVG (`stroke-dasharray`/`stroke-dashoffset`) e orquestração em etapas a partir do mesmo repositório oficial e altamente mantido de `emil-design-eng` (62k+ estrelas, licença MIT), 100% Markdown puro sem scripts.
+
+### 11. `userinterface-wiki`
+- **Pasta local:** `.claude/skills/userinterface-wiki/` (`SKILL.md`, `AGENTS.md`, `metadata.json`, `rules/*.md`)
+- **Origem:** https://github.com/raphaelsalaja/userinterface-wiki/tree/256a954080c8bcf1b1ceb1e2a4079d1f24cf593a/skills
+- **Commit:** `256a954080c8bcf1b1ceb1e2a4079d1f24cf593a`
+- **Para que serve:** Guia de 152 regras com foco nas lacunas de áudio na interface e Web Audio API: reutilização de `AudioContext` único (`context-reuse-single`), `ctx.resume()` após gesto do usuário (`context-resume-suspended`), desconexão de nós em `onended` (`context-cleanup-nodes`), pré-carregamento de áudio (`impl-preload-audio`), volume padrão sutil e ganho seguro (`impl-default-subtle`, `param-reasonable-gain`, decaimento exponencial sem alvo zero), equivalência visual e respeito a `prefers-reduced-motion` para som (`a11y-visual-equivalent`, `a11y-reduced-motion-check`, `a11y-toggle-setting`), além de regras de *staging* (foco único, hierarquia de `z-index`), *Laws of UX* (Doherty <400ms, *Peak-End Rule*) e pseudo-elementos CSS.
+- **Por que foi escolhida:** Preenche a lacuna completa de Web Audio API e acessibilidade sonora usando fonte confiável, pública e mantida (Raphael Salaja, ~965 estrelas, licença MIT, referenciada em `ui-skills` e `skills.sh`), 100% Markdown/JSON declarativo sem scripts.
+
+---
+
 ## Auditoria de Segurança e Skills Recusadas
 
-Todas as 9 skills instaladas foram lidas integralmente e escaneadas antes da cópia:
+Todas as 11 skills instaladas foram lidas integralmente e escaneadas antes da cópia:
 - **Zero scripts executáveis** (`.sh`, `.py`, `.js`, binários).
 - **Zero comandos de rede em runtime** (`curl`, `wget`, `fetch`, `npx`, `pip install`).
 - **Zero solicitação de credenciais**, chaves de API ou leitura/escrita fora do repositório.
 
-### Recusadas (Lote 1 e Lote 2)
+### Recusadas (Lote 1, Lote 2 e Lote 3)
 
 | Repositório / Skill | Motivo da Recusa |
 | :--- | :--- |
@@ -116,3 +136,9 @@ Todas as 9 skills instaladas foram lidas integralmente e escaneadas antes da có
 | `sickn33/agentic-awesome-skills` (`llm-application-dev-ai-assistant` e `chat-widget`) | Sinalizadas no próprio frontmatter como `risk: critical` e descritas como esboços conceituais com provedores indefinidos. |
 | `Benyoumen/agent-design-principles` (`agentic-ux`) | Repositório sem histórico/adoção comunitária (0 estrelas), recusado pelo critério de fontes consolidadas e conhecidas. |
 | `vercel-labs/agent-skills` (`composition-patterns`) | Passou na auditoria de segurança (100% Markdown), mas ficou fora do corte de 4 skills porque `vercel-react-best-practices` cobre um espectro mais amplo (Next.js, hidratação sem flash, re-renders, bundle e estado) e `tailwind-design-system` já cobre componentes compostos em React 19. |
+| `iart-ai/web-animation-skills` (`svg-animation`) | Apesar da licença MIT e foco em `stroke-dasharray`, o `SKILL.md` instrui execução de scripts auxiliares (`scripts/seek-shot.sh`, `scripts/contact-sheet.sh`), `npx playwright` e carregamento de GSAP via CDN; repositório ainda pequeno (~125 estrelas). |
+| `supermemoryai/skills` (`svg-animations`) | Sem arquivo de licença explícito no repositório e baixa adoção (~118 estrelas). |
+| `wshobson/agents` (`interaction-design`) | Recomenda padrões em conflito com `DESIGN.md` e `emil-design-eng` (`animate-ripple`, `whileTap: 0.9`, `initial: { scale: 0 }`) e depende de `framer-motion`. |
+| `raphaelsalaja/skill` (`defaults`) | Repositório com poucas estrelas (~37) e scripts/HTML auxiliares; os mesmos padrões de Web Audio API e UX estão na fonte principal `raphaelsalaja/userinterface-wiki` (~965 estrelas, MIT, 100% Markdown/JSON). |
+| `jakubkrehel/skills` (`better-motion`) | Passou na auditoria de segurança, mas sobrepõe `emil-design-eng` e `better-accessibility` sem cobrir `stroke-dasharray` ou Web Audio API. |
+| `EMBLEM-NLP/svg-motion-skills` e `dannyjpwilliams/ui-sound-design-skill` | Repositórios recentes com baixa adoção comunitária e sem histórico consolidado de manutenção. |
