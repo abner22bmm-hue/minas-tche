@@ -83,7 +83,7 @@ export const yunesMockAdapter: YunesAdapter = {
       ok: true,
       latencyMs,
       timestamp: `${hh}:${mm}:${ss}`,
-      message: `Adapter Mock respondeu em ${latencyMs}ms • Pronto para trocar para endpoint real Yunes [PREENCHER].`,
+      message: `Adapter Mock respondeu em ${latencyMs}ms • Pronto para trocar para endpoint real Yunes.`,
     };
   },
 

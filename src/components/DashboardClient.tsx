@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Boxes,
   ClipboardList,
@@ -47,31 +47,31 @@ import { EvolutionTab } from '@/components/tabs/EvolutionTab';
 
 const TAB_HEADER_META: Record<TabKey, { title: string; subtitle: string }> = {
   'visao-geral': {
-    title: 'Visão Geral — O Cérebro da Operação',
-    subtitle: 'Impacto no atendimento WhatsApp, pedidos de retirada e alertas executivos para Geison e Lucas',
+    title: 'Visão geral',
+    subtitle: 'O que a IA mudou no atendimento, nos pedidos e no caixa',
   },
   inbound: {
-    title: 'Inbound — Atendimento Receptivo WhatsApp',
+    title: 'Atendimento no WhatsApp',
     subtitle: 'Fluxo de entrada, pico das sextas-feiras, funil de retirada e mix de pedidos simulado',
   },
   pedidos: {
-    title: 'Pedidos — Fila pra Cozinha & Retirada',
+    title: 'Fila da cozinha',
     subtitle: 'Controle interativo de produção: 100% retirada no balcão + pagamento Stone presencial',
   },
   outbound: {
-    title: 'Outbound — Reativação & Base Própria',
+    title: 'Reativação de clientes',
     subtitle: 'Mensagens cordiais para clientes da casa com respeito integral ao opt-out',
   },
   repasses: {
-    title: 'Repasses pra Humano — Coexistência WhatsApp',
+    title: 'Repasses para humano',
     subtitle: 'Transferências no mesmo número oficial com resumo estruturado e queda semana a semana',
   },
   estoque: {
-    title: 'Estoque & Compras Assistidas',
+    title: 'Estoque e compras',
     subtitle: 'Projeção por ficha técnica, radar FEFO e aprovação explícita de Geison ou Lucas',
   },
   evolucao: {
-    title: 'Evolução do Agente — Minas Tchê × ROV',
+    title: 'Evolução do agente',
     subtitle: 'Linha do tempo das fases, impacto na rotina dos sócios e simulador mensal',
   },
 };
@@ -80,19 +80,19 @@ const SIMULATED_CUSTOMERS = [
   {
     name: 'Gustavo Henrique',
     phone: '(34) 9****-6219',
-    flavor: '1/2 Pepperoni, 1/2 Portuguesa • borda catupiry [PREENCHER]',
+    flavor: '1/2 Pepperoni, 1/2 Portuguesa • borda catupiry',
     price: 88,
   },
   {
     name: 'Beatriz Martins',
     phone: '(34) 9****-3044',
-    flavor: '1/2 Frango c/ Catupiry, 1/2 Quatro Queijos • sem orégano [PREENCHER]',
+    flavor: '1/2 Frango c/ Catupiry, 1/2 Quatro Queijos • sem orégano',
     price: 84,
   },
   {
     name: 'Lucas Prado',
     phone: '(34) 9****-9912',
-    flavor: 'Combo Família Balcão + Refrigerante 2L [PREENCHER]',
+    flavor: 'Combo Família Balcão + Refrigerante 2L',
     price: 98,
   },
 ];
@@ -119,6 +119,28 @@ export function DashboardClient() {
   const [pulseEvents, setPulseEvents] = useState<OperationPulseEvent[]>(INITIAL_PULSE_EVENTS);
 
   const scenario = SCENARIO_DATASETS[scenarioKey];
+
+  // Revela as seções abaixo da dobra conforme o scroll (uma vez por aba).
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('#conteudo > div > section'));
+    const fold = window.innerHeight * 0.9;
+    const pending = sections.filter((el) => el.getBoundingClientRect().top > fold);
+    if (pending.length === 0 || !('IntersectionObserver' in window)) return;
+    pending.forEach((el) => el.classList.add('reveal'));
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }
+    );
+    pending.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [activeTab]);
 
   const activeOrdersCount = useMemo(
     () => orders.filter((o) => o.status !== 'retirado-pago').length,
@@ -235,7 +257,7 @@ export function DashboardClient() {
       category: 'yunes',
       title: `Novo pedido ${newOrder.code} enviado via YunesAdapter`,
       detail: `${newOrder.customerName} • ${template.flavor} • Retirada 20:40`,
-      metaTag: `Mock ${res.latencyMs}ms [PREENCHER]`,
+      metaTag: `Mock ${res.latencyMs}ms`,
     });
   };
 
@@ -327,12 +349,12 @@ export function DashboardClient() {
   }> = [
     {
       key: 'visao-geral',
-      label: 'Visão Geral',
+      label: 'Visão geral',
       icon: <LayoutDashboard className="h-4 w-4" />,
     },
     {
       key: 'inbound',
-      label: 'Inbound',
+      label: 'Atendimento',
       icon: <MessageSquareText className="h-4 w-4" />,
     },
     {
@@ -343,25 +365,25 @@ export function DashboardClient() {
     },
     {
       key: 'outbound',
-      label: 'Outbound',
+      label: 'Reativação',
       icon: <Megaphone className="h-4 w-4" />,
     },
     {
       key: 'repasses',
-      label: 'Repasses p/ Humano',
+      label: 'Repasses',
       icon: <Headphones className="h-4 w-4" />,
       badge: openHandoffsCount > 0 ? openHandoffsCount : undefined,
     },
     {
       key: 'estoque',
-      label: 'Estoque & Compras',
+      label: 'Estoque',
       icon: <Boxes className="h-4 w-4" />,
       phaseChip: 'FASE 2',
       badge: pendingPurchasesCount > 0 ? pendingPurchasesCount : undefined,
     },
     {
       key: 'evolucao',
-      label: 'Evolução do Agente',
+      label: 'Evolução',
       icon: <Compass className="h-4 w-4" />,
     },
   ];
@@ -375,7 +397,7 @@ export function DashboardClient() {
   const latestOrderCode = orders[0]?.code ?? '#MT-4821';
 
   const SidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-[#171311] text-[#FAF6F0]">
+    <div className="rail-texture flex h-full flex-col justify-between text-[#F7F5F0]">
       <div>
         {/* Brand Block */}
         <div className="px-5 py-5 border-b border-[#2F2621]">
@@ -386,14 +408,11 @@ export function DashboardClient() {
                 Minas Tchê
               </div>
               <div className="text-[11px] text-[#B8ABA0] mt-1 truncate">
-                Central Operacional IA • Uberlândia
+                Central IA · Uberlândia
               </div>
             </div>
           </div>
-          <div className="mt-3 pt-3 border-t border-[#2F2621] flex items-center justify-between text-[10px] uppercase tracking-widest text-[#8F8278]">
-            <span>Projeto por</span>
-            <span className="font-semibold text-[#D97706]">ROV Soluções Inteligentes</span>
-          </div>
+          <p className="mt-3 text-[11px] text-[#999186]">Projeto ROV Soluções Inteligentes</p>
         </div>
 
         {/* Navigation Links */}
@@ -405,14 +424,15 @@ export function DashboardClient() {
                 key={item.key}
                 type="button"
                 onClick={() => handleSelectTab(item.key)}
-                className={`w-full flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold transition-all ${
+                aria-current={active ? 'page' : undefined}
+                className={`relative w-full flex items-center justify-between gap-2 rounded-lg px-3.5 py-2.5 text-left text-[13px] font-medium transition-colors duration-150 ${
                   active
-                    ? 'bg-[#2A211D] text-white border-l-2 border-l-[#C81E1E]'
-                    : 'text-[#C7BBAE] hover:bg-[#211B18] hover:text-white'
+                    ? 'bg-white/[0.07] text-white before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[3px] before:rounded-full before:bg-[#E2553C]'
+                    : 'text-[#C2BBB0] hover:bg-white/[0.04] hover:text-white'
                 }`}
               >
                 <span className="flex items-center gap-2.5 min-w-0">
-                  <span className={active ? 'text-[#C81E1E]' : 'text-[#8F8278]'}>
+                  <span className={active ? 'text-[#F27B66]' : 'text-[#8F8278]'}>
                     {item.icon}
                   </span>
                   <span className="truncate">{item.label}</span>
@@ -420,7 +440,7 @@ export function DashboardClient() {
 
                 <span className="flex items-center gap-1.5 shrink-0">
                   {item.phaseChip && (
-                    <span className="rounded bg-[#D97706]/20 border border-[#D97706]/40 px-1.5 py-0.5 font-mono-num text-[9px] font-bold text-[#F59E0B]">
+                    <span className="rounded bg-[#C26A0A]/20 border border-[#C26A0A]/40 px-1.5 py-0.5 font-mono-num text-[9px] font-bold text-[#F59E0B]">
                       {item.phaseChip}
                     </span>
                   )}
@@ -428,8 +448,8 @@ export function DashboardClient() {
                     <span
                       className={`font-mono-num rounded-md px-1.5 py-0.5 text-[10px] font-bold ${
                         active
-                          ? 'bg-[#C81E1E] text-white'
-                          : 'bg-[#211B18] text-[#FAF6F0] border border-[#3B302A]'
+                          ? 'bg-[#B82914] text-white'
+                          : 'bg-[#211B18] text-[#F7F5F0] border border-[#3B302A]'
                       }`}
                     >
                       {item.badge}
@@ -445,13 +465,13 @@ export function DashboardClient() {
       {/* Sidebar Footer: Operational Rules + Checklist Button */}
       <div className="p-4 space-y-3 border-t border-[#2F2621]">
         <div className="rounded-xl bg-[#211B18] border border-[#2F2621] p-3.5 space-y-1.5">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#F59E0B]">
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#E9A23B]">
             <Store className="h-3.5 w-3.5" />
-            <span>Regras Invioláveis da Casa</span>
+            <span>Regras da casa</span>
           </div>
           <p className="text-[11px] text-[#C7BBAE] leading-relaxed">
-            Sem delivery • <strong className="text-white">100% Retirada no Balcão</strong> •
-            Pagamento exclusivo na <strong className="text-white">Stone</strong>.
+            Sem delivery. <strong className="text-white">Só retirada no balcão</strong>, com
+            pagamento na <strong className="text-white">Stone</strong>.
           </p>
         </div>
 
@@ -461,31 +481,35 @@ export function DashboardClient() {
             setOpenDrawer('checklist');
             setMobileMenuOpen(false);
           }}
-          className="w-full flex items-center justify-between rounded-xl bg-[#2A211D] hover:bg-[#382C26] border border-[#473830] px-3.5 py-2.5 text-xs font-semibold text-[#FAF6F0] transition-colors"
+          className="w-full flex items-center justify-between rounded-xl bg-[#2A211D] hover:bg-[#382C26] border border-[#473830] px-3.5 py-2.5 text-xs font-semibold text-[#F7F5F0] transition-colors"
         >
           <span className="flex items-center gap-2">
-            <ClipboardList className="h-3.5 w-3.5 text-[#D97706]" />
-            <span>Pendências [PREENCHER]</span>
+            <ClipboardList className="h-3.5 w-3.5 text-[#C26A0A]" />
+            <span>O que falta preencher</span>
           </span>
-          <span className="font-mono-num text-[10px] rounded bg-[#171311] px-1.5 py-0.5 text-[#D97706]">
-            Checklist
-          </span>
+
         </button>
       </div>
     </div>
   );
 
   return (
-    <div className="min-h-screen flex bg-[#FAF6F0] text-[#1A1512]">
+    <div className="page-texture min-h-screen flex text-[#181512]">
+      <a
+        href="#conteudo"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold"
+      >
+        Pular para o conteúdo
+      </a>
       {/* Desktop Permanent Sidebar */}
-      <aside className="hidden lg:block w-72 shrink-0 border-r border-[#2F2621] sticky top-0 h-screen">
+      <aside className="hidden lg:block w-[260px] shrink-0 sticky top-0 h-screen">
         {SidebarContent}
       </aside>
 
       {/* Mobile Sidebar Overlay */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-50 flex lg:hidden bg-[#171311]/60 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex lg:hidden bg-[#161311]/60 backdrop-blur-[2px]"
           onClick={() => setMobileMenuOpen(false)}
         >
           <div
@@ -508,99 +532,90 @@ export function DashboardClient() {
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Topbar */}
-        <header className="sticky top-0 z-30 border-b border-[#E6DDD0] bg-[#FAF6F0]/95 backdrop-blur-sm">
-          <div className="px-4 sm:px-6 lg:px-8 py-4 space-y-3">
-            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-              {/* Title & Demo Stamp */}
-              <div className="flex items-start gap-3">
-                <button
-                  type="button"
-                  onClick={() => setMobileMenuOpen(true)}
-                  className="lg:hidden mt-0.5 rounded-lg border border-[#E6DDD0] bg-white p-2 text-[#1A1512]"
-                  aria-label="Abrir navegação"
-                >
-                  <Menu className="h-5 w-5" />
-                </button>
-                <div>
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <h1 className="font-display text-xl sm:text-2xl font-bold text-[#1A1512]">
-                      {tabHeader.title}
-                    </h1>
+        <header className="sticky top-0 z-30 border-b border-[#E6E0D6] bg-[#F7F5F0]/90 backdrop-blur-md">
+          <div className="px-4 sm:px-6 lg:px-8 py-3 lg:py-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(true)}
+                className="lg:hidden rounded-lg border border-[#E6E0D6] bg-white p-2 text-[#181512]"
+                aria-label="Abrir navegação"
+              >
+                <Menu className="h-5 w-5" />
+              </button>
+              <div className="min-w-0">
+                <div className="flex items-center gap-2.5">
+                  <h1 className="font-display text-xl sm:text-2xl font-bold text-[#181512] truncate">
+                    {tabHeader.title}
+                  </h1>
+                  <button
+                    type="button"
+                    onClick={() => setOpenDrawer('checklist')}
+                    className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#EFECE6] px-2.5 py-1 text-[11px] font-medium text-[#575049] hover:bg-[#E6E0D6] transition-colors"
+                    title="Abrir checklist do que ainda precisa de dado real"
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#A89F94]" aria-hidden="true" />
+                    Dados de demonstração
+                  </button>
+                </div>
+                <p className="hidden sm:block text-[13px] text-[#575049] mt-0.5">{tabHeader.subtitle}</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
+              <div
+                className="inline-flex shrink-0 rounded-lg bg-[#EFECE6] p-1"
+                role="group"
+                aria-label="Selecionar período"
+              >
+                {(
+                  [
+                    { key: 'sexta', label: 'Sexta (pico)' },
+                    { key: 'semana', label: 'Semana' },
+                    { key: 'mes', label: '30 dias' },
+                  ] as const
+                ).map((item) => {
+                  const active = scenarioKey === item.key;
+                  return (
                     <button
+                      key={item.key}
                       type="button"
-                      onClick={() => setOpenDrawer('checklist')}
-                      className="rounded-md bg-[#F3ECE1] border border-[#D5C8B6] px-2 py-0.5 text-[11px] font-medium text-[#5C524B] hover:bg-[#EAE0D0] transition-colors"
-                      title="Clique para abrir o checklist do que precisa ser preenchido ou confirmado"
+                      aria-pressed={active}
+                      onClick={() => setScenarioKey(item.key)}
+                      className={`whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold transition-colors duration-150 ${
+                        active ? 'bg-white text-[#181512] shadow-sm' : 'text-[#575049] hover:text-[#181512]'
+                      }`}
                     >
-                      Demo Interativa • Dados simulados [PREENCHER]
+                      {item.label}
                     </button>
-                  </div>
-                  <p className="text-xs text-[#5C524B] mt-0.5">{tabHeader.subtitle}</p>
-                </div>
+                  );
+                })}
               </div>
 
-              {/* Right Controls: Scenario Selector + Yunes & Stone Clickable Statuses */}
-              <div className="flex flex-wrap items-center gap-2.5">
-                {/* Scenario Selector */}
-                <div
-                  className="inline-flex rounded-xl bg-[#F3ECE1] p-1 border border-[#E6DDD0]"
-                  role="group"
-                  aria-label="Selecionar cenário de período"
-                >
-                  {(
-                    [
-                      { key: 'sexta', label: 'Sexta-feira (Pico ~300)' },
-                      { key: 'semana', label: 'Semana Atual' },
-                      { key: 'mes', label: 'Últimos 30 Dias' },
-                    ] as const
-                  ).map((item) => {
-                    const active = scenarioKey === item.key;
-                    return (
-                      <button
-                        key={item.key}
-                        type="button"
-                        onClick={() => setScenarioKey(item.key)}
-                        className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all ${
-                          active
-                            ? 'bg-[#1A1512] text-white shadow-sm'
-                            : 'text-[#5C524B] hover:text-[#1A1512]'
-                        }`}
-                      >
-                        {item.label}
-                      </button>
-                    );
-                  })}
-                </div>
+              <button
+                type="button"
+                onClick={() => setOpenDrawer('yunes')}
+                className="shrink-0 inline-flex items-center gap-2 rounded-lg bg-white border border-[#E6E0D6] px-3 py-2 text-xs font-semibold text-[#181512] hover:border-[#C26A0A] transition-colors"
+              >
+                <span className="live-dot h-2 w-2 rounded-full bg-[#C26A0A]" aria-hidden="true" />
+                <Database className="h-3.5 w-3.5 text-[#8A4506]" aria-hidden="true" />
+                Yunes
+              </button>
 
-                {/* Clickable Yunes Status */}
-                <button
-                  type="button"
-                  onClick={() => setOpenDrawer('yunes')}
-                  className="inline-flex items-center gap-2 rounded-xl bg-white border border-[#E6DDD0] px-3 py-2 text-xs font-semibold text-[#1A1512] hover:border-[#D97706] hover:bg-[#FFFBEB] transition-colors"
-                >
-                  <Database className="h-3.5 w-3.5 text-[#D97706]" />
-                  <span>Yunes: Mock Ativo</span>
-                  <span className="font-mono-num text-[10px] rounded bg-[#F3ECE1] px-1.5 py-0.5 text-[#6B5B4D]">
-                    [PREENCHER]
-                  </span>
-                </button>
-
-                {/* Clickable Stone Status */}
-                <button
-                  type="button"
-                  onClick={() => setOpenDrawer('stone')}
-                  className="inline-flex items-center gap-2 rounded-xl bg-white border border-[#E6DDD0] px-3 py-2 text-xs font-semibold text-[#1A1512] hover:border-[#15803D] hover:bg-[#F0FDF4] transition-colors"
-                >
-                  <CreditCard className="h-3.5 w-3.5 text-[#15803D]" />
-                  <span>Stone: Só Retirada</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => setOpenDrawer('stone')}
+                className="shrink-0 inline-flex items-center gap-2 rounded-lg bg-white border border-[#E6E0D6] px-3 py-2 text-xs font-semibold text-[#181512] hover:border-[#15803D] transition-colors"
+              >
+                <CreditCard className="h-3.5 w-3.5 text-[#15803D]" aria-hidden="true" />
+                Stone
+              </button>
             </div>
           </div>
         </header>
 
         {/* Active Tab Viewport */}
-        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-[1440px] w-full mx-auto">
+        <main id="conteudo" key={activeTab} className="tab-enter flex-1 px-4 sm:px-6 lg:px-8 py-6 lg:py-8 max-w-[1360px] w-full mx-auto">
           {activeTab === 'visao-geral' && (
             <OverviewTab
               scenario={scenario}
@@ -647,16 +662,12 @@ export function DashboardClient() {
         </main>
 
         {/* Subtle Footer */}
-        <footer className="border-t border-[#E6DDD0] bg-[#F3ECE1]/60 px-4 sm:px-6 lg:px-8 py-3.5">
-          <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#5C524B]">
+        <footer className="border-t border-[#E6E0D6] bg-[#EFECE6]/60 px-4 sm:px-6 lg:px-8 py-3.5">
+          <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#575049]">
             <span>
               <strong>Minas Tchê</strong> (Uberlândia, MG) • Painel Demonstrativo de Operação &amp; IA
             </span>
-            <span>
-              Desenvolvido por <strong className="text-[#1A1512]">ROV Soluções Inteligentes</strong> •
-              Itens marcados com <code className="font-mono-num">[PREENCHER]</code> e{' '}
-              <code className="font-mono-num">[CONFIRMAR]</code> aguardam dados reais
-            </span>
+            <span>Itens marcados como <em>simulado</em> ou <em>a confirmar</em> aguardam dados reais.</span>
           </div>
         </footer>
       </div>

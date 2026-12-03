@@ -41,13 +41,13 @@ export function OutboundTab({ scenario }: OutboundTabProps) {
             <ShieldCheck className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="font-display text-base font-bold text-[#1A1512]">
+            <h2 className="font-display text-base font-bold text-[#181512]">
               Governança Outbound: 100% Base Própria • Zero Lista Comprada • Opt-out Imediato
             </h2>
-            <p className="text-xs text-[#5C524B] mt-1 leading-relaxed">
+            <p className="text-xs text-[#575049] mt-1 leading-relaxed">
               O agente só envia mensagens para clientes que já compraram ou frequentaram o rodízio
               da Minas Tchê, com trava de frequência e bloqueio instantâneo se o cliente responder{' '}
-              <span className="font-mono-num font-semibold text-[#1A1512]">SAIR</span>.
+              <span className="font-mono-num font-semibold text-[#181512]">SAIR</span>.
             </p>
           </div>
         </div>
@@ -61,24 +61,24 @@ export function OutboundTab({ scenario }: OutboundTabProps) {
       {/* 4 Outbound KPIs */}
       <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <div className="editorial-card rounded-2xl p-5">
-          <div className="flex items-center justify-between text-xs font-medium text-[#5C524B]">
+          <div className="flex items-center justify-between text-xs font-medium text-[#575049]">
             <span>Opt-out Respeitado</span>
             <ShieldCheck className="h-4 w-4 text-[#15803D]" />
           </div>
           <div className="mt-3 font-display text-3xl font-bold text-[#15803D] font-mono-num">
             {outbound.optOutRespected}%
           </div>
-          <p className="mt-2 text-xs text-[#5C524B]">
+          <p className="mt-2 text-xs text-[#575049]">
             Bloqueio automático pré-envio em toda a base
           </p>
         </div>
 
         <div className="editorial-card rounded-2xl p-5">
-          <div className="flex items-center justify-between text-xs font-medium text-[#5C524B]">
+          <div className="flex items-center justify-between text-xs font-medium text-[#575049]">
             <span>Taxa de Opt-out</span>
-            <Ban className="h-4 w-4 text-[#D97706]" />
+            <Ban className="h-4 w-4 text-[#C26A0A]" />
           </div>
-          <div className="mt-3 font-display text-3xl font-bold text-[#1A1512] font-mono-num">
+          <div className="mt-3 font-display text-3xl font-bold text-[#181512] font-mono-num">
             {formatPercent(outbound.optOutRate)}
           </div>
           <p className="mt-2 text-xs text-[#15803D] font-medium">
@@ -87,16 +87,16 @@ export function OutboundTab({ scenario }: OutboundTabProps) {
         </div>
 
         <div className="editorial-card rounded-2xl p-5">
-          <div className="flex items-center justify-between text-xs font-medium text-[#5C524B]">
+          <div className="flex items-center justify-between text-xs font-medium text-[#575049]">
             <span>Taxa de Resposta</span>
-            <MessageCircle className="h-4 w-4 text-[#1A1512]" />
+            <MessageCircle className="h-4 w-4 text-[#181512]" />
           </div>
-          <div className="mt-3 font-display text-3xl font-bold text-[#1A1512] font-mono-num">
+          <div className="mt-3 font-display text-3xl font-bold text-[#181512] font-mono-num">
             {formatPercent(outbound.replyRate)}
           </div>
-          <p className="mt-2 text-xs text-[#5C524B]">
+          <p className="mt-2 text-xs text-[#575049]">
             Sobre{' '}
-            <strong className="font-mono-num text-[#1A1512]">
+            <strong className="font-mono-num text-[#181512]">
               {formatNumber(outbound.totalSent)}
             </strong>{' '}
             contatos na base própria
@@ -104,18 +104,18 @@ export function OutboundTab({ scenario }: OutboundTabProps) {
         </div>
 
         <div className="editorial-card rounded-2xl p-5">
-          <div className="flex items-center justify-between text-xs font-medium text-[#5C524B]">
+          <div className="flex items-center justify-between text-xs font-medium text-[#575049]">
             <span>Retiradas &amp; Receita Gerada</span>
-            <TrendingUp className="h-4 w-4 text-[#C81E1E]" />
+            <TrendingUp className="h-4 w-4 text-[#B82914]" />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="font-display text-2xl sm:text-3xl font-bold text-[#C81E1E] font-mono-num">
+            <span className="font-display text-2xl sm:text-3xl font-bold text-[#B82914] font-mono-num">
               {formatBRL(outbound.revenueGenerated)}
             </span>
           </div>
-          <div className="mt-2 flex items-center justify-between text-xs text-[#5C524B]">
+          <div className="mt-2 flex items-center justify-between text-xs text-[#575049]">
             <span>
-              <strong className="font-mono-num text-[#1A1512]">
+              <strong className="font-mono-num text-[#181512]">
                 {formatNumber(outbound.recoveredOrders)}
               </strong>{' '}
               pedidos recuperados
@@ -143,8 +143,8 @@ export function OutboundTab({ scenario }: OutboundTabProps) {
                   onClick={() => setGroupTab(tab.id)}
                   className={`rounded-xl px-3.5 py-2 text-xs font-semibold border transition-colors ${
                     groupTab === tab.id
-                      ? 'bg-[#1A1512] text-white border-[#1A1512]'
-                      : 'bg-white text-[#5C524B] border-[#E6DDD0] hover:bg-[#F3ECE1]'
+                      ? 'bg-[#181512] text-white border-[#181512]'
+                      : 'bg-white text-[#575049] border-[#E6E0D6] hover:bg-[#EFECE6]'
                   }`}
                 >
                   {tab.label}
@@ -163,16 +163,16 @@ export function OutboundTab({ scenario }: OutboundTabProps) {
                   onClick={() => setSelectedCampaignId(camp.id)}
                   className={`w-full text-left editorial-card rounded-2xl p-5 transition-all ${
                     selected
-                      ? 'ring-2 ring-[#C81E1E] border-[#C81E1E]'
-                      : 'hover:border-[#D5C8B6]'
+                      ? 'ring-2 ring-[#B82914] border-[#B82914]'
+                      : 'hover:border-[#D0C8BC]'
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[11px] font-semibold ${
                         camp.group === 'recorrentes'
-                          ? 'bg-[#FFFBEB] text-[#B45309] border border-[#F59E0B]/40'
-                          : 'bg-[#FEF2F2] text-[#C81E1E] border border-[#C81E1E]/25'
+                          ? 'bg-[#FFFBEB] text-[#8A4506] border border-[#F59E0B]/40'
+                          : 'bg-[#FEF2F2] text-[#B82914] border border-[#B82914]/25'
                       }`}
                     >
                       {camp.group === 'recorrentes' ? (
@@ -193,34 +193,34 @@ export function OutboundTab({ scenario }: OutboundTabProps) {
                     </div>
                   </div>
 
-                  <h3 className="font-display text-base font-bold text-[#1A1512] mt-2.5">
+                  <h3 className="font-display text-base font-bold text-[#181512] mt-2.5">
                     {camp.title}
                   </h3>
-                  <p className="text-xs text-[#5C524B] mt-1 leading-relaxed">
+                  <p className="text-xs text-[#575049] mt-1 leading-relaxed">
                     {camp.segmentDescription}
                   </p>
 
-                  <div className="mt-3 pt-3 border-t border-[#F3ECE1] grid grid-cols-4 gap-2 text-xs">
+                  <div className="mt-3 pt-3 border-t border-[#EFECE6] grid grid-cols-4 gap-2 text-xs">
                     <div>
-                      <span className="text-[#84786E] block text-[11px]">Base</span>
-                      <span className="font-mono-num font-semibold text-[#1A1512]">
+                      <span className="text-[#686058] block text-[11px]">Base</span>
+                      <span className="font-mono-num font-semibold text-[#181512]">
                         {camp.audienceCount}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[#84786E] block text-[11px]">Resposta</span>
-                      <span className="font-mono-num font-semibold text-[#1A1512]">
+                      <span className="text-[#686058] block text-[11px]">Resposta</span>
+                      <span className="font-mono-num font-semibold text-[#181512]">
                         {formatPercent(camp.replyRate)}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[#84786E] block text-[11px]">Retiradas</span>
-                      <span className="font-mono-num font-semibold text-[#C81E1E]">
+                      <span className="text-[#686058] block text-[11px]">Retiradas</span>
+                      <span className="font-mono-num font-semibold text-[#B82914]">
                         {camp.pickupOrdersRecovered}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[#84786E] block text-[11px]">Opt-out</span>
+                      <span className="text-[#686058] block text-[11px]">Opt-out</span>
                       <span className="font-mono-num font-semibold text-[#15803D]">
                         {formatPercent(camp.optOutRate)}
                       </span>
@@ -235,12 +235,12 @@ export function OutboundTab({ scenario }: OutboundTabProps) {
         {/* Visual Real WhatsApp Preview + Rule Inspector */}
         <div className="xl:col-span-5">
           <div className="editorial-card rounded-2xl p-6 sticky top-24 space-y-5">
-            <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#E6DDD0]">
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#E6E0D6]">
               <div>
-                <h3 className="font-display text-base font-bold text-[#1A1512]">
+                <h3 className="font-display text-base font-bold text-[#181512]">
                   Prévia Real da Mensagem &amp; Regra
                 </h3>
-                <p className="text-xs text-[#5C524B]">
+                <p className="text-xs text-[#575049]">
                   Tom cordial, direto, zero pressão • Retirada no balcão
                 </p>
               </div>
@@ -249,13 +249,13 @@ export function OutboundTab({ scenario }: OutboundTabProps) {
 
             {/* WhatsApp-like authentic bubble */}
             <div className="rounded-2xl bg-[#EFEAE2] border border-[#DFD6C7] p-4 space-y-3">
-              <div className="flex items-center justify-between text-[11px] text-[#5C524B]">
-                <span className="font-semibold text-[#1A1512]">Minas Tchê • WhatsApp Oficial</span>
+              <div className="flex items-center justify-between text-[11px] text-[#575049]">
+                <span className="font-semibold text-[#181512]">Minas Tchê • WhatsApp Oficial</span>
                 <span className="font-mono-num">17:15</span>
               </div>
-              <div className="rounded-xl rounded-tl-none bg-white px-4 py-3 shadow-sm border border-[#E6DDD0] text-xs text-[#1A1512] leading-relaxed">
+              <div className="rounded-xl rounded-tl-none bg-white px-4 py-3 shadow-sm border border-[#E6E0D6] text-xs text-[#181512] leading-relaxed">
                 {activeCampaign.messagePreview}
-                <div className="mt-2 flex items-center justify-end gap-1 text-[10px] text-[#84786E] font-mono-num">
+                <div className="mt-2 flex items-center justify-end gap-1 text-[10px] text-[#686058] font-mono-num">
                   <span>17:15</span>
                   <CheckCheck className="h-3.5 w-3.5 text-[#15803D]" />
                 </div>
@@ -264,11 +264,11 @@ export function OutboundTab({ scenario }: OutboundTabProps) {
 
             {/* Trigger & Opt-out Guardrail Inspection */}
             <div className="space-y-3 text-xs">
-              <div className="rounded-xl bg-[#FAF6F0] border border-[#E6DDD0] p-3.5">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#84786E]">
+              <div className="rounded-xl bg-[#F7F5F0] border border-[#E6E0D6] p-3.5">
+                <div className="text-[11px] font-semibold text-[#686058]">
                   Regra de Disparo Auditável
                 </div>
-                <p className="mt-1 text-[#1A1512] font-medium leading-relaxed">
+                <p className="mt-1 text-[#181512] font-medium leading-relaxed">
                   {activeCampaign.triggerRule}
                 </p>
               </div>

@@ -23,7 +23,7 @@ export interface OrderItem {
   details: string;
   quantity: number;
   unitPrice: number;
-  needsFill?: boolean; // [PREENCHER] preços/sabores reais do cardápio
+  needsFill?: boolean; // preços/sabores reais do cardápio
 }
 
 export interface PickupOrder {

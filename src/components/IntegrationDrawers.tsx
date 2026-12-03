@@ -66,30 +66,30 @@ export function IntegrationDrawers({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-[#171311]/55 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex justify-end bg-[#161311]/55 backdrop-blur-[2px]"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="relative flex h-full w-full max-w-lg flex-col bg-[#FAF6F0] border-l border-[#E6DDD0] shadow-2xl"
+        className="relative flex h-full w-full max-w-lg flex-col bg-[#F7F5F0] border-l border-[#E6E0D6] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Drawer Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-[#E6DDD0] bg-white px-6 py-5">
+        <div className="flex items-start justify-between gap-4 border-b border-[#E6E0D6] bg-white px-6 py-5">
           <div className="flex items-start gap-3">
-            <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3ECE1] text-[#1A1512] border border-[#E6DDD0]">
-              {openDrawer === 'yunes' && <Database className="h-5 w-5 text-[#D97706]" />}
+            <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EFECE6] text-[#181512] border border-[#E6E0D6]">
+              {openDrawer === 'yunes' && <Database className="h-5 w-5 text-[#C26A0A]" />}
               {openDrawer === 'stone' && <CreditCard className="h-5 w-5 text-[#15803D]" />}
-              {openDrawer === 'checklist' && <ClipboardList className="h-5 w-5 text-[#C81E1E]" />}
+              {openDrawer === 'checklist' && <ClipboardList className="h-5 w-5 text-[#B82914]" />}
             </div>
             <div>
-              <h2 className="font-display text-lg font-bold text-[#1A1512]">
+              <h2 className="font-display text-lg font-bold text-[#181512]">
                 {openDrawer === 'yunes' && 'Integração Sistema Yunes'}
                 {openDrawer === 'stone' && 'Pagamento Presencial Stone'}
                 {openDrawer === 'checklist' && 'Checklist de Implantação — Minas Tchê'}
               </h2>
-              <p className="text-xs text-[#5C524B] mt-0.5">
+              <p className="text-xs text-[#575049] mt-0.5">
                 {openDrawer === 'yunes' && 'Adapter mockado desacoplado • Pronto para API oficial'}
                 {openDrawer === 'stone' && 'Maquininha física no balcão • Somente retirada'}
                 {openDrawer === 'checklist' &&
@@ -100,7 +100,7 @@ export function IntegrationDrawers({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-[#5C524B] hover:bg-[#F3ECE1] hover:text-[#1A1512] transition-colors"
+            className="rounded-lg p-1.5 text-[#575049] hover:bg-[#EFECE6] hover:text-[#181512] transition-colors"
             aria-label="Fechar painel"
           >
             <X className="h-5 w-5" />
@@ -113,31 +113,31 @@ export function IntegrationDrawers({
             <>
               <div className="editorial-card rounded-xl p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFBEB] border border-[#F59E0B]/40 px-2.5 py-1 text-xs font-semibold text-[#B45309]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFBEB] border border-[#F59E0B]/40 px-2.5 py-1 text-xs font-semibold text-[#8A4506]">
                     Adapter Mock Ativo
                   </span>
                   <FillTag variant="preencher" hint="Aguardando credenciais e endpoint oficial da Yunes." />
                 </div>
-                <p className="text-sm text-[#5C524B] leading-relaxed">
+                <p className="text-sm text-[#575049] leading-relaxed">
                   Como a API da Yunes ainda não foi confirmada, toda a comunicação com o PDV fica
-                  isolada atrás de <code className="font-mono-num text-xs bg-[#F3ECE1] px-1.5 py-0.5 rounded">YunesAdapter</code>.
+                  isolada atrás de <code className="font-mono-num text-xs bg-[#EFECE6] px-1.5 py-0.5 rounded">YunesAdapter</code>.
                   Quando recebermos as credenciais do Lucas/suporte Yunes, trocamos apenas o adapter — sem alterar o agente nem este painel.
                 </p>
 
                 <div className="grid grid-cols-2 gap-3 pt-1">
-                  <div className="rounded-lg bg-[#FAF6F0] border border-[#E6DDD0] p-3">
-                    <div className="text-[11px] uppercase tracking-wider text-[#84786E]">
+                  <div className="rounded-lg bg-[#F7F5F0] border border-[#E6E0D6] p-3">
+                    <div className="text-[11px] text-[#686058]">
                       Latência simulada
                     </div>
-                    <div className="font-mono-num text-lg font-bold text-[#1A1512] mt-0.5">
+                    <div className="font-mono-num text-lg font-bold text-[#181512] mt-0.5">
                       {pingResult ? `${pingResult.latencyMs} ms` : `${yunesStatus.simulatedLatencyMs} ms`}
                     </div>
                   </div>
-                  <div className="rounded-lg bg-[#FAF6F0] border border-[#E6DDD0] p-3">
-                    <div className="text-[11px] uppercase tracking-wider text-[#84786E]">
+                  <div className="rounded-lg bg-[#F7F5F0] border border-[#E6E0D6] p-3">
+                    <div className="text-[11px] text-[#686058]">
                       Último pedido enviado
                     </div>
-                    <div className="font-mono-num text-lg font-bold text-[#1A1512] mt-0.5">
+                    <div className="font-mono-num text-lg font-bold text-[#181512] mt-0.5">
                       {yunesStatus.lastOrderId}
                     </div>
                   </div>
@@ -148,7 +148,7 @@ export function IntegrationDrawers({
                     type="button"
                     onClick={handlePing}
                     disabled={pinging}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1A1512] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#2F2621] disabled:opacity-60 transition-colors"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#181512] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#2F2621] disabled:opacity-60 transition-colors"
                   >
                     <RefreshCw className={`h-3.5 w-3.5 ${pinging ? 'animate-spin' : ''}`} />
                     {pinging ? 'Testando Adapter Mock...' : 'Testar Ping no Adapter Mock'}
@@ -163,14 +163,14 @@ export function IntegrationDrawers({
               </div>
 
               <div className="space-y-2.5">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#5C524B]">
+                <h3 className="text-xs font-semibold text-[#575049]">
                   O que falta preencher / confirmar para produção
                 </h3>
-                <div className="editorial-card rounded-xl divide-y divide-[#E6DDD0]">
+                <div className="editorial-card rounded-xl divide-y divide-[#E6E0D6]">
                   {yunesStatus.pendingFields.map((item) => (
                     <div key={item.field} className="p-3.5 space-y-1">
                       <div className="flex items-center justify-between gap-2">
-                        <code className="font-mono-num text-xs font-semibold text-[#1A1512]">
+                        <code className="font-mono-num text-xs font-semibold text-[#181512]">
                           {item.field}
                         </code>
                         <FillTag
@@ -178,8 +178,8 @@ export function IntegrationDrawers({
                           compact
                         />
                       </div>
-                      <p className="text-xs text-[#5C524B] leading-relaxed">{item.detail}</p>
-                      <p className="text-[11px] text-[#84786E]">Responsável: {item.owner}</p>
+                      <p className="text-xs text-[#575049] leading-relaxed">{item.detail}</p>
+                      <p className="text-[11px] text-[#686058]">Responsável: {item.owner}</p>
                     </div>
                   ))}
                 </div>
@@ -196,7 +196,7 @@ export function IntegrationDrawers({
                     Maquininha Presencial • Somente Retirada
                   </span>
                 </div>
-                <p className="text-sm text-[#5C524B] leading-relaxed">
+                <p className="text-sm text-[#575049] leading-relaxed">
                   Por regra operacional inviolável da <strong>Minas Tchê</strong>,{' '}
                   <strong>não há cobrança online nem link de pagamento</strong> no WhatsApp. Todo
                   pedido é retirado no balcão e pago presencialmente na maquininha{' '}
@@ -204,16 +204,16 @@ export function IntegrationDrawers({
                 </p>
 
                 <div className="grid grid-cols-2 gap-3 pt-1">
-                  <div className="rounded-lg bg-[#FAF6F0] border border-[#E6DDD0] p-3">
-                    <div className="text-[11px] uppercase tracking-wider text-[#84786E]">
+                  <div className="rounded-lg bg-[#F7F5F0] border border-[#E6E0D6] p-3">
+                    <div className="text-[11px] text-[#686058]">
                       Modelo Operacional
                     </div>
-                    <div className="text-sm font-bold text-[#1A1512] mt-1">
+                    <div className="text-sm font-bold text-[#181512] mt-1">
                       100% Retirada Balcão
                     </div>
                   </div>
-                  <div className="rounded-lg bg-[#FAF6F0] border border-[#E6DDD0] p-3">
-                    <div className="text-[11px] uppercase tracking-wider text-[#84786E]">
+                  <div className="rounded-lg bg-[#F7F5F0] border border-[#E6E0D6] p-3">
+                    <div className="text-[11px] text-[#686058]">
                       Pagos na Stone (fila demo)
                     </div>
                     <div className="font-mono-num text-lg font-bold text-[#15803D] mt-0.5">
@@ -224,10 +224,10 @@ export function IntegrationDrawers({
               </div>
 
               <div className="editorial-card rounded-xl p-4 space-y-3">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#5C524B]">
+                <h3 className="text-xs font-semibold text-[#575049]">
                   Como o fluxo funciona no balcão
                 </h3>
-                <ul className="space-y-2.5 text-sm text-[#5C524B]">
+                <ul className="space-y-2.5 text-sm text-[#575049]">
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="h-4 w-4 text-[#15803D] shrink-0 mt-0.5" />
                     <span>
@@ -250,7 +250,7 @@ export function IntegrationDrawers({
                     </span>
                   </li>
                 </ul>
-                <div className="pt-2 border-t border-[#E6DDD0] flex items-center justify-between gap-2 text-xs text-[#5C524B]">
+                <div className="pt-2 border-t border-[#E6E0D6] flex items-center justify-between gap-2 text-xs text-[#575049]">
                   <span>Bandeiras aceitas e conciliação Stone (opcional)</span>
                   <FillTag variant="preencher" compact />
                 </div>
@@ -261,7 +261,7 @@ export function IntegrationDrawers({
           {openDrawer === 'checklist' && (
             <>
               <div className="rounded-xl bg-[#FFFBEB] border border-[#F59E0B]/40 p-4 flex items-start gap-3">
-                <ShieldCheck className="h-5 w-5 text-[#B45309] shrink-0 mt-0.5" />
+                <ShieldCheck className="h-5 w-5 text-[#8A4506] shrink-0 mt-0.5" />
                 <div className="text-xs text-[#78350F] leading-relaxed">
                   <strong>Transparência ROV Soluções Inteligentes:</strong> os valores de cardápio,
                   fornecedores, gramaturas e credenciais abaixo estão marcados com{' '}
@@ -274,10 +274,10 @@ export function IntegrationDrawers({
                 {PENDING_CHECKLIST_ITEMS.map((group) => (
                   <div key={group.category} className="editorial-card rounded-xl p-4 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-display text-sm font-bold text-[#1A1512]">
+                      <h3 className="font-display text-sm font-bold text-[#181512]">
                         {group.category}
                       </h3>
-                      <span className="text-[11px] font-medium text-[#84786E]">
+                      <span className="text-[11px] font-medium text-[#686058]">
                         {group.owner}
                       </span>
                     </div>
@@ -285,9 +285,9 @@ export function IntegrationDrawers({
                       {group.items.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-2 text-xs text-[#5C524B] leading-relaxed"
+                          className="flex items-start gap-2 text-xs text-[#575049] leading-relaxed"
                         >
-                          <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#C81E1E] shrink-0" />
+                          <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#B82914] shrink-0" />
                           <span>{item}</span>
                         </li>
                       ))}

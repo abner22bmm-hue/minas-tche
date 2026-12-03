@@ -125,7 +125,7 @@ export const SCENARIO_DATASETS: Record<ScenarioKey, ScenarioDataset> = {
           step: '4. Pedido enviado p/ Yunes (Adapter)',
           count: 148,
           percentage: 48.7,
-          note: 'Lançado na fila de produção via YunesAdapter [PREENCHER]',
+          note: 'Lançado na fila de produção via YunesAdapter',
         },
         {
           step: '5. Retirado & pago na Stone (Balcão)',
@@ -137,7 +137,7 @@ export const SCENARIO_DATASETS: Record<ScenarioKey, ScenarioDataset> = {
       menuMix: [
         {
           category: 'Pizza Grande Meio-a-Meio',
-          exampleItems: '1/2 Calabresa + 1/2 Frango c/ Catupiry, Portuguesa, Marguerita [PREENCHER]',
+          exampleItems: '1/2 Calabresa + 1/2 Frango c/ Catupiry, Portuguesa, Marguerita',
           ordersCount: 92,
           sharePercent: 62.2,
           avgPrice: 74,
@@ -146,7 +146,7 @@ export const SCENARIO_DATASETS: Record<ScenarioKey, ScenarioDataset> = {
         },
         {
           category: 'Combos Retirada (Pizza + Refri 2L)',
-          exampleItems: 'Combo Família Balcão + Refrigerante 2L [PREENCHER]',
+          exampleItems: 'Combo Família Balcão + Refrigerante 2L',
           ordersCount: 34,
           sharePercent: 23.0,
           avgPrice: 98,
@@ -155,7 +155,7 @@ export const SCENARIO_DATASETS: Record<ScenarioKey, ScenarioDataset> = {
         },
         {
           category: 'Bordas Recheadas & Adicionais',
-          exampleItems: 'Borda Catupiry, Cheddar ou Chocolate [PREENCHER]',
+          exampleItems: 'Borda Catupiry, Cheddar ou Chocolate',
           ordersCount: 58,
           sharePercent: 39.2,
           avgPrice: 14,
@@ -164,7 +164,7 @@ export const SCENARIO_DATASETS: Record<ScenarioKey, ScenarioDataset> = {
         },
         {
           category: 'Bebidas Avulsas (Retirada)',
-          exampleItems: 'Refrigerante 2L, Lata 350ml, Cerveja Long Neck [PREENCHER]',
+          exampleItems: 'Refrigerante 2L, Lata 350ml, Cerveja Long Neck',
           ordersCount: 41,
           sharePercent: 27.7,
           avgPrice: 12,
@@ -299,7 +299,7 @@ export const SCENARIO_DATASETS: Record<ScenarioKey, ScenarioDataset> = {
           step: '4. Pedido enviado p/ Yunes (Adapter)',
           count: 562,
           percentage: 47.6,
-          note: 'Integração simulada via YunesAdapter [PREENCHER]',
+          note: 'Integração simulada via YunesAdapter',
         },
         {
           step: '5. Retirado & pago na Stone (Balcão)',
@@ -311,7 +311,7 @@ export const SCENARIO_DATASETS: Record<ScenarioKey, ScenarioDataset> = {
       menuMix: [
         {
           category: 'Pizza Grande Meio-a-Meio',
-          exampleItems: '1/2 Calabresa + 1/2 Frango c/ Catupiry, Portuguesa, 4 Queijos [PREENCHER]',
+          exampleItems: '1/2 Calabresa + 1/2 Frango c/ Catupiry, Portuguesa, 4 Queijos',
           ordersCount: 348,
           sharePercent: 61.9,
           avgPrice: 74,
@@ -319,7 +319,7 @@ export const SCENARIO_DATASETS: Record<ScenarioKey, ScenarioDataset> = {
         },
         {
           category: 'Combos Retirada (Pizza + Refri 2L)',
-          exampleItems: 'Combo Família Balcão + Refrigerante 2L [PREENCHER]',
+          exampleItems: 'Combo Família Balcão + Refrigerante 2L',
           ordersCount: 132,
           sharePercent: 23.5,
           avgPrice: 98,
@@ -327,7 +327,7 @@ export const SCENARIO_DATASETS: Record<ScenarioKey, ScenarioDataset> = {
         },
         {
           category: 'Bordas Recheadas & Adicionais',
-          exampleItems: 'Borda Catupiry, Cheddar ou Chocolate [PREENCHER]',
+          exampleItems: 'Borda Catupiry, Cheddar ou Chocolate',
           ordersCount: 214,
           sharePercent: 38.1,
           avgPrice: 14,
@@ -335,7 +335,7 @@ export const SCENARIO_DATASETS: Record<ScenarioKey, ScenarioDataset> = {
         },
         {
           category: 'Bebidas Avulsas (Retirada)',
-          exampleItems: 'Refrigerante 2L, Lata 350ml, Cerveja Long Neck [PREENCHER]',
+          exampleItems: 'Refrigerante 2L, Lata 350ml, Cerveja Long Neck',
           ordersCount: 162,
           sharePercent: 28.8,
           avgPrice: 12,
@@ -470,7 +470,7 @@ export const SCENARIO_DATASETS: Record<ScenarioKey, ScenarioDataset> = {
           step: '4. Pedido enviado p/ Yunes (Adapter)',
           count: 2340,
           percentage: 48.1,
-          note: 'Integrado via YunesAdapter isolado [PREENCHER]',
+          note: 'Integrado via YunesAdapter isolado',
         },
         {
           step: '5. Retirado & pago na Stone (Balcão)',
@@ -482,7 +482,7 @@ export const SCENARIO_DATASETS: Record<ScenarioKey, ScenarioDataset> = {
       menuMix: [
         {
           category: 'Pizza Grande Meio-a-Meio',
-          exampleItems: '1/2 Calabresa + 1/2 Frango c/ Catupiry, Portuguesa, 4 Queijos [PREENCHER]',
+          exampleItems: '1/2 Calabresa + 1/2 Frango c/ Catupiry, Portuguesa, 4 Queijos',
           ordersCount: 1451,
           sharePercent: 62.0,
           avgPrice: 74,
@@ -490,7 +490,7 @@ export const SCENARIO_DATASETS: Record<ScenarioKey, ScenarioDataset> = {
         },
         {
           category: 'Combos Retirada (Pizza + Refri 2L)',
-          exampleItems: 'Combo Família Balcão + Refrigerante 2L [PREENCHER]',
+          exampleItems: 'Combo Família Balcão + Refrigerante 2L',
           ordersCount: 538,
           sharePercent: 23.0,
           avgPrice: 98,
@@ -498,7 +498,7 @@ export const SCENARIO_DATASETS: Record<ScenarioKey, ScenarioDataset> = {
         },
         {
           category: 'Bordas Recheadas & Adicionais',
-          exampleItems: 'Borda Catupiry, Cheddar ou Chocolate [PREENCHER]',
+          exampleItems: 'Borda Catupiry, Cheddar ou Chocolate',
           ordersCount: 912,
           sharePercent: 39.0,
           avgPrice: 14,
@@ -506,7 +506,7 @@ export const SCENARIO_DATASETS: Record<ScenarioKey, ScenarioDataset> = {
         },
         {
           category: 'Bebidas Avulsas (Retirada)',
-          exampleItems: 'Refrigerante 2L, Lata 350ml, Cerveja Long Neck [PREENCHER]',
+          exampleItems: 'Refrigerante 2L, Lata 350ml, Cerveja Long Neck',
           ordersCount: 668,
           sharePercent: 28.5,
           avgPrice: 12,
@@ -541,7 +541,7 @@ export const INITIAL_PICKUP_ORDERS: PickupOrder[] = [
       {
         id: 'i-1',
         name: 'Pizza Grande Meio-a-Meio',
-        details: '1/2 Calabresa, 1/2 Frango c/ Catupiry • sem cebola • borda cheddar [PREENCHER]',
+        details: '1/2 Calabresa, 1/2 Frango c/ Catupiry • sem cebola • borda cheddar',
         quantity: 1,
         unitPrice: 82,
         needsFill: true,
@@ -549,7 +549,7 @@ export const INITIAL_PICKUP_ORDERS: PickupOrder[] = [
       {
         id: 'i-2',
         name: 'Refrigerante 2L',
-        details: 'Guaraná [PREENCHER]',
+        details: 'Guaraná',
         quantity: 1,
         unitPrice: 14,
         needsFill: true,
@@ -574,7 +574,7 @@ export const INITIAL_PICKUP_ORDERS: PickupOrder[] = [
       {
         id: 'i-3',
         name: 'Pizza Grande Meio-a-Meio',
-        details: '1/2 Portuguesa, 1/2 Quatro Queijos • massa tradicional [PREENCHER]',
+        details: '1/2 Portuguesa, 1/2 Quatro Queijos • massa tradicional',
         quantity: 1,
         unitPrice: 78,
         needsFill: true,
@@ -599,7 +599,7 @@ export const INITIAL_PICKUP_ORDERS: PickupOrder[] = [
       {
         id: 'i-4',
         name: 'Combo Família Retirada',
-        details: '1 Pizza Grande 1/2 Bacon 1/2 Marguerita + 1 Broto Doce [PREENCHER]',
+        details: '1 Pizza Grande 1/2 Bacon 1/2 Marguerita + 1 Broto Doce',
         quantity: 1,
         unitPrice: 108,
         needsFill: true,
@@ -624,7 +624,7 @@ export const INITIAL_PICKUP_ORDERS: PickupOrder[] = [
       {
         id: 'i-5',
         name: 'Pizza Grande Especial',
-        details: '1/2 Moda da Casa, 1/2 Carne Seca c/ Catupiry • borda catupiry [PREENCHER]',
+        details: '1/2 Moda da Casa, 1/2 Carne Seca c/ Catupiry • borda catupiry',
         quantity: 1,
         unitPrice: 89,
         needsFill: true,
@@ -648,7 +648,7 @@ export const INITIAL_PICKUP_ORDERS: PickupOrder[] = [
       {
         id: 'i-6',
         name: 'Pizza Grande Meio-a-Meio',
-        details: '1/2 Pepperoni, 1/2 Mussarela • sem orégano [PREENCHER]',
+        details: '1/2 Pepperoni, 1/2 Mussarela • sem orégano',
         quantity: 1,
         unitPrice: 76,
         needsFill: true,
@@ -656,7 +656,7 @@ export const INITIAL_PICKUP_ORDERS: PickupOrder[] = [
       {
         id: 'i-7',
         name: 'Cerveja Long Neck (2 un)',
-        details: 'Retirada gelada no balcão [PREENCHER]',
+        details: 'Retirada gelada no balcão',
         quantity: 2,
         unitPrice: 12,
         needsFill: true,
@@ -681,7 +681,7 @@ export const INITIAL_PICKUP_ORDERS: PickupOrder[] = [
       {
         id: 'i-8',
         name: 'Pizza Grande Meio-a-Meio',
-        details: '1/2 Frango c/ Catupiry, 1/2 Milho c/ Bacon [PREENCHER]',
+        details: '1/2 Frango c/ Catupiry, 1/2 Milho c/ Bacon',
         quantity: 1,
         unitPrice: 79,
         needsFill: true,
@@ -707,7 +707,7 @@ export const INITIAL_PICKUP_ORDERS: PickupOrder[] = [
       {
         id: 'i-9',
         name: 'Combo Família Retirada',
-        details: '1 Pizza Grande + 1 Refrigerante 2L [PREENCHER]',
+        details: '1 Pizza Grande + 1 Refrigerante 2L',
         quantity: 1,
         unitPrice: 94,
         needsFill: true,
@@ -733,7 +733,7 @@ export const SMART_ALERTS: SmartAlert[] = [
     title: '3 sugestões de compra aguardando aprovação (Geison / Lucas)',
     description:
       'Mussarela (60 kg), Caixas Pizza Grande 35cm (350 un) e Calabresa (25 kg) para cobrir o próximo pico de sexta. O agente nunca compra sozinho.',
-    metricBadge: 'R$ 3.645 [PREENCHER]',
+    metricBadge: 'R$ 3.645',
     targetTab: 'estoque',
     actionLabel: 'Aprovar em Estoque',
     timestamp: '20:12',
@@ -782,7 +782,7 @@ export const INITIAL_PULSE_EVENTS: OperationPulseEvent[] = [
     category: 'yunes',
     title: 'Pedido #MT-4821 enviado via YunesAdapter',
     detail: '1x Pizza Grande 1/2 Calabresa 1/2 Frango c/ Catupiry + Refri 2L • Retirada 20:25',
-    metaTag: 'Mock 38ms [PREENCHER]',
+    metaTag: 'Mock 38ms',
   },
   {
     id: 'pls-2',
@@ -805,7 +805,7 @@ export const INITIAL_PULSE_EVENTS: OperationPulseEvent[] = [
     time: '19:56:04',
     category: 'stone',
     title: 'Pedido #MT-4815 retirado e pago na maquininha Stone',
-    detail: 'Crédito presencial no balcão • R$ 79,00 [PREENCHER]',
+    detail: 'Crédito presencial no balcão • R$ 79,00',
     metaTag: 'Stone Balcão',
   },
   {
@@ -858,7 +858,7 @@ export const OUTBOUND_CAMPAIGNS: OutboundCampaign[] = [
     optOutRate: 0.0,
     optOutRespectedPercent: 100,
     messagePreview:
-      'Olá, Camila! Parabéns pela semana de aniversário! A equipe da Minas Tchê preparou uma condição especial para você comemorar no nosso rodízio ou garantir sua pizza grande para retirada no balcão [PREENCHER]. Quer conferir os horários disponíveis? (Responda SAIR caso não queira receber mensagens.)',
+      'Olá, Camila! Parabéns pela semana de aniversário! A equipe da Minas Tchê preparou uma condição especial para você comemorar no nosso rodízio ou garantir sua pizza grande para retirada no balcão. Quer conferir os horários disponíveis? (Responda SAIR caso não queira receber mensagens.)',
     needsFill: true,
   },
   {
@@ -875,7 +875,7 @@ export const OUTBOUND_CAMPAIGNS: OutboundCampaign[] = [
     optOutRate: 1.5,
     optOutRespectedPercent: 100,
     messagePreview:
-      'Oi, Bruno! Tudo bem? Hoje tem condição exclusiva na Minas Tchê para retirada no balcão: Pizza Grande + Refrigerante 2L por R$ 89,90 [PREENCHER], com pagamento direto na maquininha Stone quando você vier buscar. Quer que eu reserve um horário pra você hoje?',
+      'Oi, Bruno! Tudo bem? Hoje tem condição exclusiva na Minas Tchê para retirada no balcão: Pizza Grande + Refrigerante 2L por R$ 89,90, com pagamento direto na maquininha Stone quando você vier buscar. Quer que eu reserve um horário pra você hoje?',
     needsFill: true,
   },
   {
@@ -892,7 +892,7 @@ export const OUTBOUND_CAMPAIGNS: OutboundCampaign[] = [
     optOutRate: 1.2,
     optOutRespectedPercent: 100,
     messagePreview:
-      'Olá, Mariana! Preparamos uma edição especial no forno a lenha esta semana [PREENCHER]. Como você já é cliente da casa, conseguimos agendar sua retirada no balcão com prioridade entre 19h e 20h. Posso te mandar os sabores do dia?',
+      'Olá, Mariana! Preparamos uma edição especial no forno a lenha esta semana. Como você já é cliente da casa, conseguimos agendar sua retirada no balcão com prioridade entre 19h e 20h. Posso te mandar os sabores do dia?',
     needsFill: true,
   },
 ];
@@ -940,7 +940,7 @@ export const INITIAL_HANDOFFS: HumanHandoff[] = [
     customerPhoneMasked: '(34) 9****-5521',
     reason: 'Evento / Rodízio',
     aiSummary:
-      'Cliente quer reservar mesa no rodízio para 18 pessoas na próxima sexta às 20h (aniversário). Já informada sobre valores padrão [PREENCHER]; aguarda confirmação de mesa/desconto aniversariante.',
+      'Cliente quer reservar mesa no rodízio para 18 pessoas na próxima sexta às 20h (aniversário). Já informada sobre valores padrão; aguarda confirmação de mesa/desconto aniversariante.',
     timestamp: '20:05',
     waitMinutes: 7,
     status: 'aguardando',
@@ -1005,7 +1005,7 @@ export const TECHNICAL_SHEET_INGREDIENTS: TechnicalSheetIngredient[] = [
     id: 'ing-1',
     ingredient: 'Queijo Mussarela (Bloco/Fatiada)',
     unit: 'kg',
-    usagePerPizza: '0,32 kg / pizza G [PREENCHER]',
+    usagePerPizza: '0,32 kg / pizza G',
     estimatedPickupConsumption: 47.4,
     currentStock: 68,
     coverageDays: 1.4,
@@ -1016,7 +1016,7 @@ export const TECHNICAL_SHEET_INGREDIENTS: TechnicalSheetIngredient[] = [
     id: 'ing-2',
     ingredient: 'Farinha de Trigo Especial Tipo 00',
     unit: 'kg',
-    usagePerPizza: '0,28 kg / massa G [PREENCHER]',
+    usagePerPizza: '0,28 kg / massa G',
     estimatedPickupConsumption: 41.4,
     currentStock: 185,
     coverageDays: 4.5,
@@ -1027,7 +1027,7 @@ export const TECHNICAL_SHEET_INGREDIENTS: TechnicalSheetIngredient[] = [
     id: 'ing-3',
     ingredient: 'Molho de Tomate Pelati Temperado',
     unit: 'L',
-    usagePerPizza: '0,14 L / pizza G [PREENCHER]',
+    usagePerPizza: '0,14 L / pizza G',
     estimatedPickupConsumption: 20.7,
     currentStock: 58,
     coverageDays: 2.8,
@@ -1038,7 +1038,7 @@ export const TECHNICAL_SHEET_INGREDIENTS: TechnicalSheetIngredient[] = [
     id: 'ing-4',
     ingredient: 'Calabresa Fatiada Defumada',
     unit: 'kg',
-    usagePerPizza: '0,18 kg / 1/2 ou inteira [PREENCHER]',
+    usagePerPizza: '0,18 kg / 1/2 ou inteira',
     estimatedPickupConsumption: 19.2,
     currentStock: 29,
     coverageDays: 1.5,
@@ -1049,7 +1049,7 @@ export const TECHNICAL_SHEET_INGREDIENTS: TechnicalSheetIngredient[] = [
     id: 'ing-5',
     ingredient: 'Requeijão Cremoso (Catupiry Bisnaga)',
     unit: 'kg',
-    usagePerPizza: '0,15 kg / pizza c/ borda [PREENCHER]',
+    usagePerPizza: '0,15 kg / pizza c/ borda',
     estimatedPickupConsumption: 16.5,
     currentStock: 34,
     coverageDays: 2.1,
@@ -1060,7 +1060,7 @@ export const TECHNICAL_SHEET_INGREDIENTS: TechnicalSheetIngredient[] = [
     id: 'ing-6',
     ingredient: 'Caixa Pizza Grande 35cm (Kraft/Personalizada)',
     unit: 'un',
-    usagePerPizza: '1 un / pizza retirada [PREENCHER]',
+    usagePerPizza: '1 un / pizza retirada',
     estimatedPickupConsumption: 148,
     currentStock: 210,
     coverageDays: 1.4,
@@ -1071,7 +1071,7 @@ export const TECHNICAL_SHEET_INGREDIENTS: TechnicalSheetIngredient[] = [
     id: 'ing-7',
     ingredient: 'Bebidas (Refrigerantes 2L & Cervejas)',
     unit: 'un',
-    usagePerPizza: 'Conforme pedido Yunes [PREENCHER]',
+    usagePerPizza: 'Conforme pedido Yunes',
     estimatedPickupConsumption: 75,
     currentStock: 160,
     coverageDays: 2.1,
@@ -1085,7 +1085,7 @@ export const FEFO_BATCHES: FefoBatch[] = [
     id: 'fefo-1',
     lotCode: '#L-409',
     ingredient: 'Queijo Mussarela (Câmara Fria 1)',
-    quantityLabel: '18 kg [PREENCHER]',
+    quantityLabel: '18 kg',
     daysToExpire: 2,
     expiryDateLabel: 'Vence em 2 dias',
     urgency: 'critico',
@@ -1096,7 +1096,7 @@ export const FEFO_BATCHES: FefoBatch[] = [
     id: 'fefo-2',
     lotCode: '#L-388',
     ingredient: 'Requeijão Cremoso Bisnaga (Lote A)',
-    quantityLabel: '12 kg [PREENCHER]',
+    quantityLabel: '12 kg',
     daysToExpire: 5,
     expiryDateLabel: 'Vence em 5 dias',
     urgency: 'atencao',
@@ -1107,7 +1107,7 @@ export const FEFO_BATCHES: FefoBatch[] = [
     id: 'fefo-3',
     lotCode: '#L-512',
     ingredient: 'Molho de Tomate Preparado (Cubas)',
-    quantityLabel: '24 L [PREENCHER]',
+    quantityLabel: '24 L',
     daysToExpire: 6,
     expiryDateLabel: 'Vence em 6 dias',
     urgency: 'atencao',
@@ -1118,7 +1118,7 @@ export const FEFO_BATCHES: FefoBatch[] = [
     id: 'fefo-4',
     lotCode: '#L-601',
     ingredient: 'Farinha de Trigo Especial Tipo 00',
-    quantityLabel: '150 kg [PREENCHER]',
+    quantityLabel: '150 kg',
     daysToExpire: 42,
     expiryDateLabel: 'Vence em 42 dias',
     urgency: 'ok',
@@ -1129,7 +1129,7 @@ export const FEFO_BATCHES: FefoBatch[] = [
     id: 'fefo-5',
     lotCode: '#L-615',
     ingredient: 'Caixas Pizza Grande 35cm',
-    quantityLabel: '210 un [PREENCHER]',
+    quantityLabel: '210 un',
     daysToExpire: null,
     expiryDateLabel: 'Não perecível',
     urgency: 'ok',
@@ -1148,7 +1148,7 @@ export const INITIAL_PURCHASE_SUGGESTIONS: PurchaseSuggestion[] = [
     suggestedQty: 60,
     adjustedQty: 60,
     unitCostEstimate: 36,
-    supplierMock: 'Laticínio Triângulo MG [PREENCHER]',
+    supplierMock: 'Laticínio Triângulo MG',
     coverageDaysCurrent: 1.4,
     justification:
       'Estoque atual cobre só 1,4 dias (18 kg vencem em 2 dias). Sexta + Sábado projetam ~95 kg considerando retirada + estimativa do rodízio.',
@@ -1165,7 +1165,7 @@ export const INITIAL_PURCHASE_SUGGESTIONS: PurchaseSuggestion[] = [
     suggestedQty: 350,
     adjustedQty: 350,
     unitCostEstimate: 2.3,
-    supplierMock: 'Embalagens Uberlândia [PREENCHER]',
+    supplierMock: 'Embalagens Uberlândia',
     coverageDaysCurrent: 1.4,
     justification:
       'Operação 100% retirada consome ~148 caixas só na sexta. Estoque atual não sustenta sábado e domingo sem ruptura no balcão.',
@@ -1181,7 +1181,7 @@ export const INITIAL_PURCHASE_SUGGESTIONS: PurchaseSuggestion[] = [
     suggestedQty: 25,
     adjustedQty: 25,
     unitCostEstimate: 27.2,
-    supplierMock: 'Frigorífico Cerrado [PREENCHER]',
+    supplierMock: 'Frigorífico Cerrado',
     coverageDaysCurrent: 1.5,
     justification:
       'Sabor líder nos pedidos de meio-a-meio (62% do mix). Cobertura de 1,5 dias antes do pico do fim de semana.',
@@ -1196,12 +1196,12 @@ export const EVOLUTION_PHASES: EvolutionPhase[] = [
     numberLabel: 'FASE 0',
     title: 'Diagnóstico & Conexão Base',
     subtitle: 'Levantamento real da operação Minas Tchê e blindagem de regras',
-    statusLabel: 'Em levantamento [PREENCHER]',
+    statusLabel: 'Em levantamento',
     maturityPercent: 25,
     deliverables: [
       'Mapeamento do fluxo atual (WhatsApp com até 4h de fila nas sextas)',
       'Trava das regras invioláveis: 0% delivery, 100% retirada no balcão + maquininha Stone',
-      'Coleta do cardápio oficial, preços reais, bordas e política de rodízio [PREENCHER]',
+      'Coleta do cardápio oficial, preços reais, bordas e política de rodízio',
       'Desenho do Adapter Yunes isolado e verificação do lançamento de rodízio [CONFIRMAR]',
     ],
     routineImpact: {
@@ -1274,7 +1274,7 @@ export const EVOLUTION_PHASES: EvolutionPhase[] = [
     ],
     metrics: [
       { label: 'Compras autônomas sem humano', target: '0% (proibido por regra)' },
-      { label: 'Redução estimada de perdas', target: '35% a 55% [PREENCHER]' },
+      { label: 'Redução estimada de perdas', target: '35% a 55%' },
       { label: 'Ruptura de item crítico no pico', target: 'Próxima de zero' },
     ],
   },
@@ -1301,8 +1301,8 @@ export const EVOLUTION_PHASES: EvolutionPhase[] = [
     ],
     metrics: [
       { label: 'Taxa de repasse humano', target: '< 9%' },
-      { label: 'Horas economizadas / mês', target: '~110h [PREENCHER]' },
-      { label: 'Vendas recuperadas na sexta', target: '~R$ 15.480/mês [PREENCHER]' },
+      { label: 'Horas economizadas / mês', target: '~110h' },
+      { label: 'Vendas recuperadas na sexta', target: '~R$ 15.480/mês' },
     ],
   },
 ];
@@ -1317,14 +1317,14 @@ export const BEFORE_VS_PHASE_COMPARISON = [
   {
     metric: 'Horas da equipe economizadas / mês',
     before: '0h (triagem manual total)',
-    phase1: '~95h/mês [PREENCHER]',
-    phase2: '~110h/mês [PREENCHER]',
+    phase1: '~95h/mês',
+    phase2: '~110h/mês',
   },
   {
     metric: 'Vendas recuperadas nas sextas',
     before: 'Perda por abandono na fila',
-    phase1: '~R$ 3.870/sexta (~R$ 15.480/mês) [PREENCHER]',
-    phase2: '~R$ 4.300/sexta + Outbound recorrente [PREENCHER]',
+    phase1: '~R$ 3.870/sexta (~R$ 15.480/mês)',
+    phase2: '~R$ 4.300/sexta + Outbound recorrente',
   },
   {
     metric: 'Taxa de repasse para humano',
@@ -1336,13 +1336,13 @@ export const BEFORE_VS_PHASE_COMPARISON = [
     metric: 'Controle de estoque & vencimentos (FEFO)',
     before: 'Visual / sem projeção automática',
     phase1: 'Base de consumo iniciada',
-    phase2: '-35% a -55% perdas + aprovação Geison/Lucas [PREENCHER]',
+    phase2: '-35% a -55% perdas + aprovação Geison/Lucas',
   },
 ];
 
 export const PENDING_CHECKLIST_ITEMS = [
   {
-    category: 'Cardápio & Preços [PREENCHER]',
+    category: 'Cardápio & Preços',
     owner: 'Geison / Lucas',
     items: [
       'Lista oficial de sabores de Pizza Grande (Tradicionais e Especiais) e regras de 1/2 a 1/2',
@@ -1360,7 +1360,7 @@ export const PENDING_CHECKLIST_ITEMS = [
     ],
   },
   {
-    category: 'Stone, Fornecedores & Fase 2 [PREENCHER]',
+    category: 'Stone, Fornecedores & Fase 2',
     owner: 'Geison / Lucas / Taliene',
     items: [
       'Bandeiras aceitas na maquininha Stone do balcão e eventual política de Pix na maquininha',

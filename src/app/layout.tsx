@@ -39,7 +39,7 @@ export default function RootLayout({
       lang="pt-BR"
       className={`${bricolage.variable} ${jakarta.variable} ${jetbrains.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#FAF6F0] text-[#1A1512] font-sans selection:bg-[#C81E1E]/15 selection:text-[#1A1512]">
+      <body className="min-h-full bg-[#F7F5F0] text-[#181512] font-sans selection:bg-[#B82914]/15 selection:text-[#181512]">
         {children}
       </body>
     </html>
