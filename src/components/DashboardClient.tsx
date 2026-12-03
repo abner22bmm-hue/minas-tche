@@ -36,6 +36,7 @@ import {
 } from '@/types/dashboard';
 import { yunesMockAdapter } from '@/lib/adapters/yunes';
 import { MinasTcheMark } from '@/components/BrandMark';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { DrawerType, IntegrationDrawers } from '@/components/IntegrationDrawers';
 import { OverviewTab } from '@/components/tabs/OverviewTab';
 import { InboundTab } from '@/components/tabs/InboundTab';
@@ -397,26 +398,26 @@ export function DashboardClient() {
   const latestOrderCode = orders[0]?.code ?? '#MT-4821';
 
   const SidebarContent = (
-    <div className="rail-texture flex h-full flex-col justify-between text-[#F7F5F0]">
+    <div className="rail-texture flex h-full flex-col justify-between text-rail-text border-r border-rail-border">
       <div>
         {/* Brand Block */}
-        <div className="px-5 py-5 border-b border-[#2F2621]">
+        <div className="px-5 py-5 border-b border-rail-border">
           <div className="flex items-center gap-3">
             <MinasTcheMark className="h-10 w-10 shrink-0" />
             <div className="min-w-0">
-              <div className="font-display text-lg font-bold tracking-tight text-white leading-none">
+              <div className="font-display text-lg font-bold tracking-tight text-text-on-solid leading-none">
                 Minas Tchê
               </div>
-              <div className="text-[11px] text-[#B8ABA0] mt-1 truncate">
+              <div className="text-[11px] text-rail-text-secondary mt-1 truncate">
                 Central IA · Uberlândia
               </div>
             </div>
           </div>
-          <p className="mt-3 text-[11px] text-[#999186]">Projeto ROV Soluções Inteligentes</p>
+          <p className="mt-3 text-[11px] text-rail-text-muted">Projeto ROV Soluções Inteligentes</p>
         </div>
 
         {/* Navigation Links */}
-        <nav className="px-3 py-4 space-y-1" aria-label="Navegação Principal">
+        <nav className="px-3 py-4 space-y-1" aria-label="Navegação principal">
           {navItems.map((item) => {
             const active = activeTab === item.key;
             return (
@@ -427,12 +428,12 @@ export function DashboardClient() {
                 aria-current={active ? 'page' : undefined}
                 className={`relative w-full flex items-center justify-between gap-2 rounded-lg px-3.5 py-2.5 text-left text-[13px] font-medium transition-colors duration-150 ${
                   active
-                    ? 'bg-white/[0.07] text-white before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[3px] before:rounded-full before:bg-[#E2553C]'
-                    : 'text-[#C2BBB0] hover:bg-white/[0.04] hover:text-white'
+                    ? 'bg-white/[0.08] text-text-on-solid before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[3px] before:rounded-full before:bg-rail-accent'
+                    : 'text-rail-text-secondary hover:bg-white/[0.05] hover:text-text-on-solid'
                 }`}
               >
                 <span className="flex items-center gap-2.5 min-w-0">
-                  <span className={active ? 'text-[#F27B66]' : 'text-[#8F8278]'}>
+                  <span className={active ? 'text-rail-accent' : 'text-rail-text-muted'}>
                     {item.icon}
                   </span>
                   <span className="truncate">{item.label}</span>
@@ -440,7 +441,7 @@ export function DashboardClient() {
 
                 <span className="flex items-center gap-1.5 shrink-0">
                   {item.phaseChip && (
-                    <span className="rounded bg-[#C26A0A]/20 border border-[#C26A0A]/40 px-1.5 py-0.5 font-mono-num text-[9px] font-bold text-[#F59E0B]">
+                    <span className="rounded bg-rail-raised border border-rail-warning/40 px-1.5 py-0.5 font-mono-num text-[9px] font-bold text-rail-warning">
                       {item.phaseChip}
                     </span>
                   )}
@@ -448,8 +449,8 @@ export function DashboardClient() {
                     <span
                       className={`font-mono-num rounded-md px-1.5 py-0.5 text-[10px] font-bold ${
                         active
-                          ? 'bg-[#B82914] text-white'
-                          : 'bg-[#211B18] text-[#F7F5F0] border border-[#3B302A]'
+                          ? 'bg-accent-solid text-text-on-solid'
+                          : 'bg-rail-surface text-rail-text border border-rail-border-strong'
                       }`}
                     >
                       {item.badge}
@@ -463,15 +464,15 @@ export function DashboardClient() {
       </div>
 
       {/* Sidebar Footer: Operational Rules + Checklist Button */}
-      <div className="p-4 space-y-3 border-t border-[#2F2621]">
-        <div className="rounded-xl bg-[#211B18] border border-[#2F2621] p-3.5 space-y-1.5">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#E9A23B]">
-            <Store className="h-3.5 w-3.5" />
+      <div className="p-4 space-y-3 border-t border-rail-border">
+        <div className="rounded-xl bg-rail-surface border border-rail-border p-3.5 space-y-1.5">
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-rail-warning">
+            <Store className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Regras da casa</span>
           </div>
-          <p className="text-[11px] text-[#C7BBAE] leading-relaxed">
-            Sem delivery. <strong className="text-white">Só retirada no balcão</strong>, com
-            pagamento na <strong className="text-white">Stone</strong>.
+          <p className="text-[11px] text-rail-text-secondary leading-relaxed">
+            Sem delivery. <strong className="text-text-on-solid">Só retirada no balcão</strong>, com
+            pagamento na <strong className="text-text-on-solid">Stone</strong>.
           </p>
         </div>
 
@@ -481,23 +482,22 @@ export function DashboardClient() {
             setOpenDrawer('checklist');
             setMobileMenuOpen(false);
           }}
-          className="w-full flex items-center justify-between rounded-xl bg-[#2A211D] hover:bg-[#382C26] border border-[#473830] px-3.5 py-2.5 text-xs font-semibold text-[#F7F5F0] transition-colors"
+          className="w-full flex items-center justify-between rounded-xl bg-rail-raised hover:bg-rail-raised-hover border border-rail-border-strong px-3.5 py-2.5 text-xs font-semibold text-rail-text transition-colors"
         >
           <span className="flex items-center gap-2">
-            <ClipboardList className="h-3.5 w-3.5 text-[#C26A0A]" />
+            <ClipboardList className="h-3.5 w-3.5 text-rail-warning" aria-hidden="true" />
             <span>O que falta preencher</span>
           </span>
-
         </button>
       </div>
     </div>
   );
 
   return (
-    <div className="page-texture min-h-screen flex text-[#181512]">
+    <div className="page-texture min-h-screen flex text-text-primary">
       <a
         href="#conteudo"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-bg-surface focus:text-text-primary focus:border focus:border-border-strong focus:px-4 focus:py-2 focus:text-sm focus:font-semibold"
       >
         Pular para o conteúdo
       </a>
@@ -509,7 +509,7 @@ export function DashboardClient() {
       {/* Mobile Sidebar Overlay */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-50 flex lg:hidden bg-[#161311]/60 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex lg:hidden bg-bg-rail/60 backdrop-blur-[2px]"
           onClick={() => setMobileMenuOpen(false)}
         >
           <div
@@ -519,7 +519,7 @@ export function DashboardClient() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
-              className="absolute top-4 right-3 z-10 rounded-lg p-1.5 text-[#C7BBAE] hover:bg-[#2A211D]"
+              className="absolute top-4 right-3 z-10 rounded-lg p-1.5 text-rail-text-secondary hover:bg-rail-raised hover:text-text-on-solid"
               aria-label="Fechar menu"
             >
               <X className="h-5 w-5" />
@@ -532,39 +532,39 @@ export function DashboardClient() {
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Topbar */}
-        <header className="sticky top-0 z-30 border-b border-[#E6E0D6] bg-[#F7F5F0]/90 backdrop-blur-md">
+        <header className="sticky top-0 z-30 border-b border-border-subtle bg-bg-page/90 backdrop-blur-md">
           <div className="px-4 sm:px-6 lg:px-8 py-3 lg:py-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="lg:hidden rounded-lg border border-[#E6E0D6] bg-white p-2 text-[#181512]"
+                className="lg:hidden rounded-lg border border-border-default bg-bg-surface p-2 text-text-primary"
                 aria-label="Abrir navegação"
               >
                 <Menu className="h-5 w-5" />
               </button>
               <div className="min-w-0">
                 <div className="flex items-center gap-2.5">
-                  <h1 className="font-display text-xl sm:text-2xl font-bold text-[#181512] truncate">
+                  <h1 className="font-display text-xl sm:text-2xl font-bold text-text-primary truncate">
                     {tabHeader.title}
                   </h1>
                   <button
                     type="button"
                     onClick={() => setOpenDrawer('checklist')}
-                    className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#EFECE6] px-2.5 py-1 text-[11px] font-medium text-[#575049] hover:bg-[#E6E0D6] transition-colors"
+                    className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-bg-subtle border border-border-subtle px-2.5 py-1 text-[11px] font-medium text-text-secondary hover:bg-bg-surface hover:text-text-primary transition-colors"
                     title="Abrir checklist do que ainda precisa de dado real"
                   >
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#A89F94]" aria-hidden="true" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-border-strong" aria-hidden="true" />
                     Dados de demonstração
                   </button>
                 </div>
-                <p className="hidden sm:block text-[13px] text-[#575049] mt-0.5">{tabHeader.subtitle}</p>
+                <p className="hidden sm:block text-[13px] text-text-secondary mt-0.5">{tabHeader.subtitle}</p>
               </div>
             </div>
 
             <div className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
               <div
-                className="inline-flex shrink-0 rounded-lg bg-[#EFECE6] p-1"
+                className="inline-flex shrink-0 rounded-lg bg-bg-subtle border border-border-subtle p-1"
                 role="group"
                 aria-label="Selecionar período"
               >
@@ -583,7 +583,9 @@ export function DashboardClient() {
                       aria-pressed={active}
                       onClick={() => setScenarioKey(item.key)}
                       className={`whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold transition-colors duration-150 ${
-                        active ? 'bg-white text-[#181512] shadow-sm' : 'text-[#575049] hover:text-[#181512]'
+                        active
+                          ? 'bg-bg-surface text-text-primary shadow-sm border border-border-subtle'
+                          : 'text-text-secondary hover:text-text-primary border border-transparent'
                       }`}
                     >
                       {item.label}
@@ -592,22 +594,24 @@ export function DashboardClient() {
                 })}
               </div>
 
+              <ThemeToggle />
+
               <button
                 type="button"
                 onClick={() => setOpenDrawer('yunes')}
-                className="shrink-0 inline-flex items-center gap-2 rounded-lg bg-white border border-[#E6E0D6] px-3 py-2 text-xs font-semibold text-[#181512] hover:border-[#C26A0A] transition-colors"
+                className="shrink-0 inline-flex items-center gap-2 rounded-lg bg-bg-surface border border-border-default px-3 py-2 text-xs font-semibold text-text-primary hover:border-warning-graphic transition-colors"
               >
-                <span className="live-dot h-2 w-2 rounded-full bg-[#C26A0A]" aria-hidden="true" />
-                <Database className="h-3.5 w-3.5 text-[#8A4506]" aria-hidden="true" />
+                <span className="live-dot h-2 w-2 rounded-full bg-warning-graphic" aria-hidden="true" />
+                <Database className="h-3.5 w-3.5 text-warning-text" aria-hidden="true" />
                 Yunes
               </button>
 
               <button
                 type="button"
                 onClick={() => setOpenDrawer('stone')}
-                className="shrink-0 inline-flex items-center gap-2 rounded-lg bg-white border border-[#E6E0D6] px-3 py-2 text-xs font-semibold text-[#181512] hover:border-[#15803D] transition-colors"
+                className="shrink-0 inline-flex items-center gap-2 rounded-lg bg-bg-surface border border-border-default px-3 py-2 text-xs font-semibold text-text-primary hover:border-success-solid transition-colors"
               >
-                <CreditCard className="h-3.5 w-3.5 text-[#15803D]" aria-hidden="true" />
+                <CreditCard className="h-3.5 w-3.5 text-success-text" aria-hidden="true" />
                 Stone
               </button>
             </div>
@@ -662,10 +666,10 @@ export function DashboardClient() {
         </main>
 
         {/* Subtle Footer */}
-        <footer className="border-t border-[#E6E0D6] bg-[#EFECE6]/60 px-4 sm:px-6 lg:px-8 py-3.5">
-          <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#575049]">
+        <footer className="border-t border-border-subtle bg-bg-subtle/60 px-4 sm:px-6 lg:px-8 py-3.5">
+          <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-text-secondary">
             <span>
-              <strong>Minas Tchê</strong> (Uberlândia, MG) • Painel Demonstrativo de Operação &amp; IA
+              <strong className="text-text-primary">Minas Tchê</strong> (Uberlândia, MG) • Painel demonstrativo de operação e IA
             </span>
             <span>Itens marcados como <em>simulado</em> ou <em>a confirmar</em> aguardam dados reais.</span>
           </div>

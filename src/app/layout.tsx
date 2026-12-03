@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { Bricolage_Grotesque, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import { ThemeProvider } from '@/components/ThemeProvider';
+import { THEME_PREHYDRATION_SCRIPT } from '@/lib/theme';
 import './globals.css';
 
 const bricolage = Bricolage_Grotesque({
@@ -24,7 +26,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Minas Tchê • Central Operacional IA | ROV Soluções Inteligentes',
+  title: 'Minas Tchê • Central operacional IA | ROV Soluções Inteligentes',
   description:
     'Painel executivo de demonstração da operação Minas Tchê em Uberlândia (MG): atendimento WhatsApp em coexistência, pedidos 100% retirada no balcão, pagamento Stone, estoque FEFO e evolução da automação.',
 };
@@ -37,10 +39,14 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
+      suppressHydrationWarning
       className={`${bricolage.variable} ${jakarta.variable} ${jetbrains.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#F7F5F0] text-[#181512] font-sans selection:bg-[#B82914]/15 selection:text-[#181512]">
-        {children}
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_PREHYDRATION_SCRIPT }} />
+      </head>
+      <body className="min-h-full bg-bg-page text-text-primary font-sans selection:bg-accent-solid/15 selection:text-text-primary">
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

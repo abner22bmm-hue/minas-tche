@@ -71,10 +71,10 @@ Outros desvios críticos na camada de tema:
 ## 2. Plano de Execução por Frente
 
 ### Frente A — Modo escuro completo
-- [ ] **A1. Tokens semânticos Tailwind v4 (`src/app/globals.css`):** definir todos os tokens de `DESIGN.md` §2.1 via `@theme` (cores dinâmicas) + `@theme inline` (fontes `next/font`) + `@custom-variant dark (&:where(.dark, .dark *))` + bloco `.dark` + `color-scheme: light` / `dark` + `.page-texture` adaptativa (`surface-stone-grain.webp` no claro, `surface-basalt-grain.webp` no escuro) + scrollbar e sombras.
-- [ ] **A2. Mecanismo único sem flash (`src/lib/theme.ts`, `src/components/ThemeProvider.tsx`, `src/components/ThemeToggle.tsx`, `src/app/layout.tsx`):** script bloqueante inline no `<head>` lendo `localStorage` (`minas-tche:theme:v1`) com `try/catch`, aplicando `.dark` e `color-scheme` antes da hidratação; seletor de 3 opções (`Claro` / `Escuro` / `Sistema`) na topbar.
-- [ ] **A3. Migração dos 770 hex hardcoded:** migrar `layout.tsx`, `DashboardClient.tsx`, `IntegrationDrawers.tsx`, `FillTag.tsx` e todas as 7 abas (incluindo Recharts via `var(--color-chart-1..5)` e tokens de eixo/tooltip/grid) para tokens semânticos.
-- [ ] **A4. Verificação de exceções HEX e contraste AA:** validar `grep -rEo '#[0-9A-Fa-f]{6}' src/components` contendo apenas a exceção documentada de `BrandMark.tsx`.
+- [x] **A1. Tokens semânticos Tailwind v4 (`src/app/globals.css`):** definir todos os tokens de `DESIGN.md` §2.1 via `@theme` (cores dinâmicas) + `@theme inline` (fontes `next/font`) + `@custom-variant dark (&:where(.dark, .dark *))` + bloco `.dark` + `color-scheme: light` / `dark` + `.page-texture` adaptativa (`surface-stone-grain.webp` no claro, `surface-basalt-grain.webp` no escuro) + scrollbar e sombras.
+- [x] **A2. Mecanismo único sem flash (`src/lib/theme.ts`, `src/components/ThemeProvider.tsx`, `src/components/ThemeToggle.tsx`, `src/app/layout.tsx`):** script bloqueante inline no `<head>` lendo `localStorage` (`minas-tche:theme:v1`) com `try/catch`, aplicando `.dark` e `color-scheme` antes da hidratação; seletor de 3 opções (`Claro` / `Escuro` / `Sistema`) na topbar.
+- [x] **A3. Migração dos 770 hex hardcoded:** migrar `layout.tsx`, `DashboardClient.tsx`, `IntegrationDrawers.tsx`, `FillTag.tsx` e todas as 7 abas (incluindo Recharts via `var(--color-chart-1..5)` e tokens de eixo/tooltip/grid) para tokens semânticos.
+- [x] **A4. Verificação de exceções HEX e contraste AA:** validar `grep -rEo '#[0-9A-Fa-f]{6}' src/components` contendo apenas a exceção documentada de `BrandMark.tsx`.
 
 ### Frente B — UI, UX e Acessibilidade em todas as abas
 - [ ] **B1. Sincronização de URL (`?aba=` e `?periodo=`):** leitura e escrita via `useSearchParams` + `router.replace`, com `<Suspense fallback={<DashboardSkeleton />}>` em `src/app/page.tsx`.
@@ -136,7 +136,7 @@ Outros desvios críticos na camada de tema:
 *(Atualizado ao fim de cada frente.)*
 
 - **Etapa 0:** Concluída. Diagnóstico completo com `arquivo:linha`, 770 hex mapeados, baseline de 20/20 testes em `agent/` verificado.
-- **Frente A:** Pendente.
-- **Frente B:** Pendente.
+- **Frente A:** Concluída. Tokens semânticos Tailwind v4 + `.dark`, script pré-hidratação sem FOUC, `ThemeToggle` (`Claro` / `Escuro` / `Sistema`), 770 → 6 hex em `src/components/` (apenas `BrandMark.tsx`), `npm run lint` e `npm run build` com 0 erros.
+- **Frente B:** Em andamento.
 - **Frente C:** Pendente.
 - **Verificação final (Playwright + axe + build):** Pendente.

@@ -29,23 +29,23 @@ const STATUS_META: Record<
   { label: string; badgeClass: string; nextAction?: string }
 > = {
   'na-fila': {
-    label: 'Na Fila (Yunes)',
-    badgeClass: 'bg-[#FFFBEB] text-[#8A4506] border-[#F59E0B]/40',
-    nextAction: 'Enviar p/ Forno',
+    label: 'Na fila (Yunes)',
+    badgeClass: 'bg-warning-subtle text-warning-text border-warning-graphic/35',
+    nextAction: 'Enviar p/ forno',
   },
   'no-forno': {
-    label: 'No Forno',
-    badgeClass: 'bg-[#FEF2F2] text-[#B82914] border-[#B82914]/30',
-    nextAction: 'Marcar Pronto p/ Retirada',
+    label: 'No forno',
+    badgeClass: 'bg-accent-subtle text-accent-text border-accent-solid/30',
+    nextAction: 'Marcar pronto p/ retirada',
   },
   pronto: {
-    label: 'Pronto p/ Retirada',
-    badgeClass: 'bg-[#F0FDF4] text-[#15803D] border-[#15803D]/30',
-    nextAction: 'Confirmar Retirada & Stone',
+    label: 'Pronto p/ retirada',
+    badgeClass: 'bg-success-subtle text-success-text border-success-solid/30',
+    nextAction: 'Confirmar retirada e Stone',
   },
   'retirado-pago': {
-    label: 'Retirado & Pago (Stone)',
-    badgeClass: 'bg-[#EFECE6] text-[#181512] border-[#D0C8BC]',
+    label: 'Retirado e pago (Stone)',
+    badgeClass: 'bg-bg-subtle text-text-primary border-border-default',
   },
 };
 
@@ -82,19 +82,19 @@ export function OrdersTab({
   return (
     <div className="space-y-6">
       {/* Operational Inviolable Rule Banner */}
-      <section className="media-banner rounded-2xl bg-[#161311] text-[#F7F5F0] px-6 py-6 lg:px-8 lg:py-8 lg:min-h-[200px] border border-[#2F2621] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <section className="media-banner rounded-2xl bg-bg-rail text-rail-text px-6 py-6 lg:px-8 lg:py-8 lg:min-h-[200px] border border-rail-border flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <BannerMedia image="/assets/counter-pickup-editorial.webp" position="70% 60%" />
         <div className="flex items-start gap-3.5">
-          <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2A211D] border border-[#473830]">
-            <Store className="h-5 w-5 text-[#C26A0A]" />
+          <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rail-raised border border-rail-border-strong">
+            <Store className="h-5 w-5 text-rail-warning" aria-hidden="true" />
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-display text-base sm:text-lg font-bold text-white">
+              <h2 className="font-display text-base sm:text-lg font-bold text-text-on-solid">
                 100% retirada no balcão, pagamento na Stone
               </h2>
             </div>
-            <p className="text-xs text-[#C7BBAE] mt-1 leading-relaxed">
+            <p className="text-xs text-rail-text-secondary mt-1 leading-relaxed">
               Não fazemos delivery e não enviamos link de pagamento online. Avance o status abaixo
               para simular em tempo real o fluxo da cozinha até a retirada e cobrança presencial no balcão.
             </p>
@@ -105,19 +105,19 @@ export function OrdersTab({
           <button
             type="button"
             onClick={onSimulateIncomingOrder}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#B82914] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#99200E] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-accent-solid px-3.5 py-2 text-xs font-semibold text-text-on-solid hover:bg-accent-solid-hover transition-colors"
           >
-            <Plus className="h-3.5 w-3.5" />
-            Simular Novo Pedido WhatsApp
+            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+            Simular novo pedido WhatsApp
           </button>
           <button
             type="button"
             onClick={onResetOrdersDemo}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#2A211D] border border-[#473830] px-3 py-2 text-xs font-medium text-[#E6E0D6] hover:bg-[#382C26] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-rail-raised border border-rail-border-strong px-3 py-2 text-xs font-medium text-rail-text hover:bg-rail-raised-hover transition-colors"
             title="Restaurar fila inicial da demonstração"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
-            Resetar Demo
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+            Resetar demo
           </button>
         </div>
       </section>
@@ -127,11 +127,11 @@ export function OrdersTab({
         <div className="flex flex-wrap gap-2">
           {(
             [
-              { key: 'todos', label: 'Todos na Fila' },
-              { key: 'na-fila', label: 'Na Fila (Yunes)' },
-              { key: 'no-forno', label: 'No Forno' },
-              { key: 'pronto', label: 'Pronto p/ Retirada' },
-              { key: 'retirado-pago', label: 'Retirado & Pago (Stone)' },
+              { key: 'todos', label: 'Todos na fila' },
+              { key: 'na-fila', label: 'Na fila (Yunes)' },
+              { key: 'no-forno', label: 'No forno' },
+              { key: 'pronto', label: 'Pronto p/ retirada' },
+              { key: 'retirado-pago', label: 'Retirado e pago (Stone)' },
             ] as const
           ).map((item) => {
             const active = filter === item.key;
@@ -139,17 +139,18 @@ export function OrdersTab({
               <button
                 key={item.key}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setFilter(item.key)}
                 className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold border transition-colors ${
                   active
-                    ? 'bg-[#181512] text-white border-[#181512]'
-                    : 'bg-white text-[#575049] border-[#E6E0D6] hover:bg-[#EFECE6]'
+                    ? 'bg-text-primary text-bg-page border-text-primary'
+                    : 'bg-bg-surface text-text-secondary border-border-default hover:bg-bg-subtle hover:text-text-primary'
                 }`}
               >
                 <span>{item.label}</span>
                 <span
                   className={`font-mono-num rounded-md px-1.5 py-0.5 text-[11px] ${
-                    active ? 'bg-white/15 text-white' : 'bg-[#F7F5F0] text-[#181512]'
+                    active ? 'bg-bg-page/15 text-bg-page' : 'bg-bg-subtle text-text-primary'
                   }`}
                 >
                   {counts[item.key]}
@@ -159,8 +160,8 @@ export function OrdersTab({
           })}
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-[#575049]">
-          <span>Preços &amp; sabores simulados</span>
+        <div className="flex items-center gap-2 text-xs text-text-secondary">
+          <span>Preços e sabores simulados</span>
           <FillTag variant="preencher" compact />
         </div>
       </section>
@@ -169,12 +170,12 @@ export function OrdersTab({
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {filteredOrders.length === 0 ? (
           <div className="lg:col-span-2 editorial-card rounded-2xl p-10 text-center">
-            <ShoppingBag className="h-8 w-8 text-[#686058] mx-auto" />
-            <p className="mt-3 text-sm font-semibold text-[#181512]">
+            <ShoppingBag className="h-8 w-8 text-text-muted mx-auto" aria-hidden="true" />
+            <p className="mt-3 text-sm font-semibold text-text-primary">
               Nenhum pedido neste estágio no momento.
             </p>
-            <p className="mt-1 text-xs text-[#575049]">
-              Use &ldquo;Simular Novo Pedido WhatsApp&rdquo; ou mude o filtro acima para visualizar outros pedidos.
+            <p className="mt-1 text-xs text-text-secondary">
+              Use &ldquo;Simular novo pedido WhatsApp&rdquo; ou mude o filtro acima para visualizar outros pedidos.
             </p>
           </div>
         ) : (
@@ -191,24 +192,24 @@ export function OrdersTab({
                   {/* Top Row: Code + Status + Pickup Time */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <span className="font-mono-num text-base font-bold text-[#181512]">
+                      <span className="font-mono-num text-base font-bold text-text-primary">
                         {order.code}
                       </span>
                       <span
                         className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-semibold ${meta.badgeClass}`}
                       >
-                        {order.status === 'no-forno' && <Flame className="h-3 w-3" />}
-                        {order.status === 'retirado-pago' && <CheckCircle2 className="h-3 w-3" />}
+                        {order.status === 'no-forno' && <Flame className="h-3 w-3" aria-hidden="true" />}
+                        {order.status === 'retirado-pago' && <CheckCircle2 className="h-3 w-3" aria-hidden="true" />}
                         {meta.label}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-3 text-xs">
-                      <span className="inline-flex items-center gap-1 font-mono-num font-semibold text-[#181512]">
-                        <Clock className="h-3.5 w-3.5 text-[#C26A0A]" />
+                      <span className="inline-flex items-center gap-1 font-mono-num font-semibold text-text-primary">
+                        <Clock className="h-3.5 w-3.5 text-warning-graphic" aria-hidden="true" />
                         Retira {order.pickupTime}
                       </span>
-                      <span className="font-mono-num text-[#686058]">
+                      <span className="font-mono-num text-text-muted">
                         {order.elapsedMinutes} min
                       </span>
                     </div>
@@ -217,29 +218,29 @@ export function OrdersTab({
                   {/* Customer + Channel */}
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div>
-                      <span className="font-semibold text-[#181512]">{order.customerName}</span>
-                      <span className="text-[#686058] ml-2 font-mono-num">
+                      <span className="font-semibold text-text-primary">{order.customerName}</span>
+                      <span className="text-text-muted ml-2 font-mono-num">
                         {order.customerPhoneMasked}
                       </span>
                     </div>
-                    <span className="rounded bg-[#F7F5F0] border border-[#E6E0D6] px-2 py-0.5 text-[11px] font-medium text-[#575049]">
+                    <span className="rounded bg-bg-subtle border border-border-subtle px-2 py-0.5 text-[11px] font-medium text-text-secondary">
                       {order.sourceChannel}
                     </span>
                   </div>
 
                   {/* Items List */}
-                  <div className="rounded-xl bg-[#F7F5F0] border border-[#E6E0D6] p-3.5 space-y-2">
+                  <div className="rounded-xl bg-bg-page border border-border-subtle p-3.5 space-y-2">
                     {order.items.map((item) => (
                       <div key={item.id} className="flex items-start justify-between gap-3">
                         <div className="text-xs">
-                          <div className="font-semibold text-[#181512]">
+                          <div className="font-semibold text-text-primary">
                             {item.quantity}x {item.name}
                           </div>
-                          <div className="text-[#575049] mt-0.5 leading-relaxed">
+                          <div className="text-text-secondary mt-0.5 leading-relaxed">
                             {item.details}
                           </div>
                         </div>
-                        <span className="font-mono-num text-xs font-semibold text-[#181512] shrink-0">
+                        <span className="font-mono-num text-xs font-semibold text-text-primary shrink-0">
                           {formatBRL(item.unitPrice * item.quantity, 2)}
                         </span>
                       </div>
@@ -247,33 +248,33 @@ export function OrdersTab({
                   </div>
 
                   {order.notes && (
-                    <p className="text-xs text-[#575049] italic">{order.notes}</p>
+                    <p className="text-xs text-text-secondary italic">{order.notes}</p>
                   )}
                 </div>
 
                 {/* Footer: Yunes Sync + Stone + Advance Action */}
-                <div className="pt-3 border-t border-[#E6E0D6] space-y-3">
+                <div className="pt-3 border-t border-border-subtle space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono-num text-[11px] text-[#686058]">
+                      <span className="font-mono-num text-[11px] text-text-muted">
                         Yunes: {order.yunesSyncId} ({order.yunesLatencyMs}ms)
                       </span>
                       {order.stoneMethod ? (
-                        <span className="inline-flex items-center gap-1 rounded bg-[#F0FDF4] border border-[#15803D]/25 px-2 py-0.5 text-[11px] font-semibold text-[#15803D]">
-                          <CreditCard className="h-3 w-3" />
+                        <span className="inline-flex items-center gap-1 rounded bg-success-subtle border border-success-solid/30 px-2 py-0.5 text-[11px] font-semibold text-success-text">
+                          <CreditCard className="h-3 w-3" aria-hidden="true" />
                           {order.stoneMethod}
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-[11px] text-[#575049]">
-                          <CreditCard className="h-3 w-3 text-[#686058]" />
+                        <span className="inline-flex items-center gap-1 text-[11px] text-text-secondary">
+                          <CreditCard className="h-3 w-3 text-text-muted" aria-hidden="true" />
                           Pagar na Stone na retirada
                         </span>
                       )}
                     </div>
 
                     <div className="flex items-center gap-1.5">
-                      <span className="text-xs text-[#575049]">Total</span>
-                      <span className="font-mono-num text-base font-bold text-[#181512]">
+                      <span className="text-xs text-text-secondary">Total</span>
+                      <span className="font-mono-num text-base font-bold text-text-primary">
                         {formatBRL(order.totalAmount, 2)}
                       </span>
                       <FillTag variant="preencher" compact />
@@ -284,8 +285,8 @@ export function OrdersTab({
                   {order.status !== 'retirado-pago' && (
                     <div>
                       {order.status === 'pronto' && isPickingStone ? (
-                        <div className="rounded-xl bg-[#F0FDF4] border border-[#15803D]/30 p-3 space-y-2">
-                          <div className="text-[11px] font-semibold text-[#166534]">
+                        <div className="rounded-xl bg-success-subtle border border-success-solid/30 p-3 space-y-2">
+                          <div className="text-[11px] font-semibold text-success-text">
                             Registrar forma paga na maquininha Stone (balcão):
                           </div>
                           <div className="flex flex-wrap gap-2">
@@ -297,7 +298,7 @@ export function OrdersTab({
                                   onAdvanceOrder(order.id, method);
                                   setStonePickerOrderId(null);
                                 }}
-                                className="rounded-lg bg-[#15803D] px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-[#166534] transition-colors"
+                                className="rounded-lg bg-success-solid px-2.5 py-1.5 text-xs font-semibold text-text-on-solid hover:opacity-90 transition-opacity"
                               >
                                 {method}
                               </button>
@@ -305,7 +306,7 @@ export function OrdersTab({
                             <button
                               type="button"
                               onClick={() => setStonePickerOrderId(null)}
-                              className="rounded-lg bg-white border border-[#E6E0D6] px-2.5 py-1.5 text-xs font-medium text-[#575049]"
+                              className="rounded-lg bg-bg-surface border border-border-default px-2.5 py-1.5 text-xs font-medium text-text-secondary hover:text-text-primary"
                             >
                               Cancelar
                             </button>
@@ -323,14 +324,14 @@ export function OrdersTab({
                           }}
                           className={`w-full inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors ${
                             order.status === 'pronto'
-                              ? 'bg-[#15803D] text-white hover:bg-[#166534]'
+                              ? 'bg-success-solid text-text-on-solid hover:opacity-90'
                               : order.status === 'no-forno'
-                                ? 'bg-[#B82914] text-white hover:bg-[#99200E]'
-                                : 'bg-[#181512] text-white hover:bg-[#2F2621]'
+                                ? 'bg-accent-solid text-text-on-solid hover:bg-accent-solid-hover'
+                                : 'bg-text-primary text-bg-page hover:opacity-90'
                           }`}
                         >
                           <span>{meta.nextAction}</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
+                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
                       )}
                     </div>

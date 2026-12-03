@@ -24,6 +24,13 @@ import {
   EVOLUTION_PHASES,
 } from '@/data/minasTcheData';
 import { formatBRL, formatNumber } from '@/lib/formatters';
+import {
+  CHART_AXIS_TICK_SM,
+  CHART_COLORS,
+  CHART_TOOLTIP_CONTENT_STYLE,
+  CHART_TOOLTIP_ITEM_STYLE,
+  CHART_TOOLTIP_LABEL_STYLE,
+} from '@/lib/chartTheme';
 import { BannerMedia } from '@/components/ui/BannerMedia';
 import { FillTag } from '@/components/ui/FillTag';
 import { useIsClient } from '@/components/ui/useIsClient';
@@ -60,32 +67,32 @@ export function EvolutionTab() {
   return (
     <div className="space-y-6">
       {/* Executive Header */}
-      <section className="media-banner rounded-2xl bg-[#161311] text-[#F7F5F0] p-6 lg:p-8 lg:min-h-[240px] border border-[#2F2621] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <section className="media-banner rounded-2xl bg-bg-rail text-rail-text p-6 lg:p-8 lg:min-h-[240px] border border-rail-border flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <BannerMedia image="/assets/evolution-peel-poster.webp" video="/assets/evolution-peel-loop.mp4" position="right center" />
         <div className="space-y-1.5 max-w-3xl">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#C26A0A]">
-            <Compass className="h-4 w-4" />
+          <div className="flex items-center gap-2 text-xs font-bold text-rail-warning">
+            <Compass className="h-4 w-4" aria-hidden="true" />
             Roteiro de evolução
           </div>
-          <h2 className="font-display text-xl sm:text-2xl font-bold text-white">
+          <h2 className="font-display text-xl sm:text-2xl font-bold text-text-on-solid">
             Primeiro acabamos com a fila de 4h na sexta. Depois, blindamos o estoque.
           </h2>
-          <p className="text-xs sm:text-sm text-[#C7BBAE] leading-relaxed">
+          <p className="text-xs sm:text-sm text-rail-text-secondary leading-relaxed">
             Selecione qualquer fase abaixo para visualizar entregáveis, o que muda na rotina de{' '}
-            <strong className="text-white">Geison</strong>,{' '}
-            <strong className="text-white">Lucas</strong> e{' '}
-            <strong className="text-white">Taliene</strong>, e as metas de cada etapa.
+            <strong className="text-text-on-solid">Geison</strong>,{' '}
+            <strong className="text-text-on-solid">Lucas</strong> e{' '}
+            <strong className="text-text-on-solid">Taliene</strong>, e as metas de cada etapa.
           </p>
         </div>
 
-        <div className="rounded-xl bg-[#161311]/55 backdrop-blur-md border border-white/10 px-4 py-3 shrink-0">
-          <div className="text-[10px] text-[#A89B90]">
-            Maturidade da Fase Selecionada
+        <div className="rounded-xl bg-rail-surface/85 backdrop-blur-md border border-rail-border-strong px-4 py-3 shrink-0">
+          <div className="text-[10px] text-rail-text-muted">
+            Maturidade da fase selecionada
           </div>
-          <div className="font-mono-num text-2xl font-bold text-[#4ADE80] mt-0.5">
+          <div className="font-mono-num text-2xl font-bold text-rail-success mt-0.5">
             {selectedPhase.maturityPercent}%
           </div>
-          <div className="text-[11px] text-[#C7BBAE]">{selectedPhase.numberLabel}</div>
+          <div className="text-[11px] text-rail-text-secondary">{selectedPhase.numberLabel}</div>
         </div>
       </section>
 
@@ -97,11 +104,12 @@ export function EvolutionTab() {
             <button
               key={phase.id}
               type="button"
+              aria-pressed={isSelected}
               onClick={() => setSelectedPhaseId(phase.id)}
-              className={`text-left rounded-2xl p-4 border transition-all flex flex-col justify-between ${
+              className={`text-left rounded-2xl p-4 border transition-colors flex flex-col justify-between ${
                 isSelected
-                  ? 'bg-[#181512] text-white border-[#181512] shadow-lg'
-                  : 'bg-white text-[#181512] border-[#E6E0D6] hover:border-[#B82914]/50 hover:bg-[#F7F5F0]'
+                  ? 'bg-text-primary text-bg-page border-text-primary shadow-floating'
+                  : 'bg-bg-surface text-text-primary border-border-default hover:border-accent-solid/60 hover:bg-bg-subtle'
               }`}
             >
               <div>
@@ -109,15 +117,15 @@ export function EvolutionTab() {
                   <span
                     className={`font-mono-num text-[11px] font-bold px-2 py-0.5 rounded ${
                       isSelected
-                        ? 'bg-[#B82914] text-white'
-                        : 'bg-[#EFECE6] text-[#575049]'
+                        ? 'bg-accent-solid text-text-on-solid'
+                        : 'bg-bg-subtle text-text-secondary'
                     }`}
                   >
                     {phase.numberLabel}
                   </span>
                   <span
                     className={`font-mono-num text-xs font-semibold ${
-                      isSelected ? 'text-[#F59E0B]' : 'text-[#686058]'
+                      isSelected ? 'text-bg-page/80' : 'text-text-muted'
                     }`}
                   >
                     {phase.maturityPercent}%
@@ -128,16 +136,16 @@ export function EvolutionTab() {
                 </h3>
                 <p
                   className={`text-xs mt-1 leading-relaxed ${
-                    isSelected ? 'text-[#C7BBAE]' : 'text-[#575049]'
+                    isSelected ? 'text-bg-page/80' : 'text-text-secondary'
                   }`}
                 >
                   {phase.statusLabel}
                 </p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-current/10 flex items-center justify-between text-[11px] font-semibold">
+              <div className="mt-4 pt-3 border-t border-current/15 flex items-center justify-between text-[11px] font-semibold">
                 <span>Explorar etapa {index + 1}</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </div>
             </button>
           );
@@ -146,32 +154,32 @@ export function EvolutionTab() {
 
       {/* Selected Phase Inspector */}
       <section className="editorial-card rounded-2xl p-6 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-[#E6E0D6]">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-border-subtle">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded bg-[#B82914] px-2 py-0.5 font-mono-num text-[11px] font-bold text-white">
+              <span className="rounded bg-accent-solid px-2 py-0.5 font-mono-num text-[11px] font-bold text-text-on-solid">
                 {selectedPhase.numberLabel}
               </span>
-              <span className="text-xs font-semibold text-[#8A4506]">
+              <span className="text-xs font-semibold text-warning-text">
                 {selectedPhase.statusLabel}
               </span>
             </div>
-            <h3 className="font-display text-2xl font-bold text-[#181512] mt-2">
+            <h3 className="font-display text-2xl font-bold text-text-primary mt-2">
               {selectedPhase.title}
             </h3>
-            <p className="text-sm text-[#575049] mt-0.5">{selectedPhase.subtitle}</p>
+            <p className="text-sm text-text-secondary mt-0.5">{selectedPhase.subtitle}</p>
           </div>
 
           <div className="flex flex-wrap gap-3 shrink-0">
             {selectedPhase.metrics.map((m) => (
               <div
                 key={m.label}
-                className="rounded-xl bg-[#F7F5F0] border border-[#E6E0D6] px-4 py-2.5"
+                className="rounded-xl bg-bg-page border border-border-subtle px-4 py-2.5"
               >
-                <div className="text-[10px] text-[#686058]">
+                <div className="text-[10px] text-text-muted">
                   {m.label}
                 </div>
-                <div className="font-mono-num text-sm font-bold text-[#181512] mt-0.5">
+                <div className="font-mono-num text-sm font-bold text-text-primary mt-0.5">
                   {m.target}
                 </div>
               </div>
@@ -182,17 +190,17 @@ export function EvolutionTab() {
         {/* Deliverables + Dependencies */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-7 space-y-3">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#575049]">
-              <Layers className="h-4 w-4 text-[#B82914]" />
-              Entregáveis Concretos
+            <div className="flex items-center gap-2 text-xs font-bold text-text-secondary">
+              <Layers className="h-4 w-4 text-accent-text" aria-hidden="true" />
+              Entregáveis concretos
             </div>
             <ul className="space-y-2.5">
               {selectedPhase.deliverables.map((del) => (
                 <li
                   key={del}
-                  className="flex items-start gap-2.5 rounded-xl bg-[#F7F5F0] border border-[#E6E0D6] p-3.5 text-sm text-[#181512]"
+                  className="flex items-start gap-2.5 rounded-xl bg-bg-page border border-border-subtle p-3.5 text-sm text-text-primary"
                 >
-                  <CheckCircle2 className="h-4 w-4 text-[#15803D] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-4 w-4 text-success-text shrink-0 mt-0.5" aria-hidden="true" />
                   <span className="leading-relaxed">{del}</span>
                 </li>
               ))}
@@ -200,17 +208,17 @@ export function EvolutionTab() {
           </div>
 
           <div className="lg:col-span-5 space-y-3">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#575049]">
-              <ShieldCheck className="h-4 w-4 text-[#C26A0A]" />
-              Dependências &amp; Alinhamentos
+            <div className="flex items-center gap-2 text-xs font-bold text-text-secondary">
+              <ShieldCheck className="h-4 w-4 text-warning-graphic" aria-hidden="true" />
+              Dependências e alinhamentos
             </div>
             <div className="space-y-2.5">
               {selectedPhase.dependencies.map((dep) => (
                 <div
                   key={dep.text}
-                  className="rounded-xl bg-white border border-[#E6E0D6] p-3.5 flex items-start justify-between gap-3"
+                  className="rounded-xl bg-bg-surface border border-border-subtle p-3.5 flex items-start justify-between gap-3"
                 >
-                  <span className="text-xs text-[#575049] leading-relaxed">{dep.text}</span>
+                  <span className="text-xs text-text-secondary leading-relaxed">{dep.text}</span>
                   <FillTag
                     variant={dep.type === 'confirmar' ? 'confirmar' : 'preencher'}
                     compact
@@ -222,38 +230,38 @@ export function EvolutionTab() {
         </div>
 
         {/* Routine Impact: Geison, Lucas, Taliene */}
-        <div className="pt-5 border-t border-[#E6E0D6] space-y-3">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#575049]">
-            <Users className="h-4 w-4 text-[#181512]" />
+        <div className="pt-5 border-t border-border-subtle space-y-3">
+          <div className="flex items-center gap-2 text-xs font-bold text-text-secondary">
+            <Users className="h-4 w-4 text-text-primary" aria-hidden="true" />
             O que muda na rotina da liderança Minas Tchê
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="rounded-xl bg-[#F7F5F0] border border-[#E6E0D6] p-4">
+            <div className="rounded-xl bg-bg-page border border-border-subtle p-4">
               <div className="flex items-center justify-between">
-                <span className="font-display text-sm font-bold text-[#181512]">Geison</span>
-                <span className="text-[11px] font-semibold text-[#B82914]">Dono</span>
+                <span className="font-display text-sm font-bold text-text-primary">Geison</span>
+                <span className="text-[11px] font-semibold text-accent-text">Dono</span>
               </div>
-              <p className="mt-2 text-xs text-[#575049] leading-relaxed">
+              <p className="mt-2 text-xs text-text-secondary leading-relaxed">
                 {selectedPhase.routineImpact.geison}
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#F7F5F0] border border-[#E6E0D6] p-4">
+            <div className="rounded-xl bg-bg-page border border-border-subtle p-4">
               <div className="flex items-center justify-between">
-                <span className="font-display text-sm font-bold text-[#181512]">Lucas</span>
-                <span className="text-[11px] font-semibold text-[#C26A0A]">Gestor</span>
+                <span className="font-display text-sm font-bold text-text-primary">Lucas</span>
+                <span className="text-[11px] font-semibold text-warning-text">Gestor</span>
               </div>
-              <p className="mt-2 text-xs text-[#575049] leading-relaxed">
+              <p className="mt-2 text-xs text-text-secondary leading-relaxed">
                 {selectedPhase.routineImpact.lucas}
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#F7F5F0] border border-[#E6E0D6] p-4">
+            <div className="rounded-xl bg-bg-page border border-border-subtle p-4">
               <div className="flex items-center justify-between">
-                <span className="font-display text-sm font-bold text-[#181512]">Taliene</span>
-                <span className="text-[11px] font-semibold text-[#15803D]">Sócia</span>
+                <span className="font-display text-sm font-bold text-text-primary">Taliene</span>
+                <span className="text-[11px] font-semibold text-success-text">Sócia</span>
               </div>
-              <p className="mt-2 text-xs text-[#575049] leading-relaxed">
+              <p className="mt-2 text-xs text-text-secondary leading-relaxed">
                 {selectedPhase.routineImpact.taliene}
               </p>
             </div>
@@ -265,12 +273,12 @@ export function EvolutionTab() {
       <section className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         {/* Table: Antes vs Fase 1 vs Fase 2 */}
         <div className="xl:col-span-7 editorial-card rounded-2xl p-6">
-          <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#E6E0D6]">
+          <div className="flex items-center justify-between gap-2 pb-4 border-b border-border-subtle">
             <div>
-              <h2 className="font-display text-lg font-bold text-[#181512]">
-                Comparativo Executivo: Antes vs. Fase 1 vs. Fase 2
+              <h2 className="font-display text-lg font-bold text-text-primary">
+                Comparativo executivo: Antes vs. Fase 1 vs. Fase 2
               </h2>
-              <p className="text-xs text-[#575049] mt-0.5">
+              <p className="text-xs text-text-secondary mt-0.5">
                 Projeção clara de retorno operacional e financeiro para a Minas Tchê
               </p>
             </div>
@@ -280,20 +288,20 @@ export function EvolutionTab() {
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#E6E0D6] text-[11px] text-[#686058]">
+                <tr className="border-b border-border-subtle text-[11px] text-text-muted">
                   <th className="py-2.5 pr-3 font-semibold">Indicador</th>
                   <th className="py-2.5 px-3 font-semibold">Antes</th>
-                  <th className="py-2.5 px-3 font-semibold text-[#B82914]">Fase 1</th>
-                  <th className="py-2.5 pl-3 font-semibold text-[#15803D]">Fase 2</th>
+                  <th className="py-2.5 px-3 font-semibold text-accent-text">Fase 1</th>
+                  <th className="py-2.5 pl-3 font-semibold text-success-text">Fase 2</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EFECE6] text-xs">
+              <tbody className="divide-y divide-border-subtle text-xs">
                 {BEFORE_VS_PHASE_COMPARISON.map((row) => (
-                  <tr key={row.metric} className="hover:bg-[#F7F5F0]/70">
-                    <td className="py-3.5 pr-3 font-semibold text-[#181512]">{row.metric}</td>
-                    <td className="py-3.5 px-3 text-[#686058]">{row.before}</td>
-                    <td className="py-3.5 px-3 font-medium text-[#181512]">{row.phase1}</td>
-                    <td className="py-3.5 pl-3 font-medium text-[#15803D]">{row.phase2}</td>
+                  <tr key={row.metric} className="hover:bg-bg-subtle/60">
+                    <td className="py-3.5 pr-3 font-semibold text-text-primary">{row.metric}</td>
+                    <td className="py-3.5 px-3 text-text-muted">{row.before}</td>
+                    <td className="py-3.5 px-3 font-medium text-text-primary">{row.phase1}</td>
+                    <td className="py-3.5 pl-3 font-medium text-success-text">{row.phase2}</td>
                   </tr>
                 ))}
               </tbody>
@@ -306,68 +314,74 @@ export function EvolutionTab() {
           <div className="flex items-center justify-between gap-2">
             <div>
               <div className="flex items-center gap-1.5">
-                <TrendingUp className="h-4 w-4 text-[#B82914]" />
-                <h2 className="font-display text-lg font-bold text-[#181512]">
-                  Simulador de Impacto Mensal
+                <TrendingUp className="h-4 w-4 text-accent-text" aria-hidden="true" />
+                <h2 className="font-display text-lg font-bold text-text-primary">
+                  Simulador de impacto mensal
                 </h2>
               </div>
-              <p className="text-xs text-[#575049] mt-0.5">
+              <p className="text-xs text-text-secondary mt-0.5">
                 Ajuste ticket médio e sextas no mês <FillTag variant="preencher" compact />
               </p>
             </div>
           </div>
 
-          <div className="space-y-3 rounded-xl bg-[#F7F5F0] border border-[#E6E0D6] p-4">
+          <div className="space-y-3 rounded-xl bg-bg-page border border-border-subtle p-4">
             <div>
               <div className="flex items-center justify-between text-xs mb-1">
-                <span className="text-[#575049]">Ticket médio simulado</span>
-                <span className="font-mono-num font-bold text-[#181512]">
+                <label htmlFor="sim-ticket-medio" className="text-text-secondary">
+                  Ticket médio simulado
+                </label>
+                <span className="font-mono-num font-bold text-text-primary">
                   {formatBRL(avgTicketSim, 2)}
                 </span>
               </div>
               <input
+                id="sim-ticket-medio"
                 type="range"
                 min={70}
                 max={130}
                 step={5}
                 value={avgTicketSim}
                 onChange={(e) => setAvgTicketSim(Number(e.target.value))}
-                className="w-full accent-[#B82914]"
+                className="w-full accent-accent-solid"
               />
             </div>
 
             <div>
               <div className="flex items-center justify-between text-xs mb-1">
-                <span className="text-[#575049]">Sextas-feiras de pico no mês</span>
-                <span className="font-mono-num font-bold text-[#181512]">
+                <label htmlFor="sim-sextas-mes" className="text-text-secondary">
+                  Sextas-feiras de pico no mês
+                </label>
+                <span className="font-mono-num font-bold text-text-primary">
                   {fridaysPerMonth} sextas
                 </span>
               </div>
               <input
+                id="sim-sextas-mes"
                 type="range"
                 min={4}
                 max={5}
                 step={1}
                 value={fridaysPerMonth}
                 onChange={(e) => setFridaysPerMonth(Number(e.target.value))}
-                className="w-full accent-[#C26A0A]"
+                className="w-full accent-warning-graphic"
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#E6E0D6]">
+            <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border-subtle">
               <div>
-                <div className="text-[10px] text-[#686058]">
+                <div className="text-[10px] text-text-muted">
                   Receita recuperada / mês
                 </div>
-                <div className="font-mono-num text-xl font-bold text-[#B82914] mt-0.5">
+                <div className="font-mono-num text-xl font-bold text-accent-text mt-0.5">
                   {formatBRL(projectedImpact.monthlyRecoveredRevenue)}
                 </div>
               </div>
               <div>
-                <div className="text-[10px] text-[#686058]">
+                <div className="text-[10px] text-text-muted">
                   Horas poupadas / mês
                 </div>
-                <div className="font-mono-num text-xl font-bold text-[#15803D] mt-0.5">
+                <div className="font-mono-num text-xl font-bold text-success-text mt-0.5">
                   ~{formatNumber(projectedImpact.monthlyHoursSaved)}h
                 </div>
               </div>
@@ -381,45 +395,43 @@ export function EvolutionTab() {
                   data={maturityChartData}
                   margin={{ top: 6, right: 8, left: -20, bottom: 0 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E6E0D6" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke={CHART_COLORS.grid} vertical={false} />
                   <XAxis
                     dataKey="etapa"
-                    tick={{ fill: '#575049', fontSize: 11 }}
-                    axisLine={{ stroke: '#E6E0D6' }}
+                    tick={CHART_AXIS_TICK_SM}
+                    axisLine={{ stroke: CHART_COLORS.grid }}
                     tickLine={false}
                   />
                   <YAxis
                     unit="%"
                     domain={[0, 100]}
-                    tick={{ fill: '#575049', fontSize: 11 }}
+                    tick={CHART_AXIS_TICK_SM}
                     axisLine={false}
                     tickLine={false}
                   />
                   <Tooltip
-                    contentStyle={{
-                      borderRadius: '12px',
-                      borderColor: '#E6E0D6',
-                      fontSize: '12px',
-                    }}
+                    contentStyle={CHART_TOOLTIP_CONTENT_STYLE}
+                    labelStyle={CHART_TOOLTIP_LABEL_STYLE}
+                    itemStyle={CHART_TOOLTIP_ITEM_STYLE}
                   />
                   <Bar
                     dataKey="autonomia"
                     name="% Resolução IA"
-                    fill="#15803D"
+                    fill={CHART_COLORS.series3}
                     radius={[5, 5, 0, 0]}
                     barSize={18}
                   />
                   <Bar
                     dataKey="recuperacao"
-                    name="Índice Impacto"
-                    fill="#C26A0A"
+                    name="Índice impacto"
+                    fill={CHART_COLORS.series4}
                     radius={[5, 5, 0, 0]}
                     barSize={18}
                   />
                 </BarChart>
               </ResponsiveContainer>
             ) : (
-              <div className="h-full w-full rounded-xl bg-[#F7F5F0] animate-pulse" />
+              <div className="h-full w-full rounded-xl bg-bg-subtle" />
             )}
           </div>
         </div>

@@ -1,40 +1,168 @@
 @import "tailwindcss";
 
-/* Tokens — DESIGN.md §2 (primitivos ficam implícitos; componentes usam só os semânticos) */
-:root {
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tokens semânticos — DESIGN.md §2.1 (expostos ao Tailwind v4 via @theme para reagir a .dark) */
+@theme {
+  /* Neutros e superfícies */
   --color-bg-page: #f7f5f0;
   --color-bg-surface: #ffffff;
   --color-bg-subtle: #efece6;
+  --color-bg-raised: #ffffff;
   --color-bg-rail: #161311;
+
   --color-text-primary: #181512;
   --color-text-secondary: #575049;
   --color-text-muted: #686058;
+  --color-text-on-solid: #ffffff;
+
   --color-border-subtle: #e6e0d6;
   --color-border-default: #d0c8bc;
+  --color-border-strong: #857b70;
+
+  /* Marca (Brasa Vermilion) e foco */
   --color-accent-solid: #b82914;
   --color-accent-solid-hover: #99200e;
+  --color-accent-text: #a62310;
+  --color-accent-subtle: #fdf1ee;
   --color-focus-ring: #b82914;
-  --color-success-text: #166534;
+
+  /* Status semânticos (separação OKLCH >= 15° verificada em DESIGN.md §2.1) */
+  --color-danger-solid: #b80f48;
+  --color-danger-text: #9b0d3d;
+  --color-danger-subtle: #fff0f5;
+
+  --color-warning-solid: #a15207;
+  --color-warning-text: #8a4506;
   --color-warning-graphic: #c26a0a;
+  --color-warning-subtle: #fef7e6;
 
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --duration-press: 140ms;
-  --duration-enter: 240ms;
+  --color-success-solid: #15803d;
+  --color-success-text: #166534;
+  --color-success-subtle: #ecfdf3;
 
-  --shadow-card: 0 1px 2px rgba(24, 21, 18, 0.04), 0 8px 20px -12px rgba(24, 21, 18, 0.1);
+  --color-info-solid: #1d4ed8;
+  --color-info-text: #1e40af;
+  --color-info-subtle: #eff6ff;
+
+  /* Paleta de gráficos segura para daltonismo (5 séries) */
+  --color-chart-1: #b82914;
+  --color-chart-2: #1d4ed8;
+  --color-chart-3: #15803d;
+  --color-chart-4: #c26a0a;
+  --color-chart-5: #6b5b4d;
+
+  /* Âncora escura permanente (sidebar + banners editoriais de mídia) */
+  --color-rail-surface: #211b18;
+  --color-rail-raised: #2a211d;
+  --color-rail-raised-hover: #382c26;
+  --color-rail-border: #2f2621;
+  --color-rail-border-strong: #473830;
+  --color-rail-text: #f5f2ec;
+  --color-rail-text-secondary: #c2bbb0;
+  --color-rail-text-muted: #a89f94;
+  --color-rail-accent: #f27b66;
+  --color-rail-warning: #fbbf24;
+  --color-rail-success: #4ade80;
+  --color-rail-info: #60a5fa;
+  --color-rail-danger: #f8719d;
+
+  /* Prévia de conversa WhatsApp (aba Reativação) */
+  --color-whatsapp-header: #166534;
+  --color-whatsapp-canvas: #efece6;
+  --color-whatsapp-bubble: #ecfdf3;
+
+  /* Aliases estruturais */
+  --color-background: var(--color-bg-page);
+  --color-foreground: var(--color-text-primary);
 }
 
 @theme inline {
-  --color-background: var(--color-bg-page);
-  --color-foreground: var(--color-text-primary);
   --font-display: var(--font-bricolage);
   --font-sans: var(--font-jakarta);
   --font-mono: var(--font-jetbrains);
 }
 
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --duration-press: 140ms;
+  --duration-tooltip: 150ms;
+  --duration-control: 180ms;
+  --duration-enter: 240ms;
+  --duration-exit: 180ms;
+  --duration-drawer-in: 320ms;
+  --duration-drawer-out: 240ms;
+  --duration-toast: 360ms;
+
+  --shadow-card: 0 1px 2px rgba(24, 21, 18, 0.04), 0 8px 20px -12px rgba(24, 21, 18, 0.1);
+  --shadow-floating: 0 4px 12px -2px rgba(24, 21, 18, 0.1), 0 16px 32px -12px rgba(24, 21, 18, 0.16);
+  --shadow-drawer: -12px 0 36px -8px rgba(24, 21, 18, 0.22);
+}
+
+/* Mecanismo único de modo escuro — classe .dark no <html> + color-scheme */
+.dark {
+  --color-bg-page: #11100e;
+  --color-bg-surface: #1b1916;
+  --color-bg-subtle: #26231f;
+  --color-bg-raised: #302c27;
+  --color-bg-rail: #11100e;
+
+  --color-text-primary: #f5f2ec;
+  --color-text-secondary: #c2bbb0;
+  --color-text-muted: #999186;
+  --color-text-on-solid: #ffffff;
+
+  --color-border-subtle: #2c2823;
+  --color-border-default: #403a33;
+  --color-border-strong: #7a7268;
+
+  --color-accent-solid: #c4321d;
+  --color-accent-solid-hover: #ae2a17;
+  --color-accent-text: #f27b66;
+  --color-accent-subtle: #2d1814;
+  --color-focus-ring: #f27b66;
+
+  --color-danger-solid: #b80f48;
+  --color-danger-text: #f8719d;
+  --color-danger-subtle: #2d141d;
+
+  --color-warning-solid: #a15207;
+  --color-warning-text: #fbbf24;
+  --color-warning-graphic: #fbbf24;
+  --color-warning-subtle: #2b2111;
+
+  --color-success-solid: #15803d;
+  --color-success-text: #4ade80;
+  --color-success-subtle: #12261a;
+
+  --color-info-solid: #2563eb;
+  --color-info-text: #60a5fa;
+  --color-info-subtle: #142038;
+
+  --color-chart-1: #f27b66;
+  --color-chart-2: #60a5fa;
+  --color-chart-3: #4ade80;
+  --color-chart-4: #fbbf24;
+  --color-chart-5: #a89f94;
+
+  --color-whatsapp-header: #15803d;
+  --color-whatsapp-canvas: #181613;
+  --color-whatsapp-bubble: #12261a;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-floating: 0 12px 28px -8px rgba(0, 0, 0, 0.55);
+  --shadow-drawer: -12px 0 36px -8px rgba(0, 0, 0, 0.6);
+}
+
 html {
   color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 body {
@@ -77,12 +205,24 @@ p {
   box-shadow: var(--shadow-card);
 }
 
+.dark .editorial-card {
+  border-color: var(--color-border-default);
+}
+
 .editorial-card-subtle {
   background-color: var(--color-bg-subtle);
   border: 1px solid var(--color-border-subtle);
 }
 
-/* Textura mineral da sidebar */
+.shadow-floating {
+  box-shadow: var(--shadow-floating);
+}
+
+.shadow-drawer {
+  box-shadow: var(--shadow-drawer);
+}
+
+/* Textura mineral da sidebar (sempre escura nos dois temas) */
 .rail-texture {
   background-color: var(--color-bg-rail);
   background-image:
@@ -91,11 +231,25 @@ p {
   background-size: auto, 400px 400px;
 }
 
-.page-texture {
+.dark .rail-texture {
   background-image:
-    linear-gradient(rgba(247, 245, 240, 0.82), rgba(247, 245, 240, 0.82)),
+    linear-gradient(rgba(17, 16, 14, 0.92), rgba(17, 16, 14, 0.92)),
+    url('/assets/surface-basalt-grain.webp');
+}
+
+/* Textura mineral da página (calcário claro no modo claro, basalto no escuro) */
+.page-texture {
+  background-color: var(--color-bg-page);
+  background-image:
+    linear-gradient(rgba(247, 245, 240, 0.84), rgba(247, 245, 240, 0.84)),
     url('/assets/surface-stone-grain.webp');
   background-size: auto, 480px 480px;
+}
+
+.dark .page-texture {
+  background-image:
+    linear-gradient(rgba(17, 16, 14, 0.9), rgba(17, 16, 14, 0.9)),
+    url('/assets/surface-basalt-grain.webp');
 }
 
 /* Foco visível consistente */
@@ -116,11 +270,13 @@ button:not(:disabled):active {
   transition: transform var(--duration-press) var(--ease-out);
 }
 
-/* Banners com mídia (vídeo/foto) atrás do texto */
+/* Banners com mídia (vídeo/foto/textura basalto) atrás do texto */
 .media-banner {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  background-color: var(--color-bg-rail);
+  border: 1px solid var(--color-rail-border);
 }
 
 .media-banner__media {
@@ -133,6 +289,18 @@ button:not(:disabled):active {
   object-position: right center;
 }
 
+.media-banner__texture {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-color: #161311;
+  background-image:
+    radial-gradient(circle at 88% 32%, rgba(184, 41, 20, 0.24), transparent 52%),
+    radial-gradient(circle at 72% 82%, rgba(194, 106, 10, 0.14), transparent 46%),
+    url('/assets/surface-basalt-grain.webp');
+  background-size: cover, cover, 420px 420px;
+}
+
 .media-banner__scrim {
   position: absolute;
   inset: 0;
@@ -140,15 +308,15 @@ button:not(:disabled):active {
   background: linear-gradient(
     90deg,
     #161311 0%,
-    rgba(22, 19, 17, 0.9) 45%,
-    rgba(22, 19, 17, 0.45) 75%,
-    rgba(22, 19, 17, 0.25) 100%
+    rgba(22, 19, 17, 0.92) 48%,
+    rgba(22, 19, 17, 0.52) 78%,
+    rgba(22, 19, 17, 0.28) 100%
   );
 }
 
 @media (max-width: 1023px) {
   .media-banner__scrim {
-    background: linear-gradient(180deg, rgba(22, 19, 17, 0.72) 0%, rgba(22, 19, 17, 0.92) 100%);
+    background: linear-gradient(180deg, rgba(22, 19, 17, 0.78) 0%, rgba(22, 19, 17, 0.94) 100%);
   }
 }
 
@@ -214,7 +382,7 @@ button:not(:disabled):active {
   animation: live-dot 2.4s ease-in-out infinite;
 }
 
-/* Barra de rolagem discreta */
+/* Barra de rolagem discreta adaptativa */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -225,7 +393,7 @@ button:not(:disabled):active {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d0c8bc;
+  background: var(--color-border-default);
   border-radius: 9999px;
 }
 
