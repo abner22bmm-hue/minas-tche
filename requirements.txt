@@ -1,0 +1,5 @@
+# Núcleo rov_core utiliza exclusivamente biblioteca padrão Python 3.12 (sqlite3, hmac, urllib, asyncio, zoneinfo).
+# Dependências abaixo são utilizadas apenas pela camada HTTP webhook (app.py / rov_core/api.py):
+fastapi>=0.115.0
+uvicorn>=0.30.0
+pydantic>=2.8.0
